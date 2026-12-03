@@ -87,14 +87,20 @@ def test_trigger_CIR_07_fires_below_trl_7_only(schemas):
 
 
 def test_trigger_CIR_01_follows_the_study_horizon(schemas):
-    """CIR-01 = future operating year (Q8a; unanswered: the year of the study) OR TRL < 7 OR study
+    """CIR-01 = exchanges that do not take place yet (Q2 = B, decision d42-93, 2026-12-03)
+    OR future operating year (Q8a; unanswered: the year of the study) OR TRL < 7 OR study
     horizon > 15 y (owner decision 2026-10-15). The horizon is Q8b, else Q8c, else
     the case.advanced override."""
     t = _TRIGGER_FNS["CIR-01"]
+    assert t(_ready_case(q2=Q2.A, operating_start="future")) is True
+    assert t(_ready_case(q2=Q2.A, operating_start="now")) is False
+    assert t(_ready_case(q2=Q2.A)) is False
+    # ex ante: Q2 = B is enough, whatever Q8a says
+    assert t(_ready_case(q2=Q2.B)) is True
+    assert t(_ready_case(q2=Q2.B, operating_start="now")) is True
     assert t(_ready_case(q2=Q2.B, operating_start="future")) is True
-    assert t(_ready_case(q2=Q2.B, operating_start="now")) is False
-    for q2 in (Q2.A, Q2.B):
-        assert t(_ready_case(q2=q2)) is False
+    # Q2 unanswered adds nothing
+    assert t(_ready_case(q2=None)) is False
     assert t(_ready_case(q6b=Q6b.TRL5_6)) is True
     assert t(_ready_case(analysis_period_years=25)) is True
     assert t(_ready_case(advanced={"asset_lifetime": 30})) is True
@@ -110,8 +116,10 @@ def test_CIR_01_listed_as_applicable_for_long_lived_assets(schemas):
 
 @pytest.mark.parametrize("extra, expected", [
     ({"q2": Q2.A}, False), ({"q2": Q2.A, "asset_lifetime_years": 30}, True),
-    ({"q2": Q2.B}, False),
-    ({"q2": Q2.B, "operating_start": "future"}, True), ({"q2": Q2.B, "operating_start": "now"}, False),
+    ({"q2": Q2.A, "operating_start": "now"}, False),
+    # ex ante (Q2 = B): future background whatever the operating year says (decision d42-93)
+    ({"q2": Q2.B}, True),
+    ({"q2": Q2.B, "operating_start": "future"}, True), ({"q2": Q2.B, "operating_start": "now"}, True),
     ({"q2": Q2.A, "q6b": Q6b.TRL_LT_5}, True), ({"q2": Q2.A, "analysis_period_years": 25}, True),
 ])
 def test_lca_and_lcc_end_with_the_same_background(schemas, extra, expected):

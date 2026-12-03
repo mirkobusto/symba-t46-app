@@ -245,8 +245,9 @@ def test_wiktor_has_capex_fields_q2_d(case_wiktor, dcf_schema, mandates_census):
     ids = {f.id for f in infra.fields}
     assert "infra.capex_amount" in ids
     assert "infra.amortization_period_y" in ids
-    # no future operating year, TRL 7-8, no long horizon: present background
-    assert "infra.ssp_rcp_scenario" not in ids
+    # no future operating year, TRL 7-8, no long horizon, but exchanges that do not
+    # take place yet (Q2 = B): an ex-ante study takes a future background (decision d42-93)
+    assert "infra.ssp_rcp_scenario" in ids
 
 
 def _infra_ids(case, schemas, dcf_schema, mandates_census) -> set[str]:
@@ -256,15 +257,19 @@ def _infra_ids(case, schemas, dcf_schema, mandates_census) -> set[str]:
 
 
 def test_ssp_rcp_follows_the_future_background(schemas, dcf_schema, mandates_census):
-    """The SSP/RCP field follows the one study horizon of lca_mc_21 / lcc_hc_23,
-    not Q2 (review 2026-10-18): an operating park whose assets outlive the
-    threshold asks it, a planned exchange running today at TRL 9 does not."""
+    """The SSP/RCP field follows the one study horizon of lca_mc_21 / lcc_hc_23
+    (review 2026-10-18; decision d42-93, 2026-12-03): an operating park whose
+    assets outlive the threshold asks it, and so does any ex-ante study (Q2 = B,
+    exchanges that do not take place yet, even at TRL 9 and a short horizon); an
+    ex-post study at TRL 9 within the threshold does not."""
     base = dict(q1=Q1.B, q3=Q3(env=True, eco=True), q4={Q4.E}, q6b=Q6b.TRL9, q7=Q7.B,
                 flows=_flows(Q5.c))
     park = Case(q2=Q2.A, asset_lifetime_years=30, **base)
     assert "infra.ssp_rcp_scenario" in _infra_ids(park, schemas, dcf_schema, mandates_census)
     planned = Case(q2=Q2.B, **base)
-    assert "infra.ssp_rcp_scenario" not in _infra_ids(planned, schemas, dcf_schema, mandates_census)
+    assert "infra.ssp_rcp_scenario" in _infra_ids(planned, schemas, dcf_schema, mandates_census)
+    running = Case(q2=Q2.A, **base)
+    assert "infra.ssp_rcp_scenario" not in _infra_ids(running, schemas, dcf_schema, mandates_census)
 
 
 def test_shared_assets_ask_capex_and_amortisation_ex_post(schemas, dcf_schema, mandates_census):

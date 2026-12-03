@@ -186,9 +186,9 @@ def asset_lifetime_years(case: Case) -> float:
 
 
 # Length of the study horizon (analysis period, else asset lifetime) above which
-# future background is required: D4.2 §9.3 L01167 ("asset lifetimes exceeding
-# fifteen years"), which cites no source behind the figure. Default of a parameter
-# the analyst can change through `advanced["future_background_threshold_years"]`.
+# future background is required: D4.2 §9.3 ("asset lifetimes exceeding a declared
+# threshold (fifteen years by default)"). Default of a parameter the analyst can
+# change through `advanced["future_background_threshold_years"]`.
 FUTURE_BACKGROUND_LIFETIME_YEARS = 15.0
 THRESHOLD_KEY = "future_background_threshold_years"
 
@@ -224,14 +224,24 @@ def operates_in_future(case: Case) -> bool:
 
 
 def needs_future_background(case: Case) -> bool:
-    """One study horizon for LCA and LCC (D4.2 L01297, L01313; D4.1 L01558):
-    future background (SSP/RCP) when the system operates in a future year
-    (D4.1 L01132, L01430), when the key technology is below TRL 7 (L01132), or
-    when the analysis period or the asset lifetime runs beyond the threshold
-    (D4.2 L01167, 15 years by default, changeable by the analyst). Read by lca_mc_21,
-    lcc_hc_23 and CIR-01 (owner decision 2026-10-15, replacing ex-ante OR
-    lifetime)."""
-    return (operates_in_future(case) or case.q6b in LOW_TRL
+    """One study horizon for LCA and LCC (D4.2 §11): future
+    background (SSP/RCP) when the exchanges do not take place yet (Q2 = B, an
+    ex-ante study: D4.2 §7.1, §9.3 "any ex-ante (prospective) IS-LCC"; D4.1
+    §12.3.2 "any prospective (ex-ante) LCA"), when the system operates in a
+    future year (D4.1 §9.3.5, §12.3.2), when the key technology is below TRL 7
+    (D4.1 §9.3.5), or when the analysis period or the asset lifetime runs beyond
+    the threshold (D4.2 §9.3, a declared threshold, fifteen years by default,
+    changeable by the analyst). Read by lca_mc_21, lcc_hc_23, lcc_mc_13 (its
+    negation), CIR-01 and CDP-09.
+
+    Q2 = B was added on 2026-12-03 (decision d42-93, Fable, owner OK): the
+    submitted D4.2 §9.3 asks the dynamic background for any ex-ante IS-LCC and
+    refers to D4.1 §12.3.2, and Q2 = B ("the exchanges do not take place yet") is
+    the §7.1 definition of ex-ante. The ex-ante trigger had been dropped on
+    2026-10-15 (owner decision), when FINAL v2 had no ex-ante clause and Q2 = B
+    still covered plants that were already running. Q2 unanswered: only the
+    other four conditions decide."""
+    return (case.q2 == Q2.B or operates_in_future(case) or case.q6b in LOW_TRL
             or horizon_exceeds_threshold(case))
 
 
@@ -251,7 +261,7 @@ _PREDICATES: dict[str, Callable[..., bool]] = {
     "lca_mc_20": lambda c: c.q6b in {Q6b.TRL5_6, Q6b.TRL_LT_5},
     # static LCC background only when the study horizon stays in the present (R3, 2026-10-18)
     "lcc_mc_13": lambda c: not needs_future_background(c),
-    # disjunctive — future operating year OR TRL < 7 OR horizon above the threshold
+    # disjunctive — exchanges not yet running (Q2 = B) OR future operating year OR TRL < 7 OR horizon above the threshold
     "lca_mc_21": needs_future_background,
     # simple
     # simple

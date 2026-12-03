@@ -62,7 +62,7 @@ export function reportRows(result: Case, t: Translate, guided: boolean): ReportR
   }))
 }
 
-/** The D4.1 Part 2 rules grouped by chapter, worded as the page words them.
+/** The D4.1 sector rules grouped by chapter, worded as the page words them.
  * The line numbers stay on the page: the section is the reference a reader of
  * the document can follow. */
 export function reportSector(rules: SectorRule[], t: TFunction, lang: string): ReportSectorChapter[] {

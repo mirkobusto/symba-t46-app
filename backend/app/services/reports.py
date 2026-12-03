@@ -534,7 +534,7 @@ def _obligations(
 def _sector_rules(
     doc: DocxDocument, sections: _Sections, case: Case, lang: str, sector: list[dict[str, Any]] | None,
 ) -> None:
-    """The D4.1 Part 2 rules of the chapters the case touches. The browser sends
+    """The D4.1 sector rules of the chapters the case touches. The browser sends
     them in the reader's language, as the page shows them (P3-03); without it
     the statements stay in English. The line numbers are left out: the section
     is the reference a reader can follow."""
@@ -714,7 +714,7 @@ def generate_case_report_bytes(
 
     `rows` are the result page's configuration rows, `meta` the cover (case
     name and reference, prepared by, contact, dates and state of the answers,
-    already formatted for `lang`), `sector` the Part 2 rules worded by the
+    already formatted for `lang`), `sector` the sector rules worded by the
     page, `scenarios` what each scenario changes in the configuration rows and
     in its network ({id, config: [...], network: [...]}); `guided` writes the
     plain register of guided mode. All are optional."""

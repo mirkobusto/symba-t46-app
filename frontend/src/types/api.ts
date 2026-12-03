@@ -71,9 +71,9 @@ export interface Flow {
   notes?: string | null
   /** Freedom-to-Act (D4.1 §8.3.3): would a third party pay for it? Unset = not answered. */
   sellable_elsewhere?: boolean | null
-  /** One of the D4.1 Part 2 sectors (Q6a ids); names the sector chapter in a note. */
+  /** One of the D4.1 sector chapters §20-§24 (Q6a ids); names the sector chapter in a note. */
   sector?: Q6a | null
-  /** D4.1 Part 2 typical configuration (§4.1-§8.1) within the sector's chapter. */
+  /** D4.1 typical configuration (§20.1-§24.1) within the sector's chapter. */
   configuration?: string | null
 }
 
@@ -184,11 +184,11 @@ export interface ApplicableRule {
 }
 
 export type DecisionContext = 'micro' | 'structural' | 'none' | 'corporate_report'
-/** Q11 — what the study compares (D4.1 Part 2 §4.3, §6.3, §8.3). */
+/** Q11 — what the study compares (D4.1 §20.3.2, §22.3.2, §24.3.1). */
 export type ComparisonGoal = 'waste_treatment' | 'product_substitution' | 'co_primary'
 
 /** A note on the user's answers; informational, never blocks the run. */
-/** A D4.1 Part 2 sector rule for a chapter the case touches (engine/sector_rules). */
+/** A D4.1 sector rule (§20-§25) for a chapter the case touches (engine/sector_rules). */
 export interface SectorRule {
   chapter_key: string
   chapter: string
@@ -211,7 +211,7 @@ export interface SectorRule {
 export interface CaseWarning {
   code: string
   message: string
-  /** flow, chapter (§4…§8), declared, configuration, variant: for the translated text */
+  /** flow, chapter (§20…§24), declared, configuration, variant: for the translated text */
   params?: Record<string, string>
 }
 

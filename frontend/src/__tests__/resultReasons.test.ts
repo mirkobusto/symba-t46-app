@@ -48,9 +48,9 @@ describe('result reasons', () => {
     expect(lcc.why).not.toMatch(/value-chain/)
   })
 
-  it('says when no Part 2 chapter covers the flows', async () => {
+  it('says when no sector chapter covers the flows', async () => {
     await i18n.changeLanguage('en')
-    expect(rows({ ...CASE, sector_rules: [] }).sectors.value).toMatch(/No chapter of D4.1 Part 2.*only Part 1 applies/)
+    expect(rows({ ...CASE, sector_rules: [] }).sectors.value).toMatch(/No sector chapter of D4.1.*only its general chapters apply/)
   })
 })
 

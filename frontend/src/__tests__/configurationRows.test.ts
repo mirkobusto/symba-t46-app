@@ -108,7 +108,7 @@ describe('AUDIENCE_ROWS', () => {
     await i18n.changeLanguage('en')
     const kase: Case = { ...BASE, q3: { env: true, eco: true, soc: true }, q4: ['C'],
       slca_activation_state: 'active',
-      sector_rules: [{ chapter_key: 'agrifood', chapter: '§4 Agri-Food and Biorefineries', activated_by: [{ kind: 'flow', name: 'x' }],
+      sector_rules: [{ chapter_key: 'agrifood', chapter: '§20 Agri-Food and Biorefineries', activated_by: [{ kind: 'flow', name: 'x' }],
         id: 'p2_agrifood_03', group: 'g', strength: 'must', applies_when: null, statement: '', source: '', lines: '' }] } as Case
     // each audience view asks the builder for its own rows (the community rows exist only there)
     for (const [audience, rows] of Object.entries(AUDIENCE_ROWS)) {

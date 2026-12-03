@@ -926,7 +926,7 @@
       "id": "CDP-08",
       "name": "Weighting/Aggregation Tension",
       "lifecycle_layer": "L3",
-      "tension": "ISO 14044 excludes weighting from comparative assertions disclosed to the public and D4.1 §12.3.4 discourages it elsewhere; D4.3 §9.3 discourages a single social score; readers ask for one number",
+      "tension": "ISO 14044 excludes weighting from comparative assertions disclosed to the public and D4.1 §10.3.4 discourages it elsewhere; D4.3 §9.3 discourages a single social score; readers ask for one number",
       "severity": "HIGH",
       "methods": [
         "LCA",

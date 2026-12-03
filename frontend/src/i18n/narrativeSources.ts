@@ -16,33 +16,33 @@ export const NARRATIVE_SOURCES: Record<string, Record<string, NarrativeSource>> 
   ilcd: {
     'ILCD Situation A': {
       quote: 'The decision (e.g., a synergy between two factories) has limited consequences. It does not cause large-scale, structural changes to the background system (e.g., it is too small to trigger the construction of new power plants or shift global market prices). Modeling Rule: Apply Attributional Modeling with Substitution.',
-      source: 'D4.1 Part 1 §7.2.1',
+      source: 'D4.1 §7.2.1',
     },
     'ILCD Situation B': {
       quote: 'Only apply full consequential modeling if you can prove the IS network will cause structural changes in the global or national economy (e.g., creates a demand so large it triggers new capacity installation outside the network).',
-      source: 'D4.1 Part 1 §4.3.4',
+      source: 'D4.1 §4.3.4',
     },
     'ILCD Situation C1': {
       quote: 'Situation C1 (Monitoring with Interactions): If the goal is to document the benefits of an existing IS network to the wider economy, use Substitution with the Average Market Mix (identical to Situation A).',
-      source: 'D4.1 Part 1 §7.2.3',
+      source: 'D4.1 §7.2.3',
     },
     'ILCD Situation C2': {
       quote: 'Situation C2 (Strict Accounting): If the goal is strict corporate reporting for a specific partner in isolation, use Allocation (Step 3). Do not apply substitution credits.',
-      source: 'D4.1 Part 1 §7.2.3',
+      source: 'D4.1 §7.2.3',
     },
   },
   lcc: {
     'C+E': {
-      quote: 'Conventional LCC (C-LCC) — The Firm Perspective: Evaluates strict financial feasibility from the perspective of an individual actor, equivalent to a Total Cost of Ownership analysis. […] Environmental LCC (E-LCC) — The Value Chain Perspective: Provides an economic assessment directly consistent with a parallel LCA, expanding the boundary to cover all actors within the defined life cycle system.',
-      source: 'D4.2 §2.2 — Selecting the LCC Type',
+      quote: 'Conventional LCC (C-LCC), the Firm Perspective: Evaluates strict financial feasibility from the perspective of an individual actor, equivalent to a Total Cost of Ownership analysis. […] Environmental LCC (E-LCC), the Value Chain Perspective: Provides an economic assessment directly consistent with a parallel LCA, expanding the boundary to cover all actors within the defined life cycle system.',
+      source: 'D4.2 §2.2.2 — Selecting the LCC Type',
     },
     'C+E+S': {
-      quote: 'Societal LCC (S-LCC) — The Welfare Perspective: Quantifies broader societal welfare implications. Taxes and subsidies are excluded or adjusted using a Net Tax Factor (NTF) to convert budget costs into shadow prices, since they represent transfers within society rather than net costs to it.',
-      source: 'D4.2 §2.2 — Selecting the LCC Type',
+      quote: 'Societal LCC (S-LCC), the Welfare Perspective: Quantifies broader societal welfare implications. Taxes and subsidies are excluded or adjusted using a Net Tax Factor (NTF) to convert budget costs into shadow prices, since they represent transfers within society rather than net costs to it.',
+      source: 'D4.2 §2.2.2 — Selecting the LCC Type',
     },
     'C-LCC': {
-      quote: 'Conventional LCC (C-LCC) — The Firm Perspective: Evaluates strict financial feasibility from the perspective of an individual actor, equivalent to a Total Cost of Ownership analysis. All policy instruments are modeled as real cash flows: taxes and fees are costs; subsidies are CAPEX or OPEX reductions.',
-      source: 'D4.2 §2.2 — Selecting the LCC Type',
+      quote: 'Conventional LCC (C-LCC), the Firm Perspective: Evaluates strict financial feasibility from the perspective of an individual actor, equivalent to a Total Cost of Ownership analysis. All policy instruments are modeled as real cash flows: taxes and fees are costs; subsidies are CAPEX or OPEX reductions.',
+      source: 'D4.2 §2.2.2 — Selecting the LCC Type',
     },
     'C+N': {
       quote: 'The C-LCC analysis must be conducted at two nested levels. The primary boundary is Gate-to-Gate, drawn around each individual participating firm. […] After individual firm analyses are complete, a secondary aggregated analysis is performed by expanding the boundary to Entry-to-Gate, encompassing the entire group of collaborating firms',

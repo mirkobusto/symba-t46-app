@@ -168,17 +168,17 @@ def test_the_verdict_sentence_is_not_repeated(dairy):
 
 
 def test_sector_rules_come_in_the_words_the_page_sends(dairy):
-    sector = [{"chapter": "§4 Agroalimentare e bioraffinerie", "reason": "Valgono per: il flusso «Cheese whey»",
+    sector = [{"chapter": "§20 Agroalimentare e bioraffinerie", "reason": "Valgono per: il flusso «Cheese whey»",
                "rules": [{"strength": "obbligo", "text": "Il confine del sistema deve comprendere il tessuto connettivo.",
-                          "source": "D4.1 Part 2 §4.2"}]}]
+                          "source": "D4.1 §20.2"}]}]
     text = _text(_doc(dairy, "it", sector=sector))
-    assert "obbligo: Il confine del sistema deve comprendere il tessuto connettivo. (D4.1 Part 2 §4.2)" in text
+    assert "obbligo: Il confine del sistema deve comprendere il tessuto connettivo. (D4.1 §20.2)" in text
     assert "The system boundary must encompass" not in text
 
 
 def test_without_the_page_the_sector_rules_drop_the_line_numbers(dairy):
     text = _text(_doc(dairy))
-    rules = text[text.index("Sector rules (D4.1 Part 2)"):text.index("Alternative scenarios")]
+    rules = text[text.index("Sector rules (D4.1 §20-§25)"):text.index("Alternative scenarios")]
     assert "must: " in rules
     assert not re.search(r"\bL0\d{4}\b", rules.split("Read as")[0].split("Part 1")[0])
 

@@ -2,7 +2,7 @@
 //
 // The verdict card names the ILCD situation; these rows say what else the
 // answers decided: costing structure, study horizon, reference scenario and
-// market, functional unit, regionalised characterisation, Part 2 chapters,
+// market, functional unit, regionalised characterisation, sector chapters,
 // shared assets. Values and reasons are translated strings built from the
 // answers and the derived state; the node text, in English as traced on the
 // deliverables, is attached so the page can show it on demand (owner
@@ -336,8 +336,8 @@ export function configurationRows(
 
   // the Community view answers residents in their words: transport, local effects,
   // what is spread on fields, whether they are heard, what is not covered
-  // (decided by Fable, UX round 4, B3; D4.1 §13.3.1, §13.3.3, Part 2 §4.3.3,
-  // §6.3.3, §9.3; D4.3 §5.1, §6.2)
+  // (decided by Fable, UX round 4, B3; D4.1 §13.3.1, §13.3.3, §20.3.3,
+  // §22.3.3, §25.3; D4.3 §5.1, §6.2)
   const forCommunity = opts.audience === 'community'
   if (forCommunity && (env || eco)) {
     rows.push({

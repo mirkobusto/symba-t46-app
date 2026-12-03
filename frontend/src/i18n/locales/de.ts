@@ -326,7 +326,7 @@ const de: Locale = {
       q3: "Q3 Dimensionen",
       q4: "Q4 Nutzung der Ergebnisse",
       q5: "Q5 wer wen bezahlt, je Stoffstrom",
-      q5extra: "Je Stoffstrom: an Dritte verkaufbar / Sektor Part 2",
+      q5extra: "Je Stoffstrom: an Dritte verkaufbar / Sektorkapitel D4.1",
       q6a: "Q6a Sektor",
       q6b: "Q6b Technologiereife",
       q7: "Q7 Konzentration der Schlüsselinteraktionen",
@@ -677,9 +677,9 @@ const de: Locale = {
 
     q6a: {
       title: 'Q6a — Sektor',
-      help: 'Der Hauptsektor des Falls, als Beschreibung. Die Sektorregeln von D4.1 Part 2 folgen dem Sektor jedes ausgetauschten Stoffstroms, der in der Stoffstromtabelle angegeben wird.',
+      help: 'Der Hauptsektor des Falls, als Beschreibung. Die Sektorregeln von D4.1 §20-§24 folgen dem Sektor jedes ausgetauschten Stoffstroms, der in der Stoffstromtabelle angegeben wird.',
       details:
-        'Der Sektor beschreibt den Fall und öffnet einige sektorspezifische Felder im Data Collection File; die Sektorregeln von D4.1 Part 2 folgen dem für jeden Stoffstrom angegebenen Sektor, weil die Kapitel dem folgen, was ausgetauscht wird. Wählen Sie die nächste Übereinstimmung zum dominanten Sektor des Falls (Akteur mit größtem Beitrag in Masse/Energie/Wert). ' +
+        'Der Sektor beschreibt den Fall und öffnet einige sektorspezifische Felder im Data Collection File; die Sektorregeln von D4.1 §20-§24 folgen dem für jeden Stoffstrom angegebenen Sektor, weil die Kapitel dem folgen, was ausgetauscht wird. Wählen Sie die nächste Übereinstimmung zum dominanten Sektor des Falls (Akteur mit größtem Beitrag in Masse/Energie/Wert). ' +
         'Beispiele: Zellstoff und Papier für Sokka 2011 (UPM Kymi); Zement / Bau für Hashimoto 2010 (Kawasaki); Textil / Leder für Daddi 2017 (Gerbereicluster); Abwasser / Schlamm / Biofabriken für Wiktor 2018; Chemie / Düngemittel für Leiva 2025 Escombreras; Biobasierte Polymere für Briassoulis. ' +
         'Für gemischte Fälle Multi-Sektor verwenden.',
       options: {
@@ -823,8 +823,8 @@ const de: Locale = {
 
     q11: {
       title: "Q11 — Was vergleicht die Studie?",
-      help: "Optional. Sie legt die Basis der funktionellen Einheit fest; ohne Antwort gilt die funktionsorientierte Einheit von D4.1 Part 1.",
-      details: "D4.1 Part 2 verlangt, dass die funktionelle Einheit die Hauptfunktion des Systems widerspiegelt (§4.3, §6.3, §8.3): eine inputbasierte Einheit (z. B. Behandlung von 1 Tonne Abfall), wenn die Studie Entsorgungswege oder die Leistung einer Anlage oder Dienstleistung vergleicht; eine outputbasierte Einheit (z. B. 1 kg Produkt, 1 MJ Energie), wenn sie Produkte mit Marktalternativen vergleicht oder eine Substitutionsaussage stützt; ein System funktioneller Einheiten, wenn beide Funktionen gleichrangig sind (Part 1 §5.3.2). D4.2 §3.1 verlangt für die LCC eine doppelte Einheit (behandelter Abfall + erzeugter Output), wenn die Produktsubstitution die Studie leitet: Die beiden Deliverables weichen ab; das Tool folgt für die LCA der Part 2 und weist auf den Unterschied hin.",
+      help: "Optional. Sie legt die Basis der funktionellen Einheit fest; ohne Antwort gilt die funktionsorientierte Einheit von D4.1 §5.3.1.",
+      details: "D4.1 verlangt, dass die funktionelle Einheit die Hauptfunktion des Systems widerspiegelt (§20.3.2, §22.3.2, §24.3.1): eine inputbasierte Einheit (z. B. Behandlung von 1 Tonne Abfall), wenn die Studie Entsorgungswege oder die Leistung einer Anlage oder Dienstleistung vergleicht; eine outputbasierte Einheit (z. B. 1 kg Produkt, 1 MJ Energie), wenn sie Produkte mit Marktalternativen vergleicht oder eine Substitutionsaussage stützt; ein System funktioneller Einheiten, wenn beide Funktionen gleichrangig sind (D4.1 §5.3.2). D4.2 §3.1 verlangt für die LCC eine doppelte Einheit (behandelter Abfall + erzeugter Output), wenn die Produktsubstitution die Studie leitet: Die beiden Deliverables weichen ab; das Tool folgt für die LCA der D4.1 und weist auf den Unterschied hin.",
       options: {
         unset: 'Weiß nicht / nichts wird verglichen (das Tool nutzt eine Einheit, die auf der erbrachten Leistung beruht)',
         waste_treatment: "Wie ein Reststoff behandelt wird: Behandlungswege, Leistung einer Anlage oder Dienstleistung (inputbasierte Einheit)",
@@ -875,13 +875,13 @@ const de: Locale = {
     },
     q5Note: 'Antworten Sie mit der heutigen Regelung: vereinbart oder vorgesehen, wenn der Austausch noch nicht läuft. Das ist eine Ausgangsannahme, kein Ergebnis: ändert die Studie, wer wen bezahlt, kommen Sie zurück und passen Sie es an. Wählen Sie „Niemand zahlt, oder es ist noch nicht klar“, wenn es wirklich offen ist.',
     emptyHint: 'Keine Stoffströme. Fügen Sie mindestens einen hinzu, um Q5 pro Stoffstrom zu charakterisieren.',
-    headers: { id: 'ID', name: 'Name', q5: "Wer zahlt wem (Q5)", sellable: 'An Dritte verkaufbar?', sector: 'Sektor (Teil 2)', configuration: "Konfiguration (Teil 2)" },
+    headers: { id: 'ID', name: 'Name', q5: "Wer zahlt wem (Q5)", sellable: 'An Dritte verkaufbar?', sector: 'Sektorkapitel der D4.1', configuration: "Konfiguration (D4.1)" },
     q5Unset: "— wählen, wer wen bezahlt",
     sellable: { unset: '— nicht beantwortet', yes: 'Ja', no: 'Nein' },
     sellableHint: "Würde der Partner diesen Stoffstrom nicht abnehmen, könnte der Abgebende ihn an jemand anderen zu einem positiven Preis verkaufen? Ja spricht für einen als Koppelprodukt modellierten Stoffstrom. Nein spricht für sich allein noch nicht für Abfall: Ein einziger Abnehmer, der zahlt, was ein unabhängiger Käufer zahlen würde (der Preis des Produkts, das der Stoffstrom ersetzt, abzüglich seiner Mehrkosten für die Nutzung), spricht trotzdem für ein Koppelprodukt; ein kostenlos abgegebener Stoffstrom oder eine Zahlung, die nur Kosten teilt, spricht für einen als Abfall modellierten Stoffstrom (D4.1 §8.3.3). Optional: Das Ergebnis vermerkt, wenn die Antwort nicht dazu passt, wer wem zahlt.",
-    sectorHint: 'Wählen Sie das Kapitel von D4.1 Part 2 nach dem, was ausgetauscht wird, nicht nach dem Unternehmen: landwirtschaftliche und agroindustrielle Reststoffe gehören zu Agrar/Lebensmittel (§4); Siedlungs- oder gemischte Abfälle einschließlich Bioabfall (organische Fraktion des Restmülls, Lebensmittelabfälle aus Haushalten) zu Abfallverwertung (§8); Klärschlamm und behandeltes Abwasser, auch als Wasser wiederverwendet, zu Abwasser (§6); ein aus einem Stoffstrom gewonnenes Produkt oder ein Energieträger (Biomethan, Gärrest, Strom) zum Kapitel dieses Stoffstroms. Wo sich §4 und §8 beim Bioabfall überschneiden, entscheidet die Herkunft (Lesart T4.6 von Part 2 §3.3). Optional: Das Ergebnis listet die Regeln des Kapitels. D4.1 Part 2 hat nur für diese biobasierten Sektoren Kapitel: für Stahl, Zement, Wärme, Papier oder Chemie wählen Sie „— keiner davon“, dann gilt nur Part 1. Holz und Waldreststoffe (Sägemehl, Rinde, Lignin, Schwarzlauge) haben kein Kapitel in Part 2: Wählen Sie „— keiner davon“.',
+    sectorHint: 'Wählen Sie das Sektorkapitel von D4.1 nach dem, was ausgetauscht wird, nicht nach dem Unternehmen: landwirtschaftliche und agroindustrielle Reststoffe gehören zu Agrar/Lebensmittel (§20); Siedlungs- oder gemischte Abfälle einschließlich Bioabfall (organische Fraktion des Restmülls, Lebensmittelabfälle aus Haushalten) zu Abfallverwertung (§24); Klärschlamm und behandeltes Abwasser, auch als Wasser wiederverwendet, zu Abwasser (§22); ein aus einem Stoffstrom gewonnenes Produkt oder ein Energieträger (Biomethan, Gärrest, Strom) zum Kapitel dieses Stoffstroms. Wo sich §20 und §24 beim Bioabfall überschneiden, entscheidet die Herkunft (Lesart T4.6 von D4.1 §19.3). Optional: Das Ergebnis listet die Regeln des Kapitels. D4.1 hat nur für diese biobasierten Sektoren Sektorkapitel: für Stahl, Zement, Wärme, Papier oder Chemie wählen Sie „— keiner davon“, dann gelten nur die allgemeinen Kapitel. Holz und Waldreststoffe (Sägemehl, Rinde, Lignin, Schwarzlauge) haben kein Sektorkapitel: Wählen Sie „— keiner davon“.',
     sectorNone: '— keiner davon',
-    configurationHint: "Die typische Konfiguration des Stoffstroms in seinem Kapitel der Part 2 (D4.1 Part 2 §4.1-§8.1): Das Ergebnis nennt das konventionelle Produkt, das er ersetzt. Wählen Sie zuerst den Sektor. Passt keine Konfiguration zu Ihrem Stoffstrom (zum Beispiel Bioabfälle, die zu Materialien oder Biokunststoffen verarbeitet werden, was Part 2 nur für agroindustrielle Reststoffe beschreibt, §4.1), lassen Sie „keine davon / nicht beantwortet“: Sobald der Sektor gewählt ist, gelten die Regeln seines Kapitels trotzdem.",
+    configurationHint: "Die typische Konfiguration des Stoffstroms in seinem Sektorkapitel (D4.1 §20.1-§24.1): Das Ergebnis nennt das konventionelle Produkt, das er ersetzt. Wählen Sie zuerst den Sektor. Passt keine Konfiguration zu Ihrem Stoffstrom (zum Beispiel Bioabfälle, die zu Materialien oder Biokunststoffen verarbeitet werden, was D4.1 nur für agroindustrielle Reststoffe beschreibt, §20.1), lassen Sie „keine davon / nicht beantwortet“: Sobald der Sektor gewählt ist, gelten die Regeln seines Kapitels trotzdem.",
     configurationNone: "— keine davon / nicht beantwortet",
     plainConfigurationHint: "„Art der Wiederverwendung“ ist optional. Passt keine der aufgeführten Arten zu Ihrem Austausch (zum Beispiel Bioabfälle, die zu Materialien oder Biokunststoffen verarbeitet werden), lassen Sie „keine davon / nicht beantwortet“: Die Regeln des gewählten Sektors gelten trotzdem.",
     configurations: {
@@ -1151,8 +1151,8 @@ const de: Locale = {
           where_unset: "des Landes der Anlagen",
           transport: 'Jeder Austausch wird mit seinem Transport untersucht: Lkw oder Leitungen, reale Routen und Entfernungen, Ladungen und Leerfahrten, und die Entfernung, ab der der Lkw-Transport den Nutzen aufhebt (D4.1 §13.3.1).',
           transportLcc: 'Die Transportkosten jedes Austauschs und die Entfernung, ab der er sich nicht mehr lohnt (D4.2 §4.3).',
-          fieldSpreading: 'Die Studie zählt, was passiert, wenn Gärrest, Kompost oder zurückgewonnener Dünger auf Felder ausgebracht werden: Ammoniak in die Luft, Nitrat ins Wasser (D4.1 Part 2 §4.3.3, §6.3.3).',
-          notCovered: "Geruch und Lärm sind keine Wirkungskategorien dieser Leitlinien (D4.1 Part 2 §9.3 nennt sie unter den meist ausgelassenen Wirkungen); lokale Luft, Wasser und Toxizität sind es. Geruch und Lärm werden meist bei der Genehmigung der Anlagen geprüft, nicht in dieser Studie: Fragen Sie dazu Ihre Gemeinde oder die Behörde, die die Genehmigung erteilt. Jede lokale Wirkung, die die Studie auslässt, muss als bekannter blinder Fleck erklärt werden (D4.1 §12.3.5): Sie können die Person, die die Studie vorbereitet hat, bitten, diese zu nennen.",
+          fieldSpreading: 'Die Studie zählt, was passiert, wenn Gärrest, Kompost oder zurückgewonnener Dünger auf Felder ausgebracht werden: Ammoniak in die Luft, Nitrat ins Wasser (D4.1 §20.3.3, §22.3.3).',
+          notCovered: "Geruch und Lärm sind keine Wirkungskategorien dieser Leitlinien (D4.1 §25.3 nennt sie unter den meist ausgelassenen Wirkungen); lokale Luft, Wasser und Toxizität sind es. Geruch und Lärm werden meist bei der Genehmigung der Anlagen geprüft, nicht in dieser Studie: Fragen Sie dazu Ihre Gemeinde oder die Behörde, die die Genehmigung erteilt. Jede lokale Wirkung, die die Studie auslässt, muss als bekannter blinder Fleck erklärt werden (D4.1 §10.3.5): Sie können die Person, die die Studie vorbereitet hat, bitten, diese zu nennen.",
         },
         flowCost: {
           a: "Annahmegebühr: Wer es abgibt, zahlt die ausgehandelte Gebühr; die Vorkettenkosten bleiben nur dann außen vor (Nullkosten), wenn der Reststoff unvermeidbar ist (D4.2 §6.3)",
@@ -1161,7 +1161,7 @@ const de: Locale = {
           d: "ausgehandelter Verrechnungspreis: ein bestimmendes Koppelprodukt, daher gelten keine Nullkosten (D4.1 §8.3.6, Schritt 2)",
           e: "in der Quelle aggregiert: jeden benennbaren Stoffstrom bepreisen",
         },
-        noChapter: "Kein Kapitel von D4.1 Part 2 betrifft die angegebenen Stoffströme: es gilt nur Part 1",
+        noChapter: "Kein Sektorkapitel von D4.1 (§20-§24) betrifft die angegebenen Stoffströme: es gelten nur die allgemeinen Kapitel",
         flowTreatment: {
           waste: "Nulllast: als Abfall modelliert, für den Empfänger lastenfrei ab dem Punkt, an dem der Reststoff erstmals einen nicht negativen Wert erreicht (D4.1 §8.3.6 Schritt 4); im E-LCC Nullkosten nur, wenn der Reststoff auch unvermeidbar ist (D4.2 §6.3)",
           wasteLca: "Nulllast: als Abfall modelliert, für den Empfänger lastenfrei ab dem Punkt, an dem der Reststoff erstmals einen nicht negativen Wert erreicht (D4.1 §8.3.6 Schritt 4)",
@@ -1212,7 +1212,7 @@ const de: Locale = {
         fuLcc_function: 'Das Bündel der Funktionen, die das Netzwerk erbringt, jeweils mit vermiedenen Kosten und Erlösen (D4.2 §3.1)',
       },
       why: {
-        noChapter: "Part 2 deckt fünf biobasierte Sektoren ab, und kein Stoffstrom ist einem davon zugeordnet",
+        noChapter: "D4.1 §20-§24 deckt fünf biobasierte Sektoren ab, und kein Stoffstrom ist einem davon zugeordnet",
         flows: "wer wen bezahlt, je Stoffstrom (Q5)",
         horizonUnanswered: "kein Betriebsjahr, Zeitraum, Lebensdauer oder Technologiereife angegeben, daher wird die Gegenwart angenommen; laufen die Anlagen länger als {{threshold}} Jahre, beantworten Sie Q8",
         lccNoPolicyNoLca: "kein öffentliches Ziel (Q10): die Kosten jedes Partners, für das Netz konsolidiert",
@@ -1367,18 +1367,18 @@ const de: Locale = {
       },
       running_but_future: "Q2 sagt, dass die Austausche bereits stattfinden, aber Q8 legt den Betrieb in ein künftiges Jahr oder Q6b stuft die Schlüsseltechnologie unter TRL 7 ein. Ein laufender Austausch wird heute gemessen: prüfen Sie Q2, Q8 und Q6b. Bis dahin folgen das Referenzszenario und der Zeitpunkt der Kostenbewertung Q2, der künftige Hintergrund Q8 und Q6b.",
       design_without_screening: "Die Studie plant, erweitert oder restrukturiert ein Netz und wird als Situation A modelliert. D4.1 §4.2.3: solche Studien brauchen das ILCD-Marktscreening (Mattila et al. 2012); ohne es bleibt die Studie A, mit Situation B als Sensitivitätsanalyse. Dokumentieren Sie das Screening oder rechnen Sie B als Sensitivität.",
-      flow_part2_chapter: "Stoffstrom „{{flow}}“: Für ihn gelten die Sektorregeln von D4.1 Part 2 {{chapter}}; sie stehen unter Sektorregeln.",
-      case_sector_without_flow: "Der Sektor des Falls gehört zu D4.1 Part 2 {{chapter}}, aber kein Stoffstrom gibt dieses Kapitel an, daher werden seine Sektorregeln nicht aufgeführt. Die Kapitel folgen dem, was ausgetauscht wird: Geben Sie in der Stoffstromtabelle für jeden Stoffstrom den Part-2-Sektor an.",
-      flow_configuration_unknown: "Stoffstrom „{{flow}}“: Die Konfiguration „{{configuration}}“ gehört nicht zu D4.1 Part 2.",
+      flow_part2_chapter: "Stoffstrom „{{flow}}“: Für ihn gelten die Sektorregeln von D4.1 {{chapter}}; sie stehen unter Sektorregeln.",
+      case_sector_without_flow: "Der Sektor des Falls gehört zu D4.1 {{chapter}}, aber kein Stoffstrom gibt dieses Kapitel an, daher werden seine Sektorregeln nicht aufgeführt. Die Kapitel folgen dem, was ausgetauscht wird: Geben Sie in der Stoffstromtabelle für jeden Stoffstrom das Sektorkapitel an.",
+      flow_configuration_unknown: "Stoffstrom „{{flow}}“: Die Konfiguration „{{configuration}}“ gehört nicht zu den typischen Konfigurationen von D4.1 §20-§24.",
       flow_configuration_other_chapter: "Stoffstrom „{{flow}}“: Seine Konfiguration gehört zu {{chapter}}, nicht zum angegebenen {{declared}}; die Regeln beider Kapitel werden aufgeführt.",
       b_consequential_over_pef: "Situation B verlangt eine konsequenzielle Modellierung gegen die marginale Technologie (D4.1 Tabelle 1), während die Ausrichtung auf EU-Politiken (Q4 = D) die Circular Footprint Formula des PEF verlangt, eine attributive Aufteilung, die D4.1 §7.3.2 für an der EU-Politik ausgerichtete Studien als verpflichtend bezeichnet. Wahl von T4.6: Das konsequenzielle Modell hat Vorrang und die CFF läuft als Sensitivitätsanalyse; erklären Sie beides in der Methodencharta (D4.1 §7.3.3; D4.2 §2.2).",
       b_lcc_not_consequential: 'Situation B: Die LCA substituiert die marginale Technologie (D4.1 Tabelle 1), während die ökologische LCC verdrängte Produkte zum durchschnittlichen Marktpreis dessen bewertet, was sie ersetzen (D4.2 §6.2): Dieses Tool hat keine konsequenzielle Fassung der Kostenrechnung. D4.2 §2.2 verlangt ein Paradigma, identisch zwischen LCA und LCC: Erklären Sie den Unterschied in der Methodencharta als methodische Abweichung und bewerten Sie die verdrängten Produkte in einer Sensitivitätsanalyse zum Preis des marginalen Anbieters.',
       flow_interdependent_but_marketable: 'Stoffstrom „{{flow}}“: Q5 sagt, der Abgebende habe seinen Prozess für diesen Partner geändert, und der Stoffstrom würde sich auch an andere verkaufen. Beides kann bei einem bestimmenden Koppelprodukt zutreffen (D4.1 §8.3.6, Schritt 2). Prüfen Sie: Wurde die Änderung für die Spezifikation dieses Partners vorgenommen, bleibt d; wurde sie für beliebige Käufer vorgenommen (ein Trockner, der die Pülpe zu handelbarem Futter macht), ist der Stoffstrom ein abhängiges Koppelprodukt (Q5 = c, Substitution mit dem Qualitätsfaktor Q) und die Anlage eine eigens errichtete Anlage (Q12). Eine Notiz ändert Q5 nie.',
     },
-    sectorChapters: { '§4': "§4 Agrar, Lebensmittel und Bioraffinerien", '§5': "§5 Kunststoffe und Verpackungen", '§6': "§6 Abwasser und Biofabriken", '§7': "§7 Textil und technische Textilien", '§8': "§8 Abfallverwertung" },
+    sectorChapters: { '§20': "§20 Agrar, Lebensmittel und Bioraffinerien", '§21': "§21 Kunststoffe und Verpackungen", '§22': "§22 Abwasser und Biofabriken", '§23': "§23 Textil und technische Textilien", '§24': "§24 Abfallverwertung" },
     sectorRules: {
-      title: 'Sektorregeln (D4.1 Part 2)',
-      lead: "Die Regeln, die D4.1 Part 2 für die Sektoren Ihres Falls vorgibt. Das Tool wendet sie nicht für Sie an: Dokumentieren Sie in der Studie, wie jede eingehalten wurde. Nennt eine Regel eine Bedingung, entscheidet die Studie, ob sie zutrifft: Das Tool listet die Regel, es prüft die Bedingung nicht.",
+      title: 'Sektorregeln (D4.1 §20-§25)',
+      lead: "Die Regeln, die D4.1 (§20-§25) für die Sektoren Ihres Falls vorgibt. Das Tool wendet sie nicht für Sie an: Dokumentieren Sie in der Studie, wie jede eingehalten wurde. Nennt eine Regel eine Bedingung, entscheidet die Studie, ob sie zutrifft: Das Tool listet die Regel, es prüft die Bedingung nicht.",
       appliesWhen: "Gilt, wenn: {{condition}}",
       activatedBy: 'Gelten wegen: {{reasons}}',
       byFlow: 'den Stoffstrom „{{name}}“',

@@ -79,11 +79,11 @@ class Flow(BaseModel):
     # only for notes against Q5; the DCF field classif.independent_market is
     # seeded from it.
     sellable_elsewhere: bool | None = None
-    # What the flow is, among the five D4.1 Part 2 sectors (Q6a IDs, see
+    # What the flow is, among the five sectors of D4.1 §20-§24 (Q6a IDs, see
     # l0_compute.PART2_CHAPTER): names the sector chapter in a note.
     sector: Q6a | None = None
-    # Optional: the typical IS configuration of the flow within its D4.1 Part 2
-    # chapter (§4.1-§8.1, ids in sector_overlays.json `configurations`), which
+    # Optional: the typical IS configuration of the flow within its D4.1 sector
+    # chapter (§20.1-§24.1, ids in sector_overlays.json `configurations`), which
     # names the conventional product the flow substitutes.
     configuration: str | None = None
 
@@ -226,9 +226,9 @@ class Case(BaseModel):
     # answered: the LCC type is inferred from Q1 (policy only for Q1=C).
     policy_objective: bool | None = None
     # Q11 (optional) — what the study compares: waste treatment, product
-    # substitution or both (D4.1 Part 2 §4.3, §6.3, §8.3). Sets the basis of the
+    # substitution or both (D4.1 §20.3.2, §22.3.2, §24.3.1). Sets the basis of the
     # functional unit (lca_mc_07). None = not answered: the function-oriented FU
-    # of Part 1 §5.2.1, as before Q11 existed.
+    # of D4.1 §5.2.1, as before Q11 existed.
     comparison_goal: ComparisonGoal | None = None
 
     # Q12 (optional, asked when LCA or LCC is on) — does the symbiosis need new
@@ -292,7 +292,7 @@ class Case(BaseModel):
     cdp_flags: list[dict[str, Any]] = Field(default_factory=list,
         description="L3 CDP tensions surfaced at reporting")
     sector_rules: list[dict[str, Any]] = Field(default_factory=list,
-        description=("D4.1 Part 2 sector rules of the chapters the case touches (a flow's "
+        description=("D4.1 sector rules (§20-§25) of the chapters the case touches (a flow's "
                      "declared sector or Q6a), as mandates to document: each with chapter, "
                      "strength, condition, statement and deliverable lines. Rebuilt on every "
                      "run by engine/sector_rules."))

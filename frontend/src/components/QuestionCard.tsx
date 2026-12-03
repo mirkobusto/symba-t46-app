@@ -60,7 +60,7 @@ export default function QuestionCard({
         ) : title}
       </h3>
       {/* In guided mode the plain explanation comes first and alone: the
-          analyst line above it ("Q1 ∈ {A, B, D}", "D4.1 Part 1") made a
+          analyst line above it ("Q1 ∈ {A, B, D}", "D4.1 §…") made a
           newcomer read the same thing twice, the hard way first (UX round
           2026-11-02). It moves into the methodological note. */}
       {help && !(guided && plain) ? <p className="qcard-help">{help}</p> : null}

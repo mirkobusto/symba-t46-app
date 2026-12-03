@@ -1,5 +1,5 @@
-"""frontend/src/i18n/sectorTerms.json carries the translations of the D4.1 Part 2
-sector rules, notes and substituted products. Its `en` block must copy the
+"""frontend/src/i18n/sectorTerms.json carries the translations of the D4.1
+sector rules (§20-§25), notes and substituted products. Its `en` block must copy the
 overlays verbatim, so a change in sector_overlays.json fails here until the
 translations are reviewed; every language must have every key."""
 from __future__ import annotations

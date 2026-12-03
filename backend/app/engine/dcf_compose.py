@@ -184,7 +184,7 @@ class DcfPayload(BaseModel):
     mandates_by_category: dict[str, list[DcfMandate]] = Field(default_factory=dict)
     obligations: list[DcfObligation] = Field(default_factory=list)
     # for the analyst's checklist only, after the obligations: the decision
-    # points of the case and the D4.1 Part 2 sector rules of the chapters it
+    # points of the case and the D4.1 sector rules of the chapters it
     # touches. Kept apart so the obligation count stays the result page's
     # (UX round 6, P1-22, P6-10)
     decision_points: list[DcfObligation] = Field(default_factory=list)
@@ -555,7 +555,7 @@ def _compose_decision_points(case: Case) -> list[DcfObligation]:
 
 
 def _compose_sector_rules(case: Case) -> list[DcfObligation]:
-    """The D4.1 Part 2 rules of the chapters the case touches: modelling
+    """The D4.1 sector rules (§20-§25) of the chapters the case touches: modelling
     rules of the LCA (engine/sector_rules). The source keeps the section,
     not the line numbers: the files go to clients (UX round 6, P8-09).
     `because` lists what touched the chapter: "flow:<name>" or "case_sector",

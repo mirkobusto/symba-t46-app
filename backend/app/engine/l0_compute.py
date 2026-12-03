@@ -235,16 +235,17 @@ def _slca_notes(case: Case) -> list[dict[str, Any]]:
     return []
 
 
-# D4.1 Part 2 sector chapters (FINAL v2 numbering, §3.3 L00377-387). Biobased
-# polymers sit in §5 ("bio-based alternatives", L00381), food production in §4.
+# D4.1 sector chapters (submitted D4.1: the former Part 2 chapters §4-§8 are §20-§24, §19.3
+# "Sectors in scope"). Biobased polymers sit in §21 ("bio-based alternatives"), food
+# production in §20.
 PART2_CHAPTER: dict[Q6a, str] = {
-    Q6a.AGRICULTURE_AGRIFOOD_BIOREFINERIES: "§4 Agri-Food and Biorefineries",
-    Q6a.FOOD_PRODUCTION: "§4 Agri-Food and Biorefineries",
-    Q6a.PLASTICS_PACKAGING: "§5 Plastics and Packaging",
-    Q6a.BIOBASED_POLYMERS: "§5 Plastics and Packaging",
-    Q6a.WASTEWATER_SLUDGE_BIOFACTORIES: "§6 Wastewater and Biofactories",
-    Q6a.TEXTILE_LEATHER: "§7 Textile and Technical Textiles",
-    Q6a.WASTE_VALORIZATION: "§8 Waste Valorisation",
+    Q6a.AGRICULTURE_AGRIFOOD_BIOREFINERIES: "§20 Agri-Food and Biorefineries",
+    Q6a.FOOD_PRODUCTION: "§20 Agri-Food and Biorefineries",
+    Q6a.PLASTICS_PACKAGING: "§21 Plastics and Packaging",
+    Q6a.BIOBASED_POLYMERS: "§21 Plastics and Packaging",
+    Q6a.WASTEWATER_SLUDGE_BIOFACTORIES: "§22 Wastewater and Biofactories",
+    Q6a.TEXTILE_LEATHER: "§23 Textile and Technical Textiles",
+    Q6a.WASTE_VALORIZATION: "§24 Waste Valorisation",
 }
 
 
@@ -305,14 +306,14 @@ def _flow_notes(case: Case) -> list[dict[str, Any]]:
                 f"analysis until the study confirms it: do not change who pays whom; record this reading in "
                 f"the flow classification of the Data Collection File (Freedom-to-Act and the step of the "
                 f"decision tree), which the study documents.")})
-        # the Part 2 rules are LCA modelling rules, listed only with the LCA
+        # the sector rules are LCA modelling rules, listed only with the LCA
         # (#156): without it the note pointed to an empty list (Kimi test
         # 2026-11-04, A2-04)
         chapter = PART2_CHAPTER.get(f.sector) if f.sector and case.q3.env else None
         if chapter:
             notes.append({"code": "flow_part2_chapter",
                           "params": {"flow": f.name or f.id, "chapter": chapter.split(" ")[0]}, "message": (
-                f"{label}: the sector rules of D4.1 Part 2 {chapter} apply to it; they are listed under Sector rules.")})
+                f"{label}: the sector rules of D4.1 {chapter} apply to it; they are listed under Sector rules.")})
     return notes
 
 

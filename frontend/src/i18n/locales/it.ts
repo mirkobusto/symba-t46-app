@@ -347,7 +347,7 @@ const it: Locale = {
       q3: "Q3 dimensioni",
       q4: "Q4 uso dei risultati",
       q5: "Q5 chi paga chi, per flusso",
-      q5extra: "Per flusso: vendibile ad altri / settore Part 2",
+      q5extra: "Per flusso: vendibile ad altri / capitolo di settore D4.1",
       q6a: "Q6a settore",
       q6b: "Q6b maturità della tecnologia",
       q7: "Q7 concentrazione delle interazioni chiave",
@@ -698,9 +698,9 @@ const it: Locale = {
 
     q6a: {
       title: 'Q6a — Settore',
-      help: 'Il settore principale del caso, come descrizione. Le regole di settore della D4.1 Part 2 seguono il settore di ogni flusso scambiato, dichiarato nella tabella dei flussi.',
+      help: 'Il settore principale del caso, come descrizione. Le regole di settore della D4.1 §20-§24 seguono il settore di ogni flusso scambiato, dichiarato nella tabella dei flussi.',
       details:
-        'Il settore descrive il caso e apre alcuni campi specifici nel Data Collection File; le regole di settore della D4.1 Part 2 seguono il settore dichiarato per ogni flusso, perché i capitoli seguono ciò che si scambia. Scegli la corrispondenza più vicina al settore dominante del caso (l\'attore che contribuisce più massa/energia/valore). ' +
+        'Il settore descrive il caso e apre alcuni campi specifici nel Data Collection File; le regole di settore della D4.1 §20-§24 seguono il settore dichiarato per ogni flusso, perché i capitoli seguono ciò che si scambia. Scegli la corrispondenza più vicina al settore dominante del caso (l\'attore che contribuisce più massa/energia/valore). ' +
         'Esempi: Carta e cellulosa per Sokka 2011 (UPM Kymi); Cemento / costruzioni per Hashimoto 2010 (Kawasaki); Tessile / pelletteria per Daddi 2017 (distretto conciario); Acque reflue / fanghi / biofactories per Wiktor 2018; Chimica / fertilizzanti per Leiva 2025 Escombreras; Polimeri bio-based per Briassoulis. ' +
         'Per casi misti usa Multi-settore.',
       options: {
@@ -844,8 +844,8 @@ const it: Locale = {
 
     q11: {
       title: "Q11 — Che cosa confronta lo studio?",
-      help: "Facoltativa. Decide la base dell'unità funzionale; senza risposta vale l'unità orientata alla funzione della D4.1 Part 1.",
-      details: "La D4.1 Part 2 chiede che l'unità funzionale rifletta la funzione primaria del sistema (§4.3, §6.3, §8.3): un'unità basata sull'input (es. trattamento di 1 tonnellata di rifiuto) quando lo studio confronta modi di gestire un rifiuto o le prestazioni di un impianto o servizio; un'unità basata sull'output (es. 1 kg di prodotto, 1 MJ di energia) quando confronta prodotti con le alternative di mercato o sostiene un'affermazione di sostituzione; un sistema di unità funzionali quando le due funzioni sono co-primarie (Part 1 §5.3.2). La D4.2 §3.1 chiede per l'LCC un'unità doppia (rifiuto trattato + prodotto ottenuto) quando a guidare lo studio è la sostituzione di prodotto: i due deliverable divergono, e il tool segue la Part 2 per l'LCA e segnala la differenza.",
+      help: "Facoltativa. Decide la base dell'unità funzionale; senza risposta vale l'unità orientata alla funzione della D4.1 §5.3.1.",
+      details: "La D4.1 chiede che l'unità funzionale rifletta la funzione primaria del sistema (§20.3.2, §22.3.2, §24.3.1): un'unità basata sull'input (es. trattamento di 1 tonnellata di rifiuto) quando lo studio confronta modi di gestire un rifiuto o le prestazioni di un impianto o servizio; un'unità basata sull'output (es. 1 kg di prodotto, 1 MJ di energia) quando confronta prodotti con le alternative di mercato o sostiene un'affermazione di sostituzione; un sistema di unità funzionali quando le due funzioni sono co-primarie (D4.1 §5.3.2). La D4.2 §3.1 chiede per l'LCC un'unità doppia (rifiuto trattato + prodotto ottenuto) quando a guidare lo studio è la sostituzione di prodotto: i due deliverable divergono, e il tool segue la D4.1 per l'LCA e segnala la differenza.",
       options: {
         unset: 'Non lo so / non si confronta niente (lo strumento usa un\'unità costruita sul servizio reso)',
         waste_treatment: "Come si gestisce un residuo: vie di trattamento, prestazioni di un impianto o servizio (unità basata sull'input)",
@@ -896,13 +896,13 @@ const it: Locale = {
     },
     q5Note: 'Rispondi con l\'assetto attuale: quello concordato, o quello previsto se lo scambio non è ancora in essere. È un\'ipotesi di partenza, non un risultato: se lo studio cambia chi paga chi, torna qui e cambialo. Scegli «Nessuno paga, o non è ancora chiaro» quando è indeciso, invece di forzare una direzione.',
     emptyHint: 'Nessun flusso. Aggiungine almeno uno per caratterizzare la Q5 per-flusso.',
-    headers: { id: 'ID', name: 'Nome', q5: "Chi paga chi (Q5)", sellable: 'Vendibile ad altri?', sector: 'Settore (Parte 2)', configuration: "Configurazione (Parte 2)" },
+    headers: { id: 'ID', name: 'Nome', q5: "Chi paga chi (Q5)", sellable: 'Vendibile ad altri?', sector: 'Capitolo di settore della D4.1', configuration: "Configurazione (D4.1)" },
     q5Unset: "— scegli chi paga chi",
     sellable: { unset: '— senza risposta', yes: 'Sì', no: 'No' },
     sellableHint: "Se il partner non prendesse questo flusso, chi lo cede potrebbe venderlo a qualcun altro a un prezzo positivo? Sì indica un flusso modellato come co-prodotto. No da solo non indica un rifiuto: un unico acquirente che paga quanto pagherebbe un compratore indipendente (il prezzo del prodotto che il flusso sostituisce, al netto dei suoi costi in più per usarlo) indica comunque un co-prodotto; un flusso ceduto gratis, o un pagamento che divide solo i costi, indica un flusso modellato come rifiuto (D4.1 §8.3.3). Facoltativa: il risultato segnala quando non concorda con chi paga chi.",
-    sectorHint: 'Scegli il capitolo della D4.1 Part 2 di ciò che si scambia, non dell\'azienda: i residui agricoli e agroindustriali vanno in Agroalimentare (§4); i rifiuti urbani o misti, biorifiuti compresi (FORSU, scarti alimentari domestici), in Valorizzazione dei rifiuti (§8); i fanghi e le acque reflue trattate, anche quando riusate come acqua, in Acque reflue (§6); un prodotto o un vettore energetico ottenuto da un flusso (biometano, digestato, elettricità) nel capitolo di quel flusso. Dove §4 e §8 si sovrappongono sui biorifiuti, decide l\'origine (lettura T4.6 della Part 2 §3.3). Facoltativa: il risultato elenca le regole del capitolo. La D4.1 Part 2 ha capitoli solo per questi settori bio-based: per acciaio, cemento, calore, carta o chimica scegli «— nessuno di questi» e vale solo la Part 1. Il legno e i residui forestali (segatura, corteccia, lignina, liscivio nero) non hanno un capitolo della Part 2: scegli «— nessuno di questi».',
+    sectorHint: 'Scegli il capitolo di settore della D4.1 di ciò che si scambia, non dell\'azienda: i residui agricoli e agroindustriali vanno in Agroalimentare (§20); i rifiuti urbani o misti, biorifiuti compresi (FORSU, scarti alimentari domestici), in Valorizzazione dei rifiuti (§24); i fanghi e le acque reflue trattate, anche quando riusate come acqua, in Acque reflue (§22); un prodotto o un vettore energetico ottenuto da un flusso (biometano, digestato, elettricità) nel capitolo di quel flusso. Dove §20 e §24 si sovrappongono sui biorifiuti, decide l\'origine (lettura T4.6 della D4.1 §19.3). Facoltativa: il risultato elenca le regole del capitolo. La D4.1 ha capitoli di settore solo per questi settori bio-based: per acciaio, cemento, calore, carta o chimica scegli «— nessuno di questi» e valgono solo i suoi capitoli generali. Il legno e i residui forestali (segatura, corteccia, lignina, liscivio nero) non hanno un capitolo di settore: scegli «— nessuno di questi».',
     sectorNone: '— nessuno di questi',
-    configurationHint: "La configurazione tipica del flusso dentro il suo capitolo della Part 2 (D4.1 Part 2 §4.1-§8.1): il risultato indica il prodotto convenzionale che sostituisce. Scegli prima il settore. Se nessuna configurazione corrisponde al tuo flusso (per esempio biorifiuti trasformati in materiali o bioplastiche, che la Part 2 descrive solo per i residui agroindustriali, §4.1), lascia «nessuna di queste / non risposta»: una volta scelto il settore, le regole del suo capitolo valgono comunque.",
+    configurationHint: "La configurazione tipica del flusso dentro il suo capitolo di settore (D4.1 §20.1-§24.1): il risultato indica il prodotto convenzionale che sostituisce. Scegli prima il settore. Se nessuna configurazione corrisponde al tuo flusso (per esempio biorifiuti trasformati in materiali o bioplastiche, che la D4.1 descrive solo per i residui agroindustriali, §20.1), lascia «nessuna di queste / non risposta»: una volta scelto il settore, le regole del suo capitolo valgono comunque.",
     configurationNone: "— nessuna di queste / non risposta",
     plainConfigurationHint: "«Tipo di riuso» è facoltativo. Se nessuno dei tipi elencati corrisponde al tuo scambio (per esempio biorifiuti trasformati in materiali o bioplastiche), lascia «nessuna di queste / non risposta»: le regole del settore che hai scelto valgono comunque.",
     configurations: {
@@ -1172,8 +1172,8 @@ const it: Locale = {
           where_unset: "del paese in cui sono gli impianti",
           transport: 'Ogni scambio è studiato con il suo trasporto: camion o condotte, percorsi e distanze reali, carichi e ritorni a vuoto, e la distanza oltre la quale i camion annullano il beneficio (D4.1 §13.3.1).',
           transportLcc: 'Il costo del trasporto di ogni scambio, e la distanza oltre la quale non conviene più (D4.2 §4.3).',
-          fieldSpreading: 'Lo studio conta ciò che succede quando digestato, compost o fertilizzante recuperato vengono sparsi sui campi: ammoniaca nell\'aria, nitrati nell\'acqua (D4.1 Part 2 §4.3.3, §6.3.3).',
-          notCovered: "Odori e rumore non sono categorie d'impatto di queste linee guida (la D4.1 Part 2 §9.3 li elenca fra gli effetti di solito lasciati fuori); lo sono aria, acqua e tossicità locali. Odori e rumore di solito si esaminano quando gli impianti vengono autorizzati, non in questo studio: per questi, chiedete al vostro comune o all'autorità che rilascia l'autorizzazione. Ogni effetto locale che lo studio lascia fuori va dichiarato come punto cieco noto (D4.1 §12.3.5): potete chiedere a chi ha preparato lo studio di nominare questi.",
+          fieldSpreading: 'Lo studio conta ciò che succede quando digestato, compost o fertilizzante recuperato vengono sparsi sui campi: ammoniaca nell\'aria, nitrati nell\'acqua (D4.1 §20.3.3, §22.3.3).',
+          notCovered: "Odori e rumore non sono categorie d'impatto di queste linee guida (la D4.1 §25.3 li elenca fra gli effetti di solito lasciati fuori); lo sono aria, acqua e tossicità locali. Odori e rumore di solito si esaminano quando gli impianti vengono autorizzati, non in questo studio: per questi, chiedete al vostro comune o all'autorità che rilascia l'autorizzazione. Ogni effetto locale che lo studio lascia fuori va dichiarato come punto cieco noto (D4.1 §10.3.5): potete chiedere a chi ha preparato lo studio di nominare questi.",
         },
         flowCost: {
           a: "tariffa di conferimento: chi lo cede paga la tariffa negoziata; i costi a monte restano fuori (costo zero) solo se il residuo è inevitabile (D4.2 §6.3)",
@@ -1182,7 +1182,7 @@ const it: Locale = {
           d: "prezzo di trasferimento negoziato: un co-prodotto determinante, quindi il costo zero non si applica (D4.1 §8.3.6, passo 2)",
           e: "aggregato nella fonte: dare un prezzo a ogni flusso che si può nominare",
         },
-        noChapter: "Nessun capitolo della D4.1 Part 2 riguarda i flussi dichiarati: vale solo la Part 1",
+        noChapter: "Nessun capitolo di settore della D4.1 (§20-§24) riguarda i flussi dichiarati: valgono solo i suoi capitoli generali",
         flowTreatment: {
           waste: "carico zero: modellato come rifiuto, senza carico per chi lo riceve dal punto in cui il residuo raggiunge per la prima volta un valore non negativo (D4.1 §8.3.6, passo 4); nell'E-LCC, costo zero solo se il residuo è anche inevitabile (D4.2 §6.3)",
           wasteLca: "carico zero: modellato come rifiuto, senza carico per chi lo riceve dal punto in cui il residuo raggiunge per la prima volta un valore non negativo (D4.1 §8.3.6, passo 4)",
@@ -1233,7 +1233,7 @@ const it: Locale = {
         fuLcc_function: 'Il portafoglio di funzioni che la rete svolge, ciascuna con i suoi costi evitati e ricavi (D4.2 §3.1)',
       },
       why: {
-        noChapter: "la Part 2 copre cinque settori bio-based e nessun flusso è dichiarato in uno di essi",
+        noChapter: "la D4.1 §20-§24 copre cinque settori bio-based e nessun flusso è dichiarato in uno di essi",
         flows: "chi paga chi per ogni flusso (Q5)",
         horizonUnanswered: "nessun anno di esercizio, periodo, vita degli asset o maturità della tecnologia indicati, quindi si assume il presente; se gli impianti funzioneranno oltre {{threshold}} anni, rispondi a Q8",
         lccNoPolicyNoLca: "nessun obiettivo pubblico (Q10): i costi di ogni partner, consolidati per la rete",
@@ -1388,18 +1388,18 @@ const it: Locale = {
       },
       running_but_future: "Q2 dice che gli scambi avvengono già, ma Q8 colloca l'esercizio in un anno futuro o Q6b mette la tecnologia chiave sotto TRL 7. Uno scambio in corso si misura oggi: controlla Q2, Q8 e Q6b. Intanto lo scenario di riferimento e i tempi della valutazione dei costi seguono Q2, il background futuro segue Q8 e Q6b.",
       design_without_screening: "Lo studio progetta, espande o ristruttura una rete ed è modellato come Situazione A. D4.1 §4.2.3: questi studi richiedono lo screening di mercato ILCD (Mattila et al. 2012); senza, lo studio resta A, con la Situazione B come analisi di sensibilità. Documenta lo screening, oppure esegui B come sensibilità.",
-      flow_part2_chapter: "Flusso «{{flow}}»: gli si applicano le regole di settore della D4.1 Part 2 {{chapter}}; sono elencate in Regole di settore.",
-      case_sector_without_flow: "Il settore del caso appartiene alla D4.1 Part 2 {{chapter}}, ma nessun flusso dichiara quel capitolo, quindi le sue regole di settore non sono elencate. I capitoli seguono ciò che si scambia: dichiara il settore della Part 2 di ogni flusso nella tabella dei flussi.",
-      flow_configuration_unknown: "Flusso «{{flow}}»: la configurazione «{{configuration}}» non è una di quelle della D4.1 Part 2.",
+      flow_part2_chapter: "Flusso «{{flow}}»: gli si applicano le regole di settore della D4.1 {{chapter}}; sono elencate in Regole di settore.",
+      case_sector_without_flow: "Il settore del caso appartiene alla D4.1 {{chapter}}, ma nessun flusso dichiara quel capitolo, quindi le sue regole di settore non sono elencate. I capitoli seguono ciò che si scambia: dichiara il capitolo di settore di ogni flusso nella tabella dei flussi.",
+      flow_configuration_unknown: "Flusso «{{flow}}»: la configurazione «{{configuration}}» non è una delle configurazioni tipiche della D4.1 §20-§24.",
       flow_configuration_other_chapter: "Flusso «{{flow}}»: la sua configurazione appartiene a {{chapter}}, non al capitolo dichiarato {{declared}}; sono elencate le regole di entrambi i capitoli.",
       b_consequential_over_pef: "La Situazione B chiede una modellazione conseguenziale sulla tecnologia marginale (D4.1 Tabella 1), mentre l'allineamento alle politiche UE (Q4 = D) chiede la Circular Footprint Formula della PEF, una ripartizione attribuzionale che la D4.1 §7.3.2 dice obbligatoria per gli studi allineati alle politiche UE. Scelta T4.6: governa il modello conseguenziale e la CFF si esegue come analisi di sensibilità; dichiara entrambe nella carta metodologica (D4.1 §7.3.3; D4.2 §2.2).",
       b_lcc_not_consequential: 'Situazione B: l\'LCA sostituisce la tecnologia marginale (D4.1 Tabella 1), mentre l\'LCC ambientale valuta i prodotti spostati al prezzo medio di mercato di ciò che sostituiscono (D4.2 §6.2): questo strumento non ha una formulazione conseguenziale del costing. La D4.2 §2.2 chiede un solo paradigma, identico fra LCA e LCC: dichiara la differenza nella carta metodologica come deviazione metodologica, e valuta i prodotti spostati al prezzo del fornitore marginale in un\'analisi di sensibilità.',
       flow_interdependent_but_marketable: 'Flusso «{{flow}}»: Q5 dice che chi lo cede ha cambiato il processo per questo partner, e il flusso si venderebbe anche ad altri. Le due cose possono convivere per un co-prodotto determinante (D4.1 §8.3.6, passo 2). Verifica: se la modifica è stata fatta per le specifiche di questo partner, tieni d; se è stata fatta per raggiungere qualunque acquirente (un essiccatoio che rende la polpa un mangime vendibile), il flusso è un co-prodotto dipendente (Q5 = c, sostituzione con fattore di qualità Q) e l\'impianto è un bene dedicato (Q12). La nota non cambia mai Q5.',
     },
-    sectorChapters: { '§4': "§4 Agroalimentare e bioraffinerie", '§5': "§5 Plastica e imballaggi", '§6': "§6 Acque reflue e biofabbriche", '§7': "§7 Tessile e tessili tecnici", '§8': "§8 Valorizzazione dei rifiuti" },
+    sectorChapters: { '§20': "§20 Agroalimentare e bioraffinerie", '§21': "§21 Plastica e imballaggi", '§22': "§22 Acque reflue e biofabbriche", '§23': "§23 Tessile e tessili tecnici", '§24': "§24 Valorizzazione dei rifiuti" },
     sectorRules: {
-      title: 'Regole di settore (D4.1 Part 2)',
-      lead: "Le regole che la D4.1 Part 2 dà per i settori toccati dal tuo caso. Il tool non le applica al posto tuo: documenta nello studio come hai rispettato ciascuna. Dove una regola indica una condizione, è lo studio a stabilire se vale: il tool elenca la regola, non verifica la condizione.",
+      title: 'Regole di settore (D4.1 §20-§25)',
+      lead: "Le regole che la D4.1 (§20-§25) dà per i settori toccati dal tuo caso. Il tool non le applica al posto tuo: documenta nello studio come hai rispettato ciascuna. Dove una regola indica una condizione, è lo studio a stabilire se vale: il tool elenca la regola, non verifica la condizione.",
       appliesWhen: "Vale quando: {{condition}}",
       activatedBy: 'Valgono per: {{reasons}}',
       byFlow: 'il flusso «{{name}}»',

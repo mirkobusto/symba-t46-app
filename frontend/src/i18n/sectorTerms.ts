@@ -1,4 +1,4 @@
-// D4.1 Part 2 sector rules and configurations in the reader's language.
+// D4.1 sector rules and configurations (§20-§25) in the reader's language.
 //
 // The engine sends each rule in English (sector_overlays.json). The
 // translations live in sectorTerms.json, keyed by rule id (statements), by the

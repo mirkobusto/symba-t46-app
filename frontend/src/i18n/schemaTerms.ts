@@ -244,7 +244,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CDP-08': {
         name: 'Weighting/Aggregation Tension',
-        body: 'ISO 14044 excludes weighting from comparative assertions disclosed to the public and D4.1 §12.3.4 discourages it elsewhere; D4.3 §9.3 discourages a single social score; readers ask for one number',
+        body: 'ISO 14044 excludes weighting from comparative assertions disclosed to the public and D4.1 §10.3.4 discourages it elsewhere; D4.3 §9.3 discourages a single social score; readers ask for one number',
         resolution: 'No weighted or single score in public disclosure (IR-10); internally, three dashboards kept apart (IR-04). Under EU policy alignment (Q4 = D) the EF single score may be reported as the PEF method requires, next to the disaggregated results',
       },
       'CDP-09': {
@@ -496,7 +496,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CDP-08': {
         name: 'Tensione su pesatura e aggregazione',
-        body: 'La ISO 14044 esclude la pesatura dalle asserzioni comparative divulgate al pubblico e la D4.1 §12.3.4 la sconsiglia negli altri casi; la D4.3 §9.3 sconsiglia un punteggio sociale unico; i lettori chiedono un numero solo',
+        body: 'La ISO 14044 esclude la pesatura dalle asserzioni comparative divulgate al pubblico e la D4.1 §10.3.4 la sconsiglia negli altri casi; la D4.3 §9.3 sconsiglia un punteggio sociale unico; i lettori chiedono un numero solo',
         resolution: 'Nessun punteggio pesato o unico nella divulgazione pubblica (IR-10); internamente, tre cruscotti tenuti separati (IR-04). Con l\'allineamento alle politiche UE (Q4 = D) il punteggio unico EF si può riportare come chiede il metodo PEF, accanto ai risultati disaggregati',
       },
       'CDP-09': {
@@ -748,7 +748,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CDP-08': {
         name: 'Tension sur la pondération et l\'agrégation',
-        body: 'L\'ISO 14044 exclut la pondération des affirmations comparatives divulguées au public et la D4.1 §12.3.4 la déconseille ailleurs ; la D4.3 §9.3 déconseille un score social unique ; les lecteurs demandent un seul chiffre',
+        body: 'L\'ISO 14044 exclut la pondération des affirmations comparatives divulguées au public et la D4.1 §10.3.4 la déconseille ailleurs ; la D4.3 §9.3 déconseille un score social unique ; les lecteurs demandent un seul chiffre',
         resolution: 'Aucun score pondéré ou unique dans la divulgation publique (IR-10) ; en interne, trois tableaux de bord séparés (IR-04). Avec l\'alignement sur les politiques de l\'UE (Q4 = D), le score unique EF peut être présenté comme l\'exige la méthode PEF, à côté des résultats désagrégés',
       },
       'CDP-09': {
@@ -1000,7 +1000,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CDP-08': {
         name: 'Spannung um Gewichtung und Aggregation',
-        body: 'ISO 14044 schließt Gewichtung bei zur Veröffentlichung bestimmten vergleichenden Aussagen aus und D4.1 §12.3.4 rät sonst davon ab; D4.3 §9.3 rät von einem einzigen sozialen Wert ab; Leser wollen eine Zahl',
+        body: 'ISO 14044 schließt Gewichtung bei zur Veröffentlichung bestimmten vergleichenden Aussagen aus und D4.1 §10.3.4 rät sonst davon ab; D4.3 §9.3 rät von einem einzigen sozialen Wert ab; Leser wollen eine Zahl',
         resolution: 'Kein gewichteter oder einzelner Wert in der Veröffentlichung (IR-10); intern drei getrennte Dashboards (IR-04). Bei Ausrichtung auf EU-Politiken (Q4 = D) darf der EF-Einzelwert so angegeben werden, wie die PEF-Methode es verlangt, neben den aufgeschlüsselten Ergebnissen',
       },
       'CDP-09': {
@@ -1252,7 +1252,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CDP-08': {
         name: 'Tensión sobre ponderación y agregación',
-        body: 'La ISO 14044 excluye la ponderación de las aseveraciones comparativas divulgadas al público y la D4.1 §12.3.4 la desaconseja en otros casos; la D4.3 §9.3 desaconseja una puntuación social única; los lectores piden un solo número',
+        body: 'La ISO 14044 excluye la ponderación de las aseveraciones comparativas divulgadas al público y la D4.1 §10.3.4 la desaconseja en otros casos; la D4.3 §9.3 desaconseja una puntuación social única; los lectores piden un solo número',
         resolution: 'Ninguna puntuación ponderada o única en la divulgación pública (IR-10); internamente, tres paneles separados (IR-04). Con la alineación con las políticas de la UE (Q4 = D), la puntuación única EF puede presentarse como exige el método PEF, junto a los resultados desagregados',
       },
       'CDP-09': {

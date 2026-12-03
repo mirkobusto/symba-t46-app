@@ -25,13 +25,13 @@ type Q5Letter = 'a' | 'b' | 'c' | 'd' | 'e'
 const flows = (...qs: Q5Letter[]) =>
   qs.map((q, i) => ({ id: `f${i + 1}`, name: `Flow ${i + 1}`, q5: q }))
 
-// flows the paper names: "flow1" told the reviewer nothing and kept the Part 2
+// flows the paper names: "flow1" told the reviewer nothing and kept the sector
 // chapters from showing (UX round 2026-11-02)
 const named = (...pairs: [Q5Letter, string][]) =>
   pairs.map(([q, name], i) => ({ id: `f${i + 1}`, name, q5: q }))
 
-// the Part 2 sector of what is exchanged, on every flow of a case whose Q6a is
-// a Part 2 chapter: otherwise the chapter's rules are not listed and the result
+// the D4.1 sector chapter of what is exchanged, on every flow of a case whose Q6a is
+// a sector chapter: otherwise the chapter's rules are not listed and the result
 // asks for it (preset alignment 2026-11-03)
 const inSector = (sector: Q6a, fs: ReturnType<typeof flows>) => fs.map((f) => ({ ...f, sector }))
 

@@ -9,7 +9,7 @@ import { usePreferenceStore } from '../store/preferenceStore'
 
 const Q5_KEYS: Q5[] = ['a', 'b', 'c', 'd', 'e']
 
-// Sectors that have a chapter in D4.1 Part 2 (§4-§8); the engine names it in
+// Sectors that have a sector chapter in D4.1 (§20-§24); the engine names it in
 // a note. Labels are the Q6a ones.
 const PART2_SECTORS: Q6a[] = [
   'agriculture_agrifood_biorefineries',
@@ -29,7 +29,7 @@ function sellableValue(f: Flow): string {
 interface Props {
   flows: Flow[]
   onChange: (next: Flow[]) => void
-  /** The study has the environmental dimension: the Part 2 sector and
+  /** The study has the environmental dimension: the sector chapter and
    * configuration columns list LCA modelling rules only, so they are hidden
    * without it (stored values kept; P6-13, decided by Fable). */
   lca?: boolean
@@ -50,7 +50,7 @@ function nextId(existing: Flow[], now = Date.now()): string {
 
 export default function FlowsEditor({ flows, onChange, lca = true }: Props) {
   const { t } = useTranslation()
-  // guided mode: who pays whom in words, headers without "Part 2", and a
+  // guided mode: who pays whom in words, headers without "D4.1", and a
   // sector hint that says when to leave it empty (UX round 2026-11-03: the
   // table was where a newcomer gave up, P3-04, P7-03)
   const guided = usePreferenceStore((s) => s.mode) === 'guided'

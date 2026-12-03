@@ -1,15 +1,15 @@
-"""Sector rules of D4.1 Part 2 for the chapters a case touches.
+"""Sector rules of D4.1 (sector chapters §19-§25) for the chapters a case touches.
 
-D4.1 Part 2 gives modelling rules for five sectors (§4-§8) and their LCIA
-categories (§9). They live in `schemas/sector_overlays.json`, one entry per
+D4.1 gives modelling rules for five sectors (§20-§24) and their LCIA
+categories (§25). They live in `schemas/sector_overlays.json`, one entry per
 chapter, and reach the user as mandates: the engine does not compute with them,
 it lists the ones that apply so the analyst can document how each was met.
 
-A chapter applies when a flow declares it (`Flow.sector`, the D4.1 Part 2 sector
-of what is exchanged, or `Flow.configuration`). The test on real cases showed
+A chapter applies when a flow declares it (`Flow.sector`, the D4.1 sector
+chapter of what is exchanged, or `Flow.configuration`). The test on real cases showed
 that the chapters follow what is exchanged, not the industry of the company
 (review report, 2026-10-15); since 2026-10-18 the case sector (Q6a) only
-describes the case, and a note says when it names a Part 2 chapter that no flow
+describes the case, and a note says when it names a sector chapter that no flow
 declares.
 """
 from __future__ import annotations
@@ -48,7 +48,7 @@ def run(case: Case, schemas: LoadedSchemas) -> Case:
     chapter, the reason it applies and the deliverable lines."""
     overlays = schemas.sector_overlays.get("overlays") or {}
     if not case.q3.env:
-        # the Part 2 rules are LCA modelling rules: none applies without the LCA
+        # the sector rules are LCA modelling rules: none applies without the LCA
         case.sector_rules = []
         return case
     answers = Answers.from_case(case)
@@ -104,9 +104,9 @@ def run(case: Case, schemas: LoadedSchemas) -> Case:
     if case_chapter and case_chapter not in chapters_for(case, overlays):
         case.warnings.append({"code": "case_sector_without_flow", "params": {
             "chapter": overlays[case_chapter]["chapter"].split(" ")[0]}, "message": (
-            f"The case sector belongs to D4.1 Part 2 {overlays[case_chapter]['chapter']}, but no flow declares "
+            f"The case sector belongs to D4.1 {overlays[case_chapter]['chapter']}, but no flow declares "
             "that chapter, so its sector rules are not listed. The chapters follow what is exchanged: declare "
-            "the Part 2 sector of each flow in the flows table.")})
+            "the sector chapter of each flow in the flows table.")})
 
     for flow in case.flows:
         if not flow.configuration:
@@ -114,7 +114,7 @@ def run(case: Case, schemas: LoadedSchemas) -> Case:
         if flow.configuration not in configurations:
             case.warnings.append({"code": "flow_configuration_unknown",
                                   "params": {"flow": flow.name, "configuration": flow.configuration}, "message": (
-                f"Flow '{flow.name}': configuration '{flow.configuration}' is not one of D4.1 Part 2.")})
+                f"Flow '{flow.name}': configuration '{flow.configuration}' is not one of the typical configurations of D4.1 §20-§24.")})
             continue
         declared = sector_to_chapter.get(flow.sector.value) if flow.sector else None
         chapter_key = configurations[flow.configuration][0]

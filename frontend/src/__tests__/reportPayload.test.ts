@@ -56,12 +56,12 @@ describe('report payload', () => {
   it('words the sector rules as the page does, without the line numbers', async () => {
     await i18n.changeLanguage('it')
     const rule: SectorRule = {
-      chapter_key: 'agrifood', chapter: '§4 Agri-Food and Biorefineries', activated_by: [{ kind: 'flow', name: 'Siero' }],
+      chapter_key: 'agrifood', chapter: '§20 Agri-Food and Biorefineries', activated_by: [{ kind: 'flow', name: 'Siero' }],
       id: 'p2_agrifood_01', group: 'boundary', strength: 'must', applies_when: null,
-      statement: 'English statement', source: 'D4.1 Part 2 §4.2', lines: 'L00393',
+      statement: 'English statement', source: 'D4.1 §20.2', lines: 'L01172',
     }
     const [chapter] = reportSector([rule], i18n.t, 'it')
-    expect(chapter.chapter).toMatch(/^§4 /)
+    expect(chapter.chapter).toMatch(/^§20 /)
     expect(chapter.reason).toContain('Siero')
     expect(chapter.rules[0].strength).toBe(i18n.t('result.sectorRules.strength.must'))
     expect(JSON.stringify(chapter)).not.toContain('L00393')

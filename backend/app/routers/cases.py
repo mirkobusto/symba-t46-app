@@ -147,7 +147,7 @@ def shown_ilcd(case: Case) -> str | None:
 def case_sectors(case: Case) -> list[str]:
     """The sectors a case touches, as the dashboards count them: the case
     sector (Q6a, optional and only descriptive) and the sector declared on each
-    flow, which is what decides the D4.1 Part 2 chapters. Counting Q6a alone
+    flow, which is what decides the D4.1 sector chapters. Counting Q6a alone
     made "not answered" the most common sector (UX round 6, P7-23). A case
     counts once per sector, so the counts can add up to more than the cases."""
     found = {case.q6a.value} if case.q6a else set()

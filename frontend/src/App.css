@@ -2720,6 +2720,33 @@ kbd {
   outline-offset: 1px;
 }
 
+/* "I have read the privacy notice and accept the terms of use" on the Register tab */
+.auth-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--slate-700);
+}
+
+.auth-terms input {
+  margin-top: 3px;
+  flex: none;
+}
+
+/* the notice over every page for an account that has not accepted the current terms (TermsGate) */
+.terms-gate-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.terms-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 .auth-skip {
   text-align: center;
   margin: 8px 0 0;
@@ -2728,6 +2755,124 @@ kbd {
 
 .auth-skip a {
   color: var(--slate-500);
+}
+
+/* My account (/account): the account, the file of its data, erasure */
+
+.account {
+  max-width: 720px;
+}
+
+.account .account-card {
+  margin-top: var(--dd-space-4);
+}
+
+.account .account-card h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.account-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--dd-space-3) var(--dd-space-6);
+  margin: 0 0 12px;
+}
+
+.account-facts dt {
+  font-size: 0.8rem;
+  color: var(--dd-text-muted);
+}
+
+.account-facts dd {
+  margin: 2px 0 0;
+  /* a long address must not push the card past a phone screen */
+  overflow-wrap: anywhere;
+}
+
+.account-note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dd-space-2);
+  margin-top: var(--dd-space-4);
+}
+
+.account-status {
+  margin: 10px 0 0;
+  color: var(--dd-text-soft);
+}
+
+.account-danger {
+  border-color: var(--dd-danger);
+}
+
+.account-danger ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.account-admin-note {
+  background: var(--dd-accent-bg);
+  border: 1px solid var(--dd-border);
+  border-radius: var(--dd-radius);
+  padding: 10px 14px;
+  margin: 0 0 12px;
+}
+
+.account-delete-form {
+  margin-top: var(--dd-space-4);
+}
+
+.account-delete-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.account-delete-form fieldset:disabled {
+  opacity: 0.55;
+}
+
+.account-delete-form .account-actions {
+  margin-top: 0;
+}
+
+.account-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.account-confirm input {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+.account-delete-form .btn:focus-visible,
+.account-confirm input:focus-visible {
+  outline: 2px solid var(--dd-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .account-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .account-actions .btn {
+    flex: 1 1 100%;
+  }
 }
 
 /* Layout header — user block */
@@ -3051,6 +3196,14 @@ kbd {
 .dd-topbar-logout:hover {
   border-color: var(--dd-brand);
   color: var(--dd-brand);
+}
+
+/* the "My account" link is a link drawn as the sign-out pill */
+a.dd-topbar-logout {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
 }
 
 .dd-topbar-signin {

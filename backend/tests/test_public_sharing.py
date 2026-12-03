@@ -19,7 +19,7 @@ CASE = {
 
 
 def _auth(client, email: str) -> dict:
-    r = client.post("/api/auth/register", json={"email": email, "password": "hunter2-strong"})
+    r = client.post("/api/auth/register", json={"email": email, "password": "hunter2-strong", "accept_terms": True})
     assert r.status_code == 201, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 

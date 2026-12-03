@@ -226,6 +226,7 @@ const en = {
     copyright: 'Copyright © {{year}} Symba Project, All Rights Reserved.',
     privacy: 'Privacy policy',
     cookies: 'Browser storage',
+    terms: "Terms of use",
   },
 
   // Header (SiteHeader) — website-style navigation back to symbaproject.eu.
@@ -387,14 +388,14 @@ const en = {
   privacy: {
     "title": "Privacy and data storage",
     "draft": "DRAFT for legal review, not yet the privacy notice of record. Items in [square brackets] are for the controller of this deployment to complete.",
-    "updated": "Version: draft 2, 2026-11-03.",
+    "updated": "Version: draft 3, 2026-12-03.",
     "languageNote": "",
     "sections": [
       {
         "id": "controller",
         "title": "1. Who is responsible",
         "paragraphs": [
-          "[PLACEHOLDER: the SYMBA partner that operates this subdomain: name, address, contact. To be completed by the owner.]",
+          "The controller of the data processed by this tool is ENCO S.r.l., Via Michelangelo Schipa 115, 80122 Napoli (Italy), VAT/tax code 05195140636. Contact for privacy requests: info@enco-consulting.it (certified email: enco-consulting@pec.it). No Data Protection Officer has been appointed [PLACEHOLDER: confirm].",
           "The project website https://www.symbaproject.eu/ has its own privacy policy, which covers the website. This page covers this tool."
         ],
         "items": []
@@ -403,7 +404,8 @@ const en = {
         "id": "what",
         "title": "2. What this tool does",
         "paragraphs": [
-          "It helps practitioners configure the methodology of a life-cycle study of an industrial symbiosis (Horizon Europe project SYMBA, Grant Agreement 101135562, task T4.6) and prepare the data collection file and reports. It does not compute environmental, cost or social results."
+          "It helps practitioners configure the methodology of a life-cycle study of an industrial symbiosis (Horizon Europe project SYMBA, Grant Agreement 101135562, task T4.6) and prepare the data collection file and reports. It does not compute environmental, cost or social results.",
+          "Using it with an account is subject to the [Terms of use](/terms). You accept them, after reading this notice, when you create your account (accounts that existed before are asked at their next visit). The tool keeps the date and the version you accepted."
         ],
         "items": []
       },
@@ -412,17 +414,19 @@ const en = {
         "title": "3. What we keep",
         "paragraphs": [],
         "items": [
-          "Your account: email address, a bcrypt hash of your password (never the password itself), your role and the creation date. The email also sits inside the sign-in token (valid 12 hours) that your browser keeps. Registration is open to anyone unless the operator has closed it; only the operator's address becomes administrator.",
+          "Your account: email address, a bcrypt hash of your password (never the password itself), your role, the creation date, and the date and version of the terms you accepted. Registration is open to anyone unless the operator has closed it.",
           "The cases you save: name, questionnaire answers, flows, optional sites (coordinates, country), the content of the data collection file (actor names, contact roles, costs), scoring data, the owner, and a public link name if you share a report.",
-          "Technical logs: the server's access log records the visitor's IP address, the time, the path and the status of each request; it goes to the container log of the host, rotated at 5 files of 10 MB. [PLACEHOLDER: logs of the reverse proxy or TLS terminator in front of the tool.]",
-          "In your browser (local storage, not cookies): symba-auth (sign-in), symba-case-draft and symba-dcf-draft (unsaved work), symba-preferences and symba-language. The tool sets no cookies and loads its fonts from its own server, with no request to third parties."
+          "Technical logs: the access log of the application server records, for each request, the visitor's IP address, the time, the path and the status. Behind the proxy it is the address of the real visitor. It goes to the container log of the server, which keeps the last 5 files of 10 MB and overwrites the oldest, so how long a line stays depends on the traffic.",
+          "The reverse proxy (Caddy) in front of the tool is set up without an access log: the Caddyfile of the project has no log directive. Its own container log (start-up, certificate renewal, errors) has the same rotation and may contain IP addresses. [PLACEHOLDER: confirm that the live server runs this configuration unchanged, or say how long the proxy keeps access logs.]",
+          "In your browser (local storage, not cookies): symba-auth (your sign-in token, valid 12 hours, with your email and role), symba-case-draft and symba-dcf-draft (work not saved yet), symba-preferences (mode and closed hints) and symba-language. The session storage of the tab holds symba-stale-chunk-reload, a time stamp used to reload the page once after an update. Signing out removes your sign-in and empties the two drafts. The tool sets no cookies and loads its fonts from its own server, with no request to third parties."
         ]
       },
       {
         "id": "purposes",
         "title": "4. Why, and on what legal basis",
         "paragraphs": [
-          "[PLACEHOLDER: purposes and legal basis, to be completed by the controller: operating the tool and its accounts for the SYMBA project (GA 101135562), security of the service.]"
+          "The tool processes your data to provide the service you ask for: the account, the saved cases, the reports and the data collection file. The legal basis is the provision of that service, GDPR article 6(1)(b) [to be confirmed by the controller].",
+          "It also processes technical data (logs and backups) to keep the service secure. The legal basis is the legitimate interest of the controller in the security of the service, GDPR article 6(1)(f) [to be confirmed by the controller]."
         ],
         "items": []
       },
@@ -430,25 +434,47 @@ const en = {
         "id": "recipients",
         "title": "5. Who can see it",
         "paragraphs": [
-          "Hosting provider: [PLACEHOLDER]. A saved case is not public: its report can be read at a link of the form /r/… only after its owner turns sharing on in the Share dialog, and stops being readable when sharing is turned off. While shared, anyone who has the link can read the report: the answers and the names of the flows, without flow notes, quantities, sites or scenarios. The name and the contact written in \"Prepared by\" and \"Contact for this case\" are published on the report by the user's choice; leave them empty to publish neither. Saving a case on the server requires an account; each saved case can be read and changed only by its owner and by the administrator (the first account registered), who can read and change every case: do not enter personal data of third parties."
+          "Hosting: the tool runs on a virtual server rented from Contabo GmbH (Germany), in its \"Hub Europe\" location [PLACEHOLDER: confirm the data centre country]. The provider acts as processor [PLACEHOLDER: data processing agreement with the provider]. The operator of the tool, who runs the server, can also reach the database and its backups.",
+          "A saved case is not public: its report can be read at a link of the form /r/… only after its owner turns sharing on in the Share dialog, and stops being readable when sharing is turned off. While shared, anyone who has the link can read the report: the answers and the names of the flows, without flow notes, quantities, sites or scenarios. The name and the contact written in \"Prepared by\" and \"Contact for this case\" are published on the report by the user's choice; leave them empty to publish neither.",
+          "Saving a case on the server requires an account. Each saved case can be read and changed only by its owner and by the administrator. The administrator is the account of the email address fixed in the configuration of the tool. It can read and change every saved case: do not enter personal data of third parties."
         ],
         "items": []
+      },
+      {
+        "id": "security",
+        "title": "6. How it is protected",
+        "paragraphs": [],
+        "items": [
+          "Passwords are stored only as bcrypt hashes, never in clear.",
+          "The connection is encrypted (HTTPS) and the server tells browsers to use only HTTPS (HSTS, for one year).",
+          "Sign-in tokens are valid for 12 hours; after that you sign in again.",
+          "A saved case is private to its owner and the administrator until the owner shares it."
+        ]
       },
       {
         "id": "storage",
-        "title": "6. How long, and how to delete",
+        "title": "7. How long, and how to delete",
         "paragraphs": [
-          "Nothing is deleted automatically. You can delete your cases and the data collection content of a case from the tool. Deleting your account is not self-service yet: write to [PLACEHOLDER: contact]. Backups: [PLACEHOLDER: frequency and retention]."
+          "Nothing is deleted automatically. [PLACEHOLDER: how long the controller keeps the data, for instance until N years after the end of the project.]",
+          "You delete the cases you saved, with their data collection content and scores, from the tool. On the [My account](/account) page you can also delete your whole account: your account, all your saved cases, their data collection content and their scores are removed. The administrator's account cannot be deleted there."
         ],
-        "items": []
+        "items": [
+          "Backups: every night the database is copied. The last 14 nightly copies are kept on the server, and one copy is also pulled every day to a computer of the operator of the tool. [PLACEHOLDER: how long that copy is kept.]",
+          "Data you delete disappear from the backups when the copies that contain them are overwritten: about 14 days on the server."
+        ]
       },
       {
         "id": "rights",
-        "title": "7. Your rights",
+        "title": "8. Your rights",
         "paragraphs": [
-          "Under the GDPR (articles 15 to 22) you can ask for access, rectification, erasure, restriction, portability and object to processing: [PLACEHOLDER: contact]. You can complain to the supervisory authority: [PLACEHOLDER: authority]."
+          "Under the GDPR (articles 15 to 22) you have rights over your personal data."
         ],
-        "items": []
+        "items": [
+          "Access and portability: on the [My account](/account) page, \"Download my data\" gives you everything the tool holds about you, as a JSON file.",
+          "Erasure: on the same page, \"Delete my account\" removes your account, all your saved cases, their data collection content and their scores.",
+          "Rectification, restriction of processing, objection and the other rights: write to info@enco-consulting.it (certified email: enco-consulting@pec.it).",
+          "You can complain to the supervisory authority: the Garante per la protezione dei dati personali (Italy), www.garanteprivacy.it."
+        ]
       }
     ]
   },
@@ -478,6 +504,58 @@ const en = {
       'SYMBA T4.6 helps whoever sets up a life-cycle sustainability assessment of an industrial symbiosis: it derives, from a questionnaire about the case, which methodology applies, which practices have to be documented, and which data to collect from the partners of the network. It does not compute the results: whoever carries out the study calculates the figures outside the tool, and nobody calculates them automatically; this version cannot load them into a case yet.',
     p2:
       'The questionnaire (Q0-Q12; Q9 sets the ILCD situation, Q10 the societal LCC) drives the activation of 186 Phase 1 nodes plus 40 cross-method validation rules (18 IR + 10 CIR + 5 FU + 7 B). Reporting-time L3 enforcement (IR-04 + IR-10) plus 11 Critical Decision Points surface cross-method tensions to the user.',
+  },
+
+  account: {
+    menuLink: "My account",
+    title: "My account",
+    intro: "What this account holds, a file with all of it, and how to delete the account.",
+    roles: { admin: "Administrator", analyst: "Analyst" },
+    facts: {
+      title: "Your account",
+      email: "Email",
+      role: "Role",
+      created: "Created on",
+      cases: "Saved cases",
+      casesValue: "{{count}} (shared by link: {{shared}})",
+      casesLoading: "Loading…",
+      casesUnknown: "Not available right now",
+      casesNote: "These are the cases saved under this account.",
+      casesLink: "See them in My cases",
+    },
+    download: {
+      title: "Download my data",
+      body: "One file (JSON) with everything this account holds: the account details and, for each saved case, its answers, the content of its Data Collection File, any scoring data, and whether it is shared and under which link. The password is never included.",
+      button: "Download my data",
+      working: "Preparing the file…",
+      done: "The file has been downloaded.",
+      error: "The file could not be downloaded. {{detail}}",
+    },
+    delete: {
+      title: "Delete my account",
+      lead: "Deleting the account removes for good:",
+      items: {
+        account: "the account itself: you can no longer sign in with this email and password;",
+        cases: "every case saved under it;",
+        content: "the Data Collection File content and the scoring data stored for those cases;",
+        shared: "the shared links to those cases, which stop working at once;",
+        browser: "the case and the network open in this browser, as when you sign out.",
+      },
+      irreversible: "Nothing can be recovered afterwards. If you want to keep your data, download it first.",
+      backups: "Server backups are overwritten over time, so a copy of your data may remain in them until then.",
+      privacyLink: "Read the privacy notice",
+      adminReason: "This is the administrator account of this site. It cannot be deleted from the interface, so that the site always has an administrator.",
+      passwordLabel: "Your password",
+      confirmLabel: "I understand that my account and all its cases will be deleted for good and cannot be recovered.",
+      button: "Delete my account",
+      working: "Deleting…",
+      done: "Your account and its data have been deleted.",
+      errors: {
+        wrongPassword: "Wrong password. Nothing has been deleted.",
+        admin: "This is the administrator account of this site. It cannot be deleted from the interface, so that the site always has an administrator.",
+        other: "The account could not be deleted. {{detail}}",
+      },
+    },
   },
 
   error: {
@@ -1588,6 +1666,7 @@ const en = {
     passwordLabel: 'Password',
     passwordHelp: 'At least 8 characters.',
     privacyLink: 'Read how your data are handled',
+    acceptTerms: "I have read the <privacy>privacy notice</privacy> and accept the <terms>terms of use</terms>.",
     submitLogin: 'Sign in',
     submitRegister: 'Create account',
     submitting: 'Submitting…',
@@ -1600,6 +1679,15 @@ const en = {
       invalidCredentials: 'Wrong email or password.',
       invalidEmail: 'This email address is not valid: check the part after the @ (e.g. name@company.com).',
       invalidInput: 'Check the email and the password (at least 8 characters).',
+      termsRequired: "To create an account, tick the box to accept the terms of use and the privacy notice.",
+    },
+    termsGate: {
+      title: "Terms of use and privacy notice",
+      body: "To go on using your account, read the <privacy>privacy notice</privacy> and the <terms>terms of use</terms> and accept them. Your saved cases are not changed.",
+      accept: "I accept",
+      accepting: "Saving…",
+      signOut: "Sign out",
+      failed: "Your acceptance could not be recorded. Try again.",
     },
     roles: {
       admin: 'administrator',
@@ -1984,6 +2072,106 @@ const en = {
     confirmDeleteShared: "The public link shared for it will stop working.",
     confirmDeleteOpen: "It is the case open now: its answers stay in this browser as a case not saved yet.",
     deletedOpen: "The case “{{name}}” was deleted from My cases. Its answers are still in this browser: save them again with “{{button}}” to keep working on them.",
+  },
+
+  // Terms of use (TermsPage): a draft for legal review, like `privacy`. TERMS_VERSION in
+  // backend/app/auth/terms.py is the date in `updated`; a backend test keeps them equal.
+  terms: {
+    "title": "Terms of use",
+    "draft": "DRAFT for legal review, not yet the terms of use of record. Items in [square brackets] are for the controller of this deployment to complete.",
+    "updated": "Version: draft, 2026-12-03.",
+    "languageNote": "",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Who operates the tool",
+        "paragraphs": [
+          "The tool is operated by ENCO S.r.l., Via Michelangelo Schipa 115, 80122 Napoli (Italy), VAT/tax code 05195140636, which answers for it and is the controller named in the [privacy notice](/privacy). Contact: info@enco-consulting.it (certified email: enco-consulting@pec.it).",
+          "These terms cover this tool. They do not cover the project website https://www.symbaproject.eu/."
+        ],
+        "items": []
+      },
+      {
+        "id": "what",
+        "title": "2. What the tool is, and what it is not",
+        "paragraphs": [
+          "The tool helps practitioners configure the methodology of life-cycle studies of industrial symbioses (LCA, LCC and S-LCA) and prepare the data collection file and the reports that go with them. It was made in the Horizon Europe project SYMBA (Grant Agreement 101135562, task T4.6).",
+          "It does not compute environmental, cost or social results. It tells you how a study should be set up and which data to collect; the figures come from the people and the software that carry the study out.",
+          "What the tool shows (the configuration, the notes, the obligations, the reports) follows the methodology of the SYMBA deliverables and is provided as it is. There is no warranty that it is correct, complete or fit for a particular purpose, and the decisions you take or publish on the basis of it are yours. It is not legal, financial or investment advice.",
+          "As in the footer of every page: views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or of the European Research Executive Agency, which cannot be held responsible for them."
+        ],
+        "items": []
+      },
+      {
+        "id": "account",
+        "title": "3. Your account",
+        "paragraphs": [],
+        "items": [
+          "An account is for one person. Do not share it, and do not create accounts for other people.",
+          "Keep your password private. What is done with your account is taken to be done by you; if you think someone else is using it, write to info@enco-consulting.it.",
+          "Give an email address that is yours and that you can read, and keep it accurate: it is the only way to reach you.",
+          "Registration can be closed or limited by the operator of the deployment."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "4. What you enter",
+        "paragraphs": [
+          "You are responsible for what you enter and save: answers, names of flows and of actors, costs, notes, and the files you load."
+        ],
+        "items": [
+          "Do not enter personal data of third parties.",
+          "Do not enter information you are not allowed to share. Company data such as costs, quantities and prices may be confidential: enter them only if you may, bearing in mind who can see them (next section).",
+          "Do not use the tool to publish content you have no right to publish, to reach other people's accounts or cases, or to overload or disturb the service."
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "5. Who can see what you save",
+        "paragraphs": [],
+        "items": [
+          "A case you save is private to you and to the administrator of this deployment, who can read and change every case.",
+          "A report becomes public only when you turn sharing on in the Share dialog. From then on anyone who has the link can read it, until you turn sharing off.",
+          "If you fill in \"Prepared by\" and \"Contact for this case\", the name and the contact you write are published on the shared report. Leave them empty to publish neither.",
+          "Work that you do not save stays in your browser. The privacy notice says what else is kept, where and for how long."
+        ]
+      },
+      {
+        "id": "suspension",
+        "title": "6. Closing or suspending an account",
+        "paragraphs": [
+          "The operator can suspend or close an account, and take down a shared report, when the service is misused: to break the law, to harm other people or the service, or against these terms. The operator will try to tell you at the email address of the account, unless that is not possible or not allowed.",
+          "[PLACEHOLDER: notice and appeal. To be completed by the controller.]",
+          "[PLACEHOLDER: availability of the service. To be completed by the controller.]",
+          "[PLACEHOLDER: what happens to the saved data when the SYMBA project ends. To be completed by the controller.]"
+        ],
+        "items": []
+      },
+      {
+        "id": "deletion",
+        "title": "7. Deleting your account",
+        "paragraphs": [
+          "You can download your data and delete your account at any time from \"[My account](/account)\". The [privacy notice](/privacy) says what is deleted and what is kept."
+        ],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "8. Changes to these terms",
+        "paragraphs": [
+          "These terms carry a version date. When they change, the version changes: the next time you open the tool you are asked to read the new version and accept it before you go on. If you do not accept, you can sign out or delete your account."
+        ],
+        "items": []
+      },
+      {
+        "id": "law",
+        "title": "9. Applicable law",
+        "paragraphs": [
+          "These terms are governed by Italian law. [PLACEHOLDER: competent courts. To be completed by the controller.]"
+        ],
+        "items": []
+      }
+    ]
   },
 }
 

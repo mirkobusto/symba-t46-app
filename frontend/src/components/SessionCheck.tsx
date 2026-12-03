@@ -4,6 +4,10 @@
 // account as signed in with no cases (Kimi test 2026-11-04, A8-08). One
 // check at start-up: a 401 from /api/auth/me forgets the token (see
 // services/api.ts) and says so.
+//
+// The same answer refreshes the account kept in the browser, so that a change made on
+// the server since the last visit shows (terms_current: the version of the terms of use
+// in force, which TermsGate reads).
 
 import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,8 +19,12 @@ import { useToastStore } from '../store/toastStore'
 export default function SessionCheck() {
   const { t } = useTranslation()
   useEffect(() => {
-    if (!useAuthStore.getState().token) return
-    authMe().catch((e: unknown) => {
+    const sent = useAuthStore.getState().token
+    if (!sent) return
+    authMe().then((user) => {
+      // not for a token replaced while the request was running (signed out, signed in as another)
+      if (useAuthStore.getState().token === sent) useAuthStore.getState().setUser(user)
+    }).catch((e: unknown) => {
       if (e instanceof ApiError && e.status === 401) {
         useToastStore.getState().push({ type: 'info', message: t('auth.sessionExpired'), durationMs: 10000 })
       }

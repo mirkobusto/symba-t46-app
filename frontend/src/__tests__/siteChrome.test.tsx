@@ -43,6 +43,7 @@ describe('EuFooter', () => {
     // This tool has its own notice (accounts, saved cases, browser storage): the footer
     // links to it, not to the website's policy, which covers the website only.
     expect(screen.getByRole('link', { name: 'Privacy policy' })).toHaveAttribute('href', '/privacy')
+    expect(screen.getByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/terms')
     expect(screen.getByRole('link', { name: 'Browser storage' })).toHaveAttribute(
       'href',
       '/privacy#data',

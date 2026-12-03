@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import ErrorBoundary from './components/ErrorBoundary'
 import Layout from './components/Layout'
 import SessionCheck from './components/SessionCheck'
+import TermsGate from './components/TermsGate'
 import AboutPage from './pages/AboutPage'
 import CasesListPage from './pages/CasesListPage'
 import HomePage from './pages/HomePage'
@@ -25,6 +26,8 @@ const DataCollectionPage = lazyPage(() => import('./pages/DataCollectionPage'))
 const ScenariosResultPage = lazyPage(() => import('./pages/ScenariosResultPage'))
 const StakeholderReportPage = lazyPage(() => import('./pages/StakeholderReportPage'))
 const PrivacyPage = lazyPage(() => import('./pages/PrivacyPage'))
+const AccountPage = lazyPage(() => import('./pages/AccountPage'))
+const TermsPage = lazyPage(() => import('./pages/TermsPage'))
 const PublicAboutPage = lazyPage(() => import('./pages/reader/PublicAboutPage'))
 const PublicRegionPage = lazyPage(() => import('./pages/reader/PublicRegionPage'))
 const PublicReportPage = lazyPage(() => import('./pages/reader/PublicReportPage'))
@@ -52,6 +55,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <SessionCheck />
+        <TermsGate />
           <Routes>
             <Route element={<Layout />}>
               {/* Reader shell (public share URLs, no auth) */}
@@ -71,8 +75,10 @@ export default function App() {
               <Route path="/scenarios-result" element={<ScenariosResultPage />} />
               <Route path="/cases" element={<CasesListPage />} />
               <Route path="/login" element={<LoginPage />} />
+              <Route path="/account" element={<AccountPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
+              <Route path="/terms" element={<TermsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

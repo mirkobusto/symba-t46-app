@@ -597,7 +597,7 @@ const es: Locale = {
     q2: {
       title: 'Q2 — ¿Los intercambios que mide el estudio ya tienen lugar?',
       details:
-        'Responde sobre los intercambios simbióticos, no sobre las plantas: una planta puede existir mientras el intercambio que estudias es todavía un proyecto. A. Sí: los intercambios ocurren hoy y sus flujos se pueden medir (p. ej. Kalundborg; el distrito curtidor de Daddi 2017). La referencia es lo que haría hoy cada empresa si se cortaran los vínculos (HNSRS, D4.1 §11.1). Si la red funciona desde hace muchos años, esa referencia es un contrafactual moderno, no la configuración de las empresas de hace décadas (D4.1 §11.2.2): de eso trata la pregunta de seguimiento. B. Todavía no: los intercambios están previstos, diseñados, son hipotéticos o acaban de empezar, aunque sea entre plantas que ya funcionan. La referencia es la situación actual sin ellos, incluidos los intercambios que ya funcionan (CNSRS, D4.1 §11.1). Comparar alternativas (una ampliación, una tecnología nueva) está abierto a todo estudio: añádelas como escenarios abajo (D4.1 §4.3.3). Cuándo opera el sistema se pregunta en Q8.',
+        'Responde sobre los intercambios simbióticos, no sobre las plantas: una planta puede existir mientras el intercambio que estudias es todavía un proyecto. A. Sí: los intercambios ocurren hoy y sus flujos se pueden medir (p. ej. Kalundborg; el distrito curtidor de Daddi 2017). La referencia es lo que haría hoy cada empresa si se cortaran los vínculos (HNSRS, D4.1 §11.1). Si la red funciona desde hace muchos años, esa referencia es un contrafactual moderno, no la configuración de las empresas de hace décadas (D4.1 §11.2.2): de eso trata la pregunta de seguimiento. B. Todavía no: los intercambios están previstos, diseñados, son hipotéticos o acaban de empezar, aunque sea entre plantas que ya funcionan. La referencia es la situación actual sin ellos, incluidos los intercambios que ya funcionan (CNSRS, D4.1 §11.1). El LCA y el LCC usan entonces un fondo futuro (D4.1 §12.3.2, D4.2 §9.3). Comparar alternativas (una ampliación, una tecnología nueva) está abierto a todo estudio: añádelas como escenarios abajo (D4.1 §4.3.3). Cuándo opera el sistema se pregunta en Q8.',
       options: {
         A: { label: 'A. Sí, ya tienen lugar', description: 'Los intercambios ocurren hoy: sus flujos se pueden medir.' },
         B: { label: 'B. Todavía no', description: 'Previstos, diseñados o recién iniciados, incluso entre plantas que ya existen. También cuando algunos intercambios funcionan y otros están previstos.' },
@@ -758,7 +758,7 @@ const es: Locale = {
       invalidShort: "años: un número mayor que 0, como máximo 500",
       help: 'Opcional. Un solo horizonte para el LCA y el LCC.',
       horizonWarning: 'Más de {{threshold}} años: el estudio tendrá que prever cómo cambian la energía y los mercados (fondo futuro para el LCA y el LCC).',
-      details: 'Los entregables exigen un solo horizonte temporal para el LCA, el LCC y el S-LCA (D4.2 §11, D4.1 §14). Los escenarios de fondo futuros (SSP/RCP) se añaden a ambos cuando el sistema funciona en un año futuro (D4.1 §9.3.5, §12.3.2), cuando la tecnología clave está por debajo de TRL 7 (Q6b) o cuando el periodo de análisis o la vida útil de los activos principales supera 15 años (D4.2 §9.3, que da la cifra sin fuente; se puede cambiar en los ajustes avanzados). Sin respuesta, el año de funcionamiento es el del estudio. El periodo de análisis es el lapso que cubre el estudio; por norma coincide con la vida útil técnica de los activos principales (D4.2 §9). La vida útil de los activos principales es también el periodo de amortización de sus bienes de capital, el mismo en LCA y LCC (D4.1 §6.3.3, §14.2.2); los activos con otra vida útil van en el archivo de recogida de datos.',
+      details: 'Los entregables exigen un solo horizonte temporal para el LCA, el LCC y el S-LCA (D4.2 §11, D4.1 §14). Los escenarios de fondo futuros (SSP/RCP) se añaden a ambos cuando los intercambios todavía no ocurren (Q2 = B: todo estudio ex ante, D4.1 §12.3.2, D4.2 §9.3), cuando el sistema funciona en un año futuro (D4.1 §9.3.5, §12.3.2), cuando la tecnología clave está por debajo de TRL 7 (Q6b) o cuando el periodo de análisis o la vida útil de los activos principales supera 15 años (D4.2 §9.3, un umbral declarado, quince años por defecto; se puede cambiar en los ajustes avanzados). Sin respuesta, el año de funcionamiento es el del estudio. En un estudio ex ante que empieza en el año del estudio, el fondo se alinea con el periodo de funcionamiento y se proyecta sobre el periodo de análisis (D4.1 §9.3.5). El periodo de análisis es el lapso que cubre el estudio; por norma coincide con la vida útil técnica de los activos principales (D4.2 §9). La vida útil de los activos principales es también el periodo de amortización de sus bienes de capital, el mismo en LCA y LCC (D4.1 §6.3.3, §14.2.2); los activos con otra vida útil van en el archivo de recogida de datos.',
       start: {
         label: '¿En qué año funciona el sistema, o se supone que funciona?',
         options: {
@@ -778,7 +778,7 @@ const es: Locale = {
       placeholder: 'p. ej. 20',
       unit: 'años',
       plain:
-        '¿Sobre qué años mira el estudio el sistema? Si describe cómo funcionan las cosas hoy, basta una fotografía del presente. Si trata de una planta que funcionará en un año posterior, o sigue el sistema durante décadas, el resultado depende de cómo cambien la electricidad, los combustibles y los mercados, y la herramienta te pide tomar posición sobre ese futuro: el mismo futuro para la lectura ambiental y para la económica. Si las plantas duran más de 15 años, el estudio debe tener en cuenta cómo cambiarán la energía y los mercados en esos años.',
+        '¿Sobre qué años mira el estudio el sistema? Si describe cómo funcionan las cosas hoy, basta una fotografía del presente. Si trata de una planta que funcionará en un año posterior, o sigue el sistema durante décadas, el resultado depende de cómo cambien la electricidad, los combustibles y los mercados, y la herramienta te pide tomar posición sobre ese futuro: el mismo futuro para la lectura ambiental y para la económica. Si los intercambios todavía no ocurren, la herramienta te pide también esa toma de posición sobre el futuro, aunque las plantas empezaran este año. Si las plantas duran más de 15 años, el estudio debe tener en cuenta cómo cambiarán la energía y los mercados en esos años.',
     },
     q9: {
       title: "Q9 — ¿Qué decisión respalda el estudio y hasta dónde llegan sus consecuencias? *",
@@ -972,7 +972,7 @@ const es: Locale = {
       slca_framework_override: "Establecer a 'absolute' para probar L1 BLOCK 2 (con Q3.soc=true)",
       asset_lifetime: 'Años (heredado; se usa si la vida útil de Q8 está vacía); un horizonte por encima del umbral (15 por defecto) añade el fondo futuro al LCA y al LCC (lca_mc_21, lcc_hc_23, CIR-01)',
       future_background_threshold_years:
-        'Años. El horizonte de estudio a partir del cual el LCA y el LCC requieren fondo futuro (lca_mc_21, lcc_hc_23, CIR-01). Por defecto 15, la cifra que el D4.2 §9.3 da sin fuente; si la cambias, justifícala en la carta metodológica',
+        'Años. El horizonte de estudio a partir del cual el LCA y el LCC requieren fondo futuro (lca_mc_21, lcc_hc_23, CIR-01). Por defecto 15, el valor por defecto del umbral declarado en el D4.2 §9.3; si la cambias, justifícala en la carta metodológica',
     },
     invalid: {
       years: "Años: un número mayor que 0, como máximo 500.",
@@ -1220,6 +1220,7 @@ const es: Locale = {
         claim: 'los resultados respaldarán una aseveración comparativa divulgada al público, de superioridad o de equivalencia (Q4 = C)',
         horizonFutureGeneric: 'el horizonte del estudio llega al futuro',
         horizonFutureYear: 'el sistema opera en un año futuro',
+        horizonExAnte: 'los intercambios todavía no ocurren: un estudio ex ante recibe un fondo futuro en el LCA y el LCC (D4.1 §12.3.2, D4.2 §9.3)',
         label: 'Por qué:',
         lccC2: 'informe estricto de una sola empresa: solo costes a nivel de empresa',
         referenceC2: "informe estricto de una sola empresa: asignación, ningún crédito por lo que la simbiosis sustituye (D4.1 §7.2.3)",
@@ -1313,6 +1314,7 @@ const es: Locale = {
       claimNone: "Ninguna afirmación pública de que un producto sea mejor que otro, o igual de bueno",
       claimPolicy: "Ninguna afirmación de este tipo; el estudio sigue las reglas europeas de la huella ambiental, así que se recomienda la revisión de un panel de expertos independientes (una elección de esta herramienta, no una regla europea)",
       why: {
+        horizonExAnte: "los intercambios todavía no ocurren, así que el estudio mira hacia delante: electricidad, combustibles y materiales como se espera que sean en los próximos años, aunque las plantas empiecen este año",
         horizonUnanswered: "no se indica año de funcionamiento, duración del estudio, vida de las instalaciones ni madurez de la tecnología, así que se asume el presente; si las instalaciones funcionarán más de {{threshold}} años, responde a la pregunta sobre el horizonte temporal",
         horizonPresentYear: "funcionamiento en el año en curso",
         horizonPresentTrl: "una tecnología que ya ha superado la fase de prototipo",

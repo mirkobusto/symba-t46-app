@@ -430,8 +430,8 @@
       "id": "CIR-01",
       "name": "Dynamic Climate Scenarios LCA-LCC",
       "lifecycle_layer": "L2",
-      "trigger_condition_raw": "operating start in a future year OR Q6b < TRL7 OR analysis period or asset lifetime > 15y",
-      "trigger_condition": "case.operating_start == 'future' OR case.q6b IN ['TRL5-6','TRL<5'] OR case.analysis_period > 15 OR case.asset_lifetime > 15",
+      "trigger_condition_raw": "Q2 = B (exchanges not yet running) OR operating start in a future year OR Q6b < TRL7 OR analysis period or asset lifetime > 15y",
+      "trigger_condition": "case.q2 == 'B' OR case.operating_start == 'future' OR case.q6b IN ['TRL5-6','TRL<5'] OR case.analysis_period > 15 OR case.asset_lifetime > 15",
       "actions": [
         "lca.background_futurisation = 'SSP_RCP'",
         "lcc.background_dynamic = 'SSP_RCP'"
@@ -441,7 +441,7 @@
         "lcc_mc_13",
         "lcc_hc_23"
       ],
-      "violation_message": "The study reaches into the future (operation in a future year, technology below TRL 7, or an analysis period or asset lifetime beyond 15 years): LCA background datasets and LCC prices and energy costs follow the same SSP/RCP scenario over the same horizon, with SSP2 tested against an ambitious-mitigation pathway (CIR-01; D4.1 §9.3.4; D4.2 §9.3, §11.1)."
+      "violation_message": "The study reaches into the future (exchanges that do not take place yet, operation in a future year, technology below TRL 7, or an analysis period or asset lifetime beyond 15 years): LCA background datasets and LCC prices and energy costs follow the same SSP/RCP scenario over the same horizon, with SSP2 tested against an ambitious-mitigation pathway (CIR-01; D4.1 §9.3.5, §12.3.2; D4.2 §9.3, §11)."
     },
     {
       "id": "CIR-02",

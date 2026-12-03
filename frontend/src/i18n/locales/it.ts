@@ -618,7 +618,7 @@ const it: Locale = {
     q2: {
       title: 'Q2 — Gli scambi che lo studio misura avvengono già?',
       details:
-        'Rispondi sugli scambi simbiotici, non sugli impianti: un impianto può esistere mentre lo scambio che studi è ancora un progetto. A. Sì: gli scambi avvengono oggi e i loro flussi si possono misurare (es. Kalundborg; il distretto conciario di Daddi 2017). Il riferimento è che cosa farebbe oggi ogni azienda se i collegamenti si interrompessero (HNSRS, D4.1 §11.1). Se la rete opera da molti anni, quel riferimento è un controfattuale moderno, non la configurazione delle aziende di decenni fa (D4.1 §11.2.2): lo chiede la domanda di seguito. B. Non ancora: gli scambi sono progettati, in disegno, ipotetici o appena avviati, anche fra impianti che funzionano già. Il riferimento è la situazione attuale senza di loro, compresi gli scambi che già funzionano (CNSRS, D4.1 §11.1). Confrontare alternative (un\'espansione, una tecnologia nuova) è possibile in ogni studio: aggiungile come scenari qui sotto (D4.1 §4.3.3). Quando il sistema opera lo chiede Q8.',
+        'Rispondi sugli scambi simbiotici, non sugli impianti: un impianto può esistere mentre lo scambio che studi è ancora un progetto. A. Sì: gli scambi avvengono oggi e i loro flussi si possono misurare (es. Kalundborg; il distretto conciario di Daddi 2017). Il riferimento è che cosa farebbe oggi ogni azienda se i collegamenti si interrompessero (HNSRS, D4.1 §11.1). Se la rete opera da molti anni, quel riferimento è un controfattuale moderno, non la configurazione delle aziende di decenni fa (D4.1 §11.2.2): lo chiede la domanda di seguito. B. Non ancora: gli scambi sono progettati, in disegno, ipotetici o appena avviati, anche fra impianti che funzionano già. Il riferimento è la situazione attuale senza di loro, compresi gli scambi che già funzionano (CNSRS, D4.1 §11.1). LCA e LCC usano allora un background futuro (D4.1 §12.3.2, D4.2 §9.3). Confrontare alternative (un\'espansione, una tecnologia nuova) è possibile in ogni studio: aggiungile come scenari qui sotto (D4.1 §4.3.3). Quando il sistema opera lo chiede Q8.',
       options: {
         A: { label: 'A. Sì, avvengono già', description: 'Gli scambi avvengono oggi: i loro flussi si possono misurare.' },
         B: { label: 'B. Non ancora', description: 'Progettati, in disegno o appena avviati, anche fra impianti che esistono già. Anche quando alcuni scambi funzionano e altri sono in programma.' },
@@ -779,7 +779,7 @@ const it: Locale = {
       invalidShort: "anni: un numero maggiore di 0, al massimo 500",
       help: 'Facoltativa. Un solo orizzonte per LCA e LCC.',
       horizonWarning: 'Oltre {{threshold}} anni: lo studio dovrà prevedere come cambiano energia e mercati (background futuro per LCA e LCC).',
-      details: 'I deliverable chiedono un solo orizzonte temporale per LCA, LCC e S-LCA (D4.2 §11, D4.1 §14). Gli scenari di background futuri (SSP/RCP) si aggiungono a entrambe quando il sistema opera in un anno futuro (D4.1 §9.3.5, §12.3.2), quando la tecnologia chiave è sotto TRL 7 (Q6b) o quando il periodo di analisi o la vita degli asset principali supera 15 anni (D4.2 §9.3, che dà la cifra senza fonte; si può cambiare fra le impostazioni avanzate). Senza risposta, l\'anno di esercizio è quello dello studio. Il periodo di analisi è l\'arco di tempo coperto dallo studio; di norma coincide con la vita tecnica degli asset principali (D4.2 §9). La vita degli asset principali è anche il periodo su cui si ammortizzano i loro beni capitali, lo stesso in LCA e LCC (D4.1 §6.3.3, §14.2.2); gli asset con una vita diversa vanno nel file di raccolta dati.',
+      details: 'I deliverable chiedono un solo orizzonte temporale per LCA, LCC e S-LCA (D4.2 §11, D4.1 §14). Gli scenari di background futuri (SSP/RCP) si aggiungono a entrambe quando gli scambi non avvengono ancora (Q2 = B: ogni studio ex ante, D4.1 §12.3.2, D4.2 §9.3), quando il sistema opera in un anno futuro (D4.1 §9.3.5, §12.3.2), quando la tecnologia chiave è sotto TRL 7 (Q6b) o quando il periodo di analisi o la vita degli asset principali supera 15 anni (D4.2 §9.3, una soglia dichiarata, quindici anni per default; si può cambiare fra le impostazioni avanzate). Senza risposta, l\'anno di esercizio è quello dello studio. In uno studio ex ante che parte nell\'anno dello studio, il background è allineato al periodo di esercizio e proiettato sul periodo di analisi (D4.1 §9.3.5). Il periodo di analisi è l\'arco di tempo coperto dallo studio; di norma coincide con la vita tecnica degli asset principali (D4.2 §9). La vita degli asset principali è anche il periodo su cui si ammortizzano i loro beni capitali, lo stesso in LCA e LCC (D4.1 §6.3.3, §14.2.2); gli asset con una vita diversa vanno nel file di raccolta dati.',
       start: {
         label: 'In quale anno opera il sistema, o si assume che operi?',
         options: {
@@ -799,7 +799,7 @@ const it: Locale = {
       placeholder: 'es. 20',
       unit: 'anni',
       plain:
-        'Su quali anni lo studio guarda il sistema? Se descrive come funzionano le cose oggi basta una fotografia del presente. Se riguarda un impianto che funzionerà in un anno successivo, o segue il sistema per decenni, il risultato dipende da come cambieranno elettricità, combustibili e mercati, e il tool ti chiede di prendere posizione su quel futuro: lo stesso futuro per la lettura ambientale e per quella economica. Se gli impianti durano più di 15 anni, lo studio deve considerare come cambieranno energia e mercati in quegli anni.',
+        'Su quali anni lo studio guarda il sistema? Se descrive come funzionano le cose oggi basta una fotografia del presente. Se riguarda un impianto che funzionerà in un anno successivo, o segue il sistema per decenni, il risultato dipende da come cambieranno elettricità, combustibili e mercati, e il tool ti chiede di prendere posizione su quel futuro: lo stesso futuro per la lettura ambientale e per quella economica. Se gli scambi non avvengono ancora, il tool ti chiede quella posizione sul futuro anche quando gli impianti partirebbero quest\'anno. Se gli impianti durano più di 15 anni, lo studio deve considerare come cambieranno energia e mercati in quegli anni.',
     },
     q9: {
       title: "Q9 — Quale decisione sostiene lo studio, e fin dove arrivano le sue conseguenze? *",
@@ -993,7 +993,7 @@ const it: Locale = {
       slca_framework_override: "Imposta a 'absolute' per testare L1 BLOCK 2 (con Q3.soc=true)",
       asset_lifetime: 'Anni (storico; usato se in Q8 la vita è vuota); un orizzonte oltre la soglia (15 di default) aggiunge il background futuro a LCA e LCC (lca_mc_21, lcc_hc_23, CIR-01)',
       future_background_threshold_years:
-        'Anni. L\'orizzonte di studio oltre il quale LCA e LCC richiedono il background futuro (lca_mc_21, lcc_hc_23, CIR-01). Default 15, la cifra che il D4.2 §9.3 dà senza fonte; se la cambi, giustificala nella carta metodologica',
+        'Anni. L\'orizzonte di studio oltre il quale LCA e LCC richiedono il background futuro (lca_mc_21, lcc_hc_23, CIR-01). Default 15, il valore predefinito della soglia dichiarata nel D4.2 §9.3; se la cambi, giustificala nella carta metodologica',
     },
     invalid: {
       years: "Anni: un numero maggiore di 0, al massimo 500.",
@@ -1241,6 +1241,7 @@ const it: Locale = {
         claim: 'i risultati sosterranno un\'asserzione comparativa divulgata al pubblico, di superiorità o di equivalenza (Q4 = C)',
         horizonFutureGeneric: 'l\'orizzonte dello studio arriva nel futuro',
         horizonFutureYear: 'il sistema opera in un anno futuro',
+        horizonExAnte: 'gli scambi non avvengono ancora: uno studio ex ante prende un background futuro in LCA e LCC (D4.1 §12.3.2, D4.2 §9.3)',
         label: 'Perché:',
         lccC2: 'rendiconto rigoroso di una sola azienda: solo costi a livello d\'impresa',
         referenceC2: "rendiconto rigoroso di una sola azienda: allocazione, nessun credito per ciò che la simbiosi sostituisce (D4.1 §7.2.3)",
@@ -1334,6 +1335,7 @@ const it: Locale = {
       claimNone: "Nessuna affermazione pubblica che un prodotto sia migliore di un altro, o buono quanto un altro",
       claimPolicy: "Nessuna affermazione di questo tipo; lo studio segue le regole europee dell'impronta ambientale, quindi si raccomanda la revisione di un gruppo di esperti indipendenti (una scelta di questo strumento, non una regola europea)",
       why: {
+        horizonExAnte: "gli scambi non avvengono ancora, quindi lo studio guarda avanti: elettricità, combustibili e materiali come ci si aspetta negli anni a venire, anche se gli impianti partono quest'anno",
         horizonUnanswered: "nessun anno di esercizio, durata dello studio, vita degli impianti o maturità della tecnologia indicati, quindi si assume il presente; se gli impianti funzioneranno oltre {{threshold}} anni, rispondi alla domanda sull'orizzonte temporale",
         horizonPresentYear: "esercizio nell'anno attuale",
         horizonPresentTrl: "una tecnologia già oltre il prototipo",

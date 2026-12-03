@@ -642,7 +642,7 @@ const en = {
     q2: {
       title: 'Q2 — Do the exchanges the study measures already take place?',
       details:
-        'Answer about the symbiotic exchanges, not about the plants: a plant can exist while the exchange you study is still a plan. A. Yes: the exchanges run today and their flows can be measured (e.g. Kalundborg; the tannery cluster of Daddi 2017). The reference is what each firm would do today if the links were severed (HNSRS, D4.1 §11.1). If the network has run for many years, that reference is a modern counterfactual, not the firms\' configuration of decades ago (D4.1 §11.2.2): the follow-up question asks this. B. Not yet: the exchanges are planned, designed, hypothetical or only just starting, even between plants that already run. The reference is today\'s business-as-usual without them, including any exchanges that already run (CNSRS, D4.1 §11.1). Comparing alternatives (an expansion, a new technology) is open to every study: add them as scenarios below (D4.1 §4.3.3). When the system operates is asked in Q8.',
+        'Answer about the symbiotic exchanges, not about the plants: a plant can exist while the exchange you study is still a plan. A. Yes: the exchanges run today and their flows can be measured (e.g. Kalundborg; the tannery cluster of Daddi 2017). The reference is what each firm would do today if the links were severed (HNSRS, D4.1 §11.1). If the network has run for many years, that reference is a modern counterfactual, not the firms\' configuration of decades ago (D4.1 §11.2.2): the follow-up question asks this. B. Not yet: the exchanges are planned, designed, hypothetical or only just starting, even between plants that already run. The reference is today\'s business-as-usual without them, including any exchanges that already run (CNSRS, D4.1 §11.1). LCA and LCC then use a future background (D4.1 §12.3.2, D4.2 §9.3). Comparing alternatives (an expansion, a new technology) is open to every study: add them as scenarios below (D4.1 §4.3.3). When the system operates is asked in Q8.',
       options: {
         A: { label: 'A. Yes, they already take place', description: 'The exchanges run today: their flows can be measured.' },
         B: { label: 'B. Not yet', description: 'Planned, designed or only just starting, even between plants that already exist. Also when some exchanges run and others are planned.' },
@@ -803,7 +803,7 @@ const en = {
       invalidShort: "years: a number above 0, at most 500",
       help: 'Optional. One horizon for LCA and LCC alike.',
       horizonWarning: 'Over {{threshold}} years: the study will have to take a view on how energy and markets change (future background for LCA and LCC).',
-      details: 'The deliverables require one time horizon for LCA, LCC and S-LCA (D4.2 §11, D4.1 §14). Future background scenarios (SSP/RCP) are added to both when the system operates in a future year (D4.1 §9.3.5, §12.3.2), when the key technology is below TRL 7 (Q6b), or when the analysis period or the lifetime of the main assets exceeds 15 years (D4.2 §9.3, which gives the figure without a source; it can be changed among the advanced settings). Left unanswered, the operating year counts as the year of the study. The analysis period is the time span the study covers; as a rule it matches the technical lifetime of the main assets (D4.2 §9). The lifetime of the main assets is also the period over which their capital goods are amortised, the same in LCA and LCC (D4.1 §6.3.3, §14.2.2); assets with a different lifetime go in the data collection file.',
+      details: 'The deliverables require one time horizon for LCA, LCC and S-LCA (D4.2 §11, D4.1 §14). Future background scenarios (SSP/RCP) are added to both when the exchanges do not take place yet (Q2 = B: any ex-ante study, D4.1 §12.3.2, D4.2 §9.3), when the system operates in a future year (D4.1 §9.3.5, §12.3.2), when the key technology is below TRL 7 (Q6b), or when the analysis period or the lifetime of the main assets exceeds 15 years (D4.2 §9.3, a declared threshold, fifteen years by default; it can be changed among the advanced settings). Left unanswered, the operating year counts as the year of the study. In an ex-ante study that starts in the year of the study, the background is aligned with the operating period and projected over the analysis period (D4.1 §9.3.5). The analysis period is the time span the study covers; as a rule it matches the technical lifetime of the main assets (D4.2 §9). The lifetime of the main assets is also the period over which their capital goods are amortised, the same in LCA and LCC (D4.1 §6.3.3, §14.2.2); assets with a different lifetime go in the data collection file.',
       start: {
         label: 'In which year does the system operate, or is it assumed to operate?',
         options: {
@@ -823,7 +823,7 @@ const en = {
       placeholder: 'e.g. 20',
       unit: 'years',
       plain:
-        'Over which years does the study look at the system? If it describes how things work today, a picture of the present is enough. If it is about a plant that will run in a later year, or it follows the system for decades, the result depends on how electricity, fuels and markets will change, and the tool asks you to take a view on that future: the same future for the environmental and the economic reading. If the plants last more than 15 years, the study has to consider how energy and markets will change over those years.',
+        'Over which years does the study look at the system? If it describes how things work today, a picture of the present is enough. If it is about a plant that will run in a later year, or it follows the system for decades, the result depends on how electricity, fuels and markets will change, and the tool asks you to take a view on that future: the same future for the environmental and the economic reading. If the exchanges do not take place yet, the tool asks for that view of the future too, even when the plants would start this year. If the plants last more than 15 years, the study has to consider how energy and markets will change over those years.',
     },
     q9: {
       title: "Q9 — Which decision does the study support, and how far do its consequences reach? *",
@@ -1017,7 +1017,7 @@ const en = {
       slca_framework_override: "Set to 'absolute' to test L1 BLOCK 2 (with Q3.soc=true)",
       asset_lifetime: 'Years (legacy; used when the Q8 lifetime is empty); a horizon beyond the threshold (15 by default) adds future background to LCA and LCC (lca_mc_21, lcc_hc_23, CIR-01)',
       future_background_threshold_years:
-        'Years. The study horizon above which LCA and LCC need future background (lca_mc_21, lcc_hc_23, CIR-01). Default 15, the figure D4.2 §9.3 gives without a source; change it and justify it in the methodological charter',
+        'Years. The study horizon above which LCA and LCC need future background (lca_mc_21, lcc_hc_23, CIR-01). Default 15, the default of the declared threshold in D4.2 §9.3; change it and justify it in the methodological charter',
     },
     invalid: {
       years: "Years: a number above 0, at most 500.",
@@ -1265,6 +1265,7 @@ const en = {
         claim: 'the results will support a comparative assertion disclosed to the public, of superiority or equivalence (Q4 = C)',
         horizonFutureGeneric: 'the study horizon reaches the future',
         horizonFutureYear: 'the system operates in a future year',
+        horizonExAnte: 'the exchanges do not take place yet: an ex-ante study takes a future background in LCA and LCC (D4.1 §12.3.2, D4.2 §9.3)',
         label: 'Why:',
         lccC2: 'strict reporting of one company: company-level costing only',
         referenceC2: "strict reporting of one company: allocation, no credit for what the symbiosis displaces (D4.1 §7.2.3)",
@@ -1358,6 +1359,7 @@ const en = {
       claimNone: "No public claim that one product is better than, or as good as, another",
       claimPolicy: "No such claim; the study is aligned with EU footprint rules, so a review by a panel of independent experts is recommended (a choice of this tool, not an EU rule)",
       why: {
+        horizonExAnte: "the exchanges do not take place yet, so the study looks ahead: electricity, fuels and materials as expected in the years ahead, even if the plants start this year",
         horizonUnanswered: "no year of operation, length of the study, asset lifetime or technology maturity given, so the present is assumed; if the plants will run beyond {{threshold}} years, answer the question on the time horizon",
         horizonPresentYear: "operation in the present year",
         horizonPresentTrl: "a technology already past the prototype stage",

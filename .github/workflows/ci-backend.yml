@@ -15,7 +15,8 @@ on:
 jobs:
   backend-lint-test:
     name: Backend (lint + test)
-    runs-on: ubuntu-latest
+    # Our own runner (OrbStack machine janas-ci); never GitHub-hosted runners.
+    runs-on: [self-hosted, symba-ci]
     defaults:
       run:
         working-directory: backend

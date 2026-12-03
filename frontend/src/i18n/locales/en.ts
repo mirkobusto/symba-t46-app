@@ -370,7 +370,7 @@ const en = {
       q3: "Q3 dimensions",
       q4: "Q4 use of the results",
       q5: "Q5 who pays whom, per flow",
-      q5extra: "Per flow: sellable to others / Part 2 sector",
+      q5extra: "Per flow: sellable to others / D4.1 sector chapter",
       q6a: "Q6a sector",
       q6b: "Q6b technology maturity",
       q7: "Q7 concentration of the key interactions",
@@ -722,9 +722,9 @@ const en = {
 
     q6a: {
       title: 'Q6a — Sector',
-      help: 'The main sector of the case, as a description. The sector rules of D4.1 Part 2 follow the sector of each exchanged flow, declared in the flows table.',
+      help: 'The main sector of the case, as a description. The sector rules of D4.1 §20-§24 follow the sector of each exchanged flow, declared in the flows table.',
       details:
-        'The sector describes the case and opens a few sector-specific fields in the Data Collection File; the sector rules of D4.1 Part 2 follow the sector declared for each flow, because the chapters follow what is exchanged. Pick the closest match to the dominant sector of the case (the actor that contributes most mass/energy/value). ' +
+        'The sector describes the case and opens a few sector-specific fields in the Data Collection File; the sector rules of D4.1 §20-§24 follow the sector declared for each flow, because the chapters follow what is exchanged. Pick the closest match to the dominant sector of the case (the actor that contributes most mass/energy/value). ' +
         'Examples: Pulp & paper for Sokka 2011 (UPM Kymi); Cement / construction for Hashimoto 2010 (Kawasaki); Textile / leather for Daddi 2017 (tannery cluster); Wastewater / sludge / biofactories for Wiktor 2018; Chemicals / fertilizers for Leiva 2025 Escombreras; Bio-based polymers for Briassoulis. ' +
         'For mixed cases use Multi-sector.',
       options: {
@@ -868,8 +868,8 @@ const en = {
 
     q11: {
       title: "Q11 — What does the study compare?",
-      help: "Optional. It sets the basis of the functional unit; unanswered, the function-oriented unit of D4.1 Part 1 applies.",
-      details: "D4.1 Part 2 asks the functional unit to reflect the primary function of the system (§4.3, §6.3, §8.3): an input-based unit (e.g. treatment of 1 tonne of waste) when the study compares waste management routes or the performance of a plant or service; an output-based unit (e.g. 1 kg of product, 1 MJ of energy) when it compares products against market alternatives or supports a substitution claim; a system of functional units when both functions are co-primary (Part 1 §5.3.2). D4.2 §3.1 asks a dual unit (waste treated + output generated) for the LCC when product substitution drives the study: the two deliverables differ, and the tool follows Part 2 for the LCA and reports the difference.",
+      help: "Optional. It sets the basis of the functional unit; unanswered, the function-oriented unit of D4.1 §5.3.1 applies.",
+      details: "D4.1 asks the functional unit to reflect the primary function of the system (§20.3.2, §22.3.2, §24.3.1): an input-based unit (e.g. treatment of 1 tonne of waste) when the study compares waste management routes or the performance of a plant or service; an output-based unit (e.g. 1 kg of product, 1 MJ of energy) when it compares products against market alternatives or supports a substitution claim; a system of functional units when both functions are co-primary (D4.1 §5.3.2). D4.2 §3.1 asks a dual unit (waste treated + output generated) for the LCC when product substitution drives the study: the two deliverables differ, and the tool follows D4.1 for the LCA and reports the difference.",
       options: {
         unset: 'I don\'t know / nothing is compared (the tool uses a unit built on the service delivered)',
         waste_treatment: "How a residue is managed: treatment routes, plant or service performance (input-based unit)",
@@ -920,13 +920,13 @@ const en = {
     },
     q5Note: 'Answer with the arrangement as it stands today, agreed or intended if the exchange is not running yet. It is a starting assumption, not a finding: if the study changes who pays whom, come back and change it. Pick “Nobody pays, or it is not clear yet” when it is undecided rather than forcing a direction.',
     emptyHint: 'No flows yet. Add at least one to characterise per-flow Q5.',
-    headers: { id: 'ID', name: 'Name', q5: "Who pays whom (Q5)", sellable: 'Sellable to others?', sector: 'Sector (Part 2)', configuration: "Configuration (Part 2)" },
+    headers: { id: 'ID', name: 'Name', q5: "Who pays whom (Q5)", sellable: 'Sellable to others?', sector: 'Sector chapter of D4.1', configuration: "Configuration (D4.1)" },
     q5Unset: "— choose who pays whom",
     sellable: { unset: '— not answered', yes: 'Yes', no: 'No' },
     sellableHint: "If the partner did not take this flow, could whoever gives it sell it to someone else at a positive price? Yes points to a flow modelled as a co-product. No does not point to a waste by itself: a single taker that pays what an independent buyer would pay (the price of the product the flow replaces, net of its extra costs to use it) still points to a co-product; a free flow, or a payment that only shares costs, points to a flow modelled as a waste (D4.1 §8.3.3). Optional: the result notes when it disagrees with who pays whom.",
-    sectorHint: 'Pick the D4.1 Part 2 chapter of what is exchanged, not of the company: agricultural and agro-industrial residues go to Agri-food (§4); municipal or mixed waste, biowaste included (organic fraction of MSW, household food waste), to Waste valorisation (§8); sludge and treated wastewater, also when reused as water, to Wastewater (§6); a product or energy carrier made from a flow (biomethane, digestate, electricity) to the chapter of that flow. Where §4 and §8 overlap on biowaste, the origin decides (T4.6 reading of Part 2 §3.3). Optional: the result lists the rules of the chapter. D4.1 Part 2 has chapters only for these bio-based sectors: for steel, cement, heat, pulp and paper or chemicals pick "— none of these", and only Part 1 applies. Wood and forest residues (sawdust, bark, lignin, black liquor) have no Part 2 chapter: pick "— none of these".',
+    sectorHint: 'Pick the D4.1 sector chapter of what is exchanged, not of the company: agricultural and agro-industrial residues go to Agri-food (§20); municipal or mixed waste, biowaste included (organic fraction of MSW, household food waste), to Waste valorisation (§24); sludge and treated wastewater, also when reused as water, to Wastewater (§22); a product or energy carrier made from a flow (biomethane, digestate, electricity) to the chapter of that flow. Where §20 and §24 overlap on biowaste, the origin decides (T4.6 reading of D4.1 §19.3). Optional: the result lists the rules of the chapter. D4.1 has sector chapters only for these bio-based sectors: for steel, cement, heat, pulp and paper or chemicals pick "— none of these", and only its general chapters apply. Wood and forest residues (sawdust, bark, lignin, black liquor) have no sector chapter: pick "— none of these".',
     sectorNone: '— none of these',
-    configurationHint: "The typical configuration of the flow within its Part 2 chapter (D4.1 Part 2 §4.1-§8.1): the result names the conventional product it substitutes. Pick the sector first. If none of the configurations fits your flow (for example biowaste turned into materials or bioplastics, which Part 2 describes only for agro-industrial residues, §4.1), leave “none of these / not answered”: once the sector is picked, the rules of its chapter apply anyway.",
+    configurationHint: "The typical configuration of the flow within its sector chapter (D4.1 §20.1-§24.1): the result names the conventional product it substitutes. Pick the sector first. If none of the configurations fits your flow (for example biowaste turned into materials or bioplastics, which D4.1 describes only for agro-industrial residues, §20.1), leave “none of these / not answered”: once the sector is picked, the rules of its chapter apply anyway.",
     configurationNone: "— none of these / not answered",
     plainConfigurationHint: "“Type of reuse” is optional. If none of the listed types fits your exchange (for example biowaste turned into materials or bioplastics), leave “none of these / not answered”: the rules for the sector you picked still apply.",
     configurations: {
@@ -1196,8 +1196,8 @@ const en = {
           where_unset: "the country where the plants are",
           transport: 'Every exchange is studied with its own transport: lorries or pipelines, real routes and distances, loads and empty return trips, and the distance beyond which trucking cancels the benefit (D4.1 §13.3.1).',
           transportLcc: 'The cost of transporting every exchange, and the distance beyond which it no longer pays (D4.2 §4.3).',
-          fieldSpreading: 'The study counts what happens when digestate, compost or recovered fertiliser is spread on fields: ammonia to the air, nitrates to water (D4.1 Part 2 §4.3.3, §6.3.3).',
-          notCovered: "Odour and noise are not impact categories of these guidelines (D4.1 Part 2 §9.3 lists them among the effects usually left out); local air, water and toxicity are. Odour and noise are usually dealt with when the plants are permitted, not in this study: for them, ask your municipality or the authority that issues the permit. Any local effect the study leaves out must be declared as a known blind spot (D4.1 §12.3.5): you can ask whoever prepared the study to name these ones.",
+          fieldSpreading: 'The study counts what happens when digestate, compost or recovered fertiliser is spread on fields: ammonia to the air, nitrates to water (D4.1 §20.3.3, §22.3.3).',
+          notCovered: "Odour and noise are not impact categories of these guidelines (D4.1 §25.3 lists them among the effects usually left out); local air, water and toxicity are. Odour and noise are usually dealt with when the plants are permitted, not in this study: for them, ask your municipality or the authority that issues the permit. Any local effect the study leaves out must be declared as a known blind spot (D4.1 §10.3.5): you can ask whoever prepared the study to name these ones.",
         },
         flowCost: {
           a: "gate fee: whoever gives it pays the negotiated fee; upstream costs are left out (zero cost) only if the residue is unavoidable (D4.2 §6.3)",
@@ -1206,7 +1206,7 @@ const en = {
           d: "negotiated transfer price: a determining co-product, so zero cost does not apply (D4.1 §8.3.6 Step 2)",
           e: "aggregated in the source: price each flow that can be named",
         },
-        noChapter: "No chapter of D4.1 Part 2 covers the declared flows: only Part 1 applies",
+        noChapter: "No sector chapter of D4.1 (§20-§24) covers the declared flows: only its general chapters apply",
         flowTreatment: {
           waste: "zero burden: modelled as a waste, burden-free for the receiver from the point where the residue first reaches a non-negative value (D4.1 §8.3.6 Step 4); in the E-LCC, zero cost only if the residue is also unavoidable (D4.2 §6.3)",
           wasteLca: "zero burden: modelled as a waste, burden-free for the receiver from the point where the residue first reaches a non-negative value (D4.1 §8.3.6 Step 4)",
@@ -1257,7 +1257,7 @@ const en = {
         fuLcc_function: 'The portfolio of functions the network delivers, each with its avoided costs and revenues (D4.2 §3.1)',
       },
       why: {
-        noChapter: "Part 2 covers five bio-based sectors; no flow is declared in one of them",
+        noChapter: "D4.1 §20-§24 cover five bio-based sectors; no flow is declared in one of them",
         flows: "who pays whom for each flow (Q5)",
         horizonUnanswered: "no operating year, analysis period, asset lifetime or technology maturity given, so the present is assumed; if the plants will run beyond {{threshold}} years, answer Q8",
         lccNoPolicyNoLca: "no public objective (Q10): each partner's costs, consolidated for the network",
@@ -1412,18 +1412,18 @@ const en = {
       },
       running_but_future: "Q2 says the exchanges already take place, but Q8 places operation in a future year or Q6b puts the key technology below TRL 7. A running exchange is measured today: check Q2, Q8 and Q6b. Meanwhile the reference scenario and the timing of the costing follow Q2, the future background follows Q8 and Q6b.",
       design_without_screening: "The study designs, expands or restructures a network and is modelled as Situation A. D4.1 §4.2.3: such studies need the ILCD market screening (Mattila et al. 2012); without it the study stays A, with Situation B as a sensitivity analysis. Document the screening, or run B as a sensitivity.",
-      flow_part2_chapter: "Flow '{{flow}}': the sector rules of D4.1 Part 2 {{chapter}} apply to it; they are listed under Sector rules.",
-      case_sector_without_flow: "The case sector belongs to D4.1 Part 2 {{chapter}}, but no flow declares that chapter, so its sector rules are not listed. The chapters follow what is exchanged: declare the Part 2 sector of each flow in the flows table.",
-      flow_configuration_unknown: "Flow '{{flow}}': configuration '{{configuration}}' is not one of D4.1 Part 2.",
+      flow_part2_chapter: "Flow '{{flow}}': the sector rules of D4.1 {{chapter}} apply to it; they are listed under Sector rules.",
+      case_sector_without_flow: "The case sector belongs to D4.1 {{chapter}}, but no flow declares that chapter, so its sector rules are not listed. The chapters follow what is exchanged: declare the sector chapter of each flow in the flows table.",
+      flow_configuration_unknown: "Flow '{{flow}}': configuration '{{configuration}}' is not one of the typical configurations of D4.1 §20-§24.",
       flow_configuration_other_chapter: "Flow '{{flow}}': its configuration belongs to {{chapter}}, not to the declared {{declared}}; the rules of both chapters are listed.",
       b_consequential_over_pef: "Situation B asks for consequential modelling against the marginal technology (D4.1 Table 1), while EU policy alignment (Q4 = D) asks for the PEF Circular Footprint Formula, an attributional partition that D4.1 §7.3.2 calls mandatory for EU policy-aligned studies. T4.6 choice: the consequential model governs and the CFF is run as a sensitivity; declare both in the methodological charter (D4.1 §7.3.3; D4.2 §2.2).",
       b_lcc_not_consequential: 'Situation B: the LCA substitutes the marginal technology (D4.1 Table 1), while the environmental LCC values displaced products at the average market price of what they replace (D4.2 §6.2): this tool has no consequential costing formulation. D4.2 §2.2 asks one paradigm, identical between LCA and LCC: declare the difference in the methodological charter as a methodological deviation, and price the displaced products at the marginal supplier\'s price in a sensitivity.',
       flow_interdependent_but_marketable: 'Flow \'{{flow}}\': Q5 says the sender changed its process for this partner, and the flow would also sell to others. Both can be true for a determining co-product (D4.1 §8.3.6 Step 2). Check which it is: if the change was made to meet this partner\'s specification, keep d; if it was made to reach any buyer (a dryer that turns the pulp into a tradable feed), the flow is a dependent co-product (Q5 = c, substitution with the quality factor Q) and the equipment is a dedicated asset (Q12). A note never changes Q5.',
     },
-    sectorChapters: { '§4': "§4 Agri-Food and Biorefineries", '§5': "§5 Plastics and Packaging", '§6': "§6 Wastewater and Biofactories", '§7': "§7 Textile and Technical Textiles", '§8': "§8 Waste Valorisation" },
+    sectorChapters: { '§20': "§20 Agri-Food and Biorefineries", '§21': "§21 Plastics and Packaging", '§22': "§22 Wastewater and Biofactories", '§23': "§23 Textile and Technical Textiles", '§24': "§24 Waste Valorisation" },
     sectorRules: {
-      title: 'Sector rules (D4.1 Part 2)',
-      lead: "The rules D4.1 Part 2 gives for the sectors your case touches. The tool does not apply them for you: document in the study how each one was met. Where a rule names a condition, the study decides whether it holds: the tool lists the rule, it does not check the condition.",
+      title: 'Sector rules (D4.1 §20-§25)',
+      lead: "The rules D4.1 (§20-§25) gives for the sectors your case touches. The tool does not apply them for you: document in the study how each one was met. Where a rule names a condition, the study decides whether it holds: the tool lists the rule, it does not check the condition.",
       appliesWhen: "Applies when: {{condition}}",
       activatedBy: 'Applies because of: {{reasons}}',
       byFlow: 'the flow “{{name}}”',

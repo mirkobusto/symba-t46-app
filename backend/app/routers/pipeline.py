@@ -86,7 +86,7 @@ class ReportSectorRule(BaseModel):
 
 
 class ReportSectorChapter(BaseModel):
-    """A D4.1 Part 2 chapter as the result page words it, in `lang`."""
+    """A D4.1 sector chapter as the result page words it, in `lang`."""
 
     chapter: str
     reason: str | None = None

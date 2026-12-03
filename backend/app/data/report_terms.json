@@ -77,7 +77,7 @@
     "q3": "Q3 dimensions",
     "q4": "Q4 use of the results",
     "q5": "Q5 who pays whom, per flow",
-    "q5extra": "Per flow: sellable to others / Part 2 sector",
+    "q5extra": "Per flow: sellable to others / D4.1 sector chapter",
     "q6a": "Q6a sector",
     "q6b": "Q6b technology maturity",
     "q7": "Q7 concentration of the key interactions",
@@ -187,9 +187,9 @@
    },
    "running_but_future": "Q2 says the exchanges already take place, but Q8 places operation in a future year or Q6b puts the key technology below TRL 7. A running exchange is measured today: check Q2, Q8 and Q6b. Meanwhile the reference scenario and the timing of the costing follow Q2, the future background follows Q8 and Q6b.",
    "design_without_screening": "The study designs, expands or restructures a network and is modelled as Situation A. D4.1 §4.2.3: such studies need the ILCD market screening (Mattila et al. 2012); without it the study stays A, with Situation B as a sensitivity analysis. Document the screening, or run B as a sensitivity.",
-   "flow_part2_chapter": "Flow '{{flow}}': the sector rules of D4.1 Part 2 {{chapter}} apply to it; they are listed under Sector rules.",
-   "case_sector_without_flow": "The case sector belongs to D4.1 Part 2 {{chapter}}, but no flow declares that chapter, so its sector rules are not listed. The chapters follow what is exchanged: declare the Part 2 sector of each flow in the flows table.",
-   "flow_configuration_unknown": "Flow '{{flow}}': configuration '{{configuration}}' is not one of D4.1 Part 2.",
+   "flow_part2_chapter": "Flow '{{flow}}': the sector rules of D4.1 {{chapter}} apply to it; they are listed under Sector rules.",
+   "case_sector_without_flow": "The case sector belongs to D4.1 {{chapter}}, but no flow declares that chapter, so its sector rules are not listed. The chapters follow what is exchanged: declare the sector chapter of each flow in the flows table.",
+   "flow_configuration_unknown": "Flow '{{flow}}': configuration '{{configuration}}' is not one of the typical configurations of D4.1 §20-§24.",
    "flow_configuration_other_chapter": "Flow '{{flow}}': its configuration belongs to {{chapter}}, not to the declared {{declared}}; the rules of both chapters are listed.",
    "b_consequential_over_pef": "Situation B asks for consequential modelling against the marginal technology (D4.1 Table 1), while EU policy alignment (Q4 = D) asks for the PEF Circular Footprint Formula, an attributional partition that D4.1 §7.3.2 calls mandatory for EU policy-aligned studies. T4.6 choice: the consequential model governs and the CFF is run as a sensitivity; declare both in the methodological charter (D4.1 §7.3.3; D4.2 §2.2).",
    "b_lcc_not_consequential": "Situation B: the LCA substitutes the marginal technology (D4.1 Table 1), while the environmental LCC values displaced products at the average market price of what they replace (D4.2 §6.2): this tool has no consequential costing formulation. D4.2 §2.2 asks one paradigm, identical between LCA and LCC: declare the difference in the methodological charter as a methodological deviation, and price the displaced products at the marginal supplier's price in a sensitivity.",
@@ -202,11 +202,11 @@
    "decisionResolved": "Convention proposed by the tool: confirm it or justify another choice"
   },
   "chapters": {
-   "§4": "§4 Agri-Food and Biorefineries",
-   "§5": "§5 Plastics and Packaging",
-   "§6": "§6 Wastewater and Biofactories",
-   "§7": "§7 Textile and Technical Textiles",
-   "§8": "§8 Waste Valorisation"
+   "§20": "§20 Agri-Food and Biorefineries",
+   "§21": "§21 Plastics and Packaging",
+   "§22": "§22 Wastewater and Biofactories",
+   "§23": "§23 Textile and Technical Textiles",
+   "§24": "§24 Waste Valorisation"
   },
   "common": {
    "yes": "yes",
@@ -516,7 +516,7 @@
     },
     "CDP-08": {
      "name": "Weighting/Aggregation Tension",
-     "body": "ISO 14044 excludes weighting from comparative assertions disclosed to the public and D4.1 §12.3.4 discourages it elsewhere; D4.3 §9.3 discourages a single social score; readers ask for one number",
+     "body": "ISO 14044 excludes weighting from comparative assertions disclosed to the public and D4.1 §10.3.4 discourages it elsewhere; D4.3 §9.3 discourages a single social score; readers ask for one number",
      "resolution": "No weighted or single score in public disclosure (IR-10); internally, three dashboards kept apart (IR-04). Under EU policy alignment (Q4 = D) the EF single score may be reported as the PEF method requires, next to the disaggregated results"
     },
     "CDP-09": {
@@ -638,8 +638,8 @@
    "B": "{{count}} on boundaries"
   },
   "sector": {
-   "title": "Sector rules (D4.1 Part 2)",
-   "lead": "The rules D4.1 Part 2 gives for the sectors your case touches. The tool does not apply them for you: document in the study how each one was met. Where a rule names a condition, the study decides whether it holds: the tool lists the rule, it does not check the condition.",
+   "title": "Sector rules (D4.1 §20-§25)",
+   "lead": "The rules D4.1 (§20-§25) gives for the sectors your case touches. The tool does not apply them for you: document in the study how each one was met. Where a rule names a condition, the study decides whether it holds: the tool lists the rule, it does not check the condition.",
    "activatedBy": "Applies because of: {{reasons}}",
    "byFlow": "the flow “{{name}}”",
    "byCaseSector": "the case sector (Q6a)",
@@ -729,7 +729,7 @@
     "q3": "Q3 dimensioni",
     "q4": "Q4 uso dei risultati",
     "q5": "Q5 chi paga chi, per flusso",
-    "q5extra": "Per flusso: vendibile ad altri / settore Part 2",
+    "q5extra": "Per flusso: vendibile ad altri / capitolo di settore D4.1",
     "q6a": "Q6a settore",
     "q6b": "Q6b maturità della tecnologia",
     "q7": "Q7 concentrazione delle interazioni chiave",
@@ -839,9 +839,9 @@
    },
    "running_but_future": "Q2 dice che gli scambi avvengono già, ma Q8 colloca l'esercizio in un anno futuro o Q6b mette la tecnologia chiave sotto TRL 7. Uno scambio in corso si misura oggi: controlla Q2, Q8 e Q6b. Intanto lo scenario di riferimento e i tempi della valutazione dei costi seguono Q2, il background futuro segue Q8 e Q6b.",
    "design_without_screening": "Lo studio progetta, espande o ristruttura una rete ed è modellato come Situazione A. D4.1 §4.2.3: questi studi richiedono lo screening di mercato ILCD (Mattila et al. 2012); senza, lo studio resta A, con la Situazione B come analisi di sensibilità. Documenta lo screening, oppure esegui B come sensibilità.",
-   "flow_part2_chapter": "Flusso «{{flow}}»: gli si applicano le regole di settore della D4.1 Part 2 {{chapter}}; sono elencate in Regole di settore.",
-   "case_sector_without_flow": "Il settore del caso appartiene alla D4.1 Part 2 {{chapter}}, ma nessun flusso dichiara quel capitolo, quindi le sue regole di settore non sono elencate. I capitoli seguono ciò che si scambia: dichiara il settore della Part 2 di ogni flusso nella tabella dei flussi.",
-   "flow_configuration_unknown": "Flusso «{{flow}}»: la configurazione «{{configuration}}» non è una di quelle della D4.1 Part 2.",
+   "flow_part2_chapter": "Flusso «{{flow}}»: gli si applicano le regole di settore della D4.1 {{chapter}}; sono elencate in Regole di settore.",
+   "case_sector_without_flow": "Il settore del caso appartiene alla D4.1 {{chapter}}, ma nessun flusso dichiara quel capitolo, quindi le sue regole di settore non sono elencate. I capitoli seguono ciò che si scambia: dichiara il capitolo di settore di ogni flusso nella tabella dei flussi.",
+   "flow_configuration_unknown": "Flusso «{{flow}}»: la configurazione «{{configuration}}» non è una delle configurazioni tipiche della D4.1 §20-§24.",
    "flow_configuration_other_chapter": "Flusso «{{flow}}»: la sua configurazione appartiene a {{chapter}}, non al capitolo dichiarato {{declared}}; sono elencate le regole di entrambi i capitoli.",
    "b_consequential_over_pef": "La Situazione B chiede una modellazione conseguenziale sulla tecnologia marginale (D4.1 Tabella 1), mentre l'allineamento alle politiche UE (Q4 = D) chiede la Circular Footprint Formula della PEF, una ripartizione attribuzionale che la D4.1 §7.3.2 dice obbligatoria per gli studi allineati alle politiche UE. Scelta T4.6: governa il modello conseguenziale e la CFF si esegue come analisi di sensibilità; dichiara entrambe nella carta metodologica (D4.1 §7.3.3; D4.2 §2.2).",
    "b_lcc_not_consequential": "Situazione B: l'LCA sostituisce la tecnologia marginale (D4.1 Tabella 1), mentre l'LCC ambientale valuta i prodotti spostati al prezzo medio di mercato di ciò che sostituiscono (D4.2 §6.2): questo strumento non ha una formulazione conseguenziale del costing. La D4.2 §2.2 chiede un solo paradigma, identico fra LCA e LCC: dichiara la differenza nella carta metodologica come deviazione metodologica, e valuta i prodotti spostati al prezzo del fornitore marginale in un'analisi di sensibilità.",
@@ -854,11 +854,11 @@
    "decisionResolved": "Convenzione proposta dallo strumento: confermala o motiva un'altra scelta"
   },
   "chapters": {
-   "§4": "§4 Agroalimentare e bioraffinerie",
-   "§5": "§5 Plastica e imballaggi",
-   "§6": "§6 Acque reflue e biofabbriche",
-   "§7": "§7 Tessile e tessili tecnici",
-   "§8": "§8 Valorizzazione dei rifiuti"
+   "§20": "§20 Agroalimentare e bioraffinerie",
+   "§21": "§21 Plastica e imballaggi",
+   "§22": "§22 Acque reflue e biofabbriche",
+   "§23": "§23 Tessile e tessili tecnici",
+   "§24": "§24 Valorizzazione dei rifiuti"
   },
   "common": {
    "yes": "sì",
@@ -1168,7 +1168,7 @@
     },
     "CDP-08": {
      "name": "Tensione su pesatura e aggregazione",
-     "body": "La ISO 14044 esclude la pesatura dalle asserzioni comparative divulgate al pubblico e la D4.1 §12.3.4 la sconsiglia negli altri casi; la D4.3 §9.3 sconsiglia un punteggio sociale unico; i lettori chiedono un numero solo",
+     "body": "La ISO 14044 esclude la pesatura dalle asserzioni comparative divulgate al pubblico e la D4.1 §10.3.4 la sconsiglia negli altri casi; la D4.3 §9.3 sconsiglia un punteggio sociale unico; i lettori chiedono un numero solo",
      "resolution": "Nessun punteggio pesato o unico nella divulgazione pubblica (IR-10); internamente, tre cruscotti tenuti separati (IR-04). Con l'allineamento alle politiche UE (Q4 = D) il punteggio unico EF si può riportare come chiede il metodo PEF, accanto ai risultati disaggregati"
     },
     "CDP-09": {
@@ -1290,8 +1290,8 @@
    "B": "{{count}} sui confini"
   },
   "sector": {
-   "title": "Regole di settore (D4.1 Part 2)",
-   "lead": "Le regole che la D4.1 Part 2 dà per i settori toccati dal tuo caso. Il tool non le applica al posto tuo: documenta nello studio come hai rispettato ciascuna. Dove una regola indica una condizione, è lo studio a stabilire se vale: il tool elenca la regola, non verifica la condizione.",
+   "title": "Regole di settore (D4.1 §20-§25)",
+   "lead": "Le regole che la D4.1 (§20-§25) dà per i settori toccati dal tuo caso. Il tool non le applica al posto tuo: documenta nello studio come hai rispettato ciascuna. Dove una regola indica una condizione, è lo studio a stabilire se vale: il tool elenca la regola, non verifica la condizione.",
    "activatedBy": "Valgono per: {{reasons}}",
    "byFlow": "il flusso «{{name}}»",
    "byCaseSector": "il settore del caso (Q6a)",
@@ -1381,7 +1381,7 @@
     "q3": "Q3 dimensions",
     "q4": "Q4 usage des résultats",
     "q5": "Q5 qui paie qui, par flux",
-    "q5extra": "Par flux : vendable à d'autres / secteur Part 2",
+    "q5extra": "Par flux : vendable à d'autres / chapitre sectoriel D4.1",
     "q6a": "Q6a secteur",
     "q6b": "Q6b maturité technologique",
     "q7": "Q7 concentration des interactions clés",
@@ -1491,9 +1491,9 @@
    },
    "running_but_future": "Q2 indique que les échanges ont déjà lieu, mais Q8 place l'exploitation dans une année future ou Q6b met la technologie clé sous TRL 7. Un échange en cours se mesure aujourd'hui : vérifiez Q2, Q8 et Q6b. En attendant, le scénario de référence et le calendrier de l'évaluation des coûts suivent Q2, l'arrière-plan futur suit Q8 et Q6b.",
    "design_without_screening": "L'étude conçoit, étend ou restructure un réseau et elle est modélisée en Situation A. D4.1 §4.2.3 : ces études demandent l'analyse de marché ILCD (Mattila et al. 2012) ; sans elle, l'étude reste A, avec la Situation B en analyse de sensibilité. Documentez cette analyse, ou faites B en sensibilité.",
-   "flow_part2_chapter": "Flux « {{flow}} » : les règles sectorielles de la D4.1 Part 2 {{chapter}} s'y appliquent ; elles figurent sous Règles sectorielles.",
-   "case_sector_without_flow": "Le secteur du cas relève de la D4.1 Part 2 {{chapter}}, mais aucun flux ne déclare ce chapitre : ses règles sectorielles ne sont donc pas listées. Les chapitres suivent ce qui est échangé : déclarez le secteur de la Part 2 de chaque flux dans le tableau des flux.",
-   "flow_configuration_unknown": "Flux « {{flow}} » : la configuration « {{configuration}} » ne fait pas partie de la D4.1 Part 2.",
+   "flow_part2_chapter": "Flux « {{flow}} » : les règles sectorielles de la D4.1 {{chapter}} s'y appliquent ; elles figurent sous Règles sectorielles.",
+   "case_sector_without_flow": "Le secteur du cas relève de la D4.1 {{chapter}}, mais aucun flux ne déclare ce chapitre : ses règles sectorielles ne sont donc pas listées. Les chapitres suivent ce qui est échangé : déclarez le chapitre sectoriel de chaque flux dans le tableau des flux.",
+   "flow_configuration_unknown": "Flux « {{flow}} » : la configuration « {{configuration}} » ne fait pas partie des configurations types de la D4.1 §20-§24.",
    "flow_configuration_other_chapter": "Flux « {{flow}} » : sa configuration relève de {{chapter}}, pas du chapitre déclaré {{declared}} ; les règles des deux chapitres sont listées.",
    "b_consequential_over_pef": "La situation B demande une modélisation conséquentielle sur la technologie marginale (D4.1 tableau 1), tandis que l'alignement sur les politiques de l'UE (Q4 = D) demande la Circular Footprint Formula du PEF, une répartition attributionnelle que la D4.1 §7.3.2 dit obligatoire pour les études alignées sur les politiques de l'UE. Choix de T4.6 : le modèle conséquentiel prévaut et la CFF est exécutée comme analyse de sensibilité ; déclarez les deux dans la charte méthodologique (D4.1 §7.3.3 ; D4.2 §2.2).",
    "b_lcc_not_consequential": "Situation B : la LCA substitue la technologie marginale (D4.1 tableau 1), tandis que le LCC environnemental valorise les produits déplacés au prix moyen du marché de ce qu'ils remplacent (D4.2 §6.2) : cet outil n'a pas de formulation conséquentielle du calcul des coûts. La D4.2 §2.2 demande un seul paradigme, identique entre LCA et LCC : déclarez la différence dans la charte méthodologique comme écart méthodologique, et valorisez les produits déplacés au prix du fournisseur marginal dans une analyse de sensibilité.",
@@ -1506,11 +1506,11 @@
    "decisionResolved": "Convention proposée par l'outil : confirmez-la ou justifiez un autre choix"
   },
   "chapters": {
-   "§4": "§4 Agroalimentaire et bioraffineries",
-   "§5": "§5 Plastiques et emballages",
-   "§6": "§6 Eaux usées et bio-usines",
-   "§7": "§7 Textile et textiles techniques",
-   "§8": "§8 Valorisation des déchets"
+   "§20": "§20 Agroalimentaire et bioraffineries",
+   "§21": "§21 Plastiques et emballages",
+   "§22": "§22 Eaux usées et bio-usines",
+   "§23": "§23 Textile et textiles techniques",
+   "§24": "§24 Valorisation des déchets"
   },
   "common": {
    "yes": "oui",
@@ -1820,7 +1820,7 @@
     },
     "CDP-08": {
      "name": "Tension sur la pondération et l'agrégation",
-     "body": "L'ISO 14044 exclut la pondération des affirmations comparatives divulguées au public et la D4.1 §12.3.4 la déconseille ailleurs ; la D4.3 §9.3 déconseille un score social unique ; les lecteurs demandent un seul chiffre",
+     "body": "L'ISO 14044 exclut la pondération des affirmations comparatives divulguées au public et la D4.1 §10.3.4 la déconseille ailleurs ; la D4.3 §9.3 déconseille un score social unique ; les lecteurs demandent un seul chiffre",
      "resolution": "Aucun score pondéré ou unique dans la divulgation publique (IR-10) ; en interne, trois tableaux de bord séparés (IR-04). Avec l'alignement sur les politiques de l'UE (Q4 = D), le score unique EF peut être présenté comme l'exige la méthode PEF, à côté des résultats désagrégés"
     },
     "CDP-09": {
@@ -1942,8 +1942,8 @@
    "B": "{{count}} sur les frontières"
   },
   "sector": {
-   "title": "Règles sectorielles (D4.1 Part 2)",
-   "lead": "Les règles que la D4.1 Part 2 donne pour les secteurs touchés par votre cas. L'outil ne les applique pas à votre place : documentez dans l'étude comment chacune a été respectée. Quand une règle nomme une condition, c'est l'étude qui décide si elle est remplie : l'outil liste la règle, il ne vérifie pas la condition.",
+   "title": "Règles sectorielles (D4.1 §20-§25)",
+   "lead": "Les règles que la D4.1 (§20-§25) donne pour les secteurs touchés par votre cas. L'outil ne les applique pas à votre place : documentez dans l'étude comment chacune a été respectée. Quand une règle nomme une condition, c'est l'étude qui décide si elle est remplie : l'outil liste la règle, il ne vérifie pas la condition.",
    "activatedBy": "S’appliquent en raison de : {{reasons}}",
    "byFlow": "le flux « {{name}} »",
    "byCaseSector": "le secteur du cas (Q6a)",
@@ -2033,7 +2033,7 @@
     "q3": "Q3 Dimensionen",
     "q4": "Q4 Nutzung der Ergebnisse",
     "q5": "Q5 wer wen bezahlt, je Stoffstrom",
-    "q5extra": "Je Stoffstrom: an Dritte verkaufbar / Sektor Part 2",
+    "q5extra": "Je Stoffstrom: an Dritte verkaufbar / Sektorkapitel D4.1",
     "q6a": "Q6a Sektor",
     "q6b": "Q6b Technologiereife",
     "q7": "Q7 Konzentration der Schlüsselinteraktionen",
@@ -2143,9 +2143,9 @@
    },
    "running_but_future": "Q2 sagt, dass die Austausche bereits stattfinden, aber Q8 legt den Betrieb in ein künftiges Jahr oder Q6b stuft die Schlüsseltechnologie unter TRL 7 ein. Ein laufender Austausch wird heute gemessen: prüfen Sie Q2, Q8 und Q6b. Bis dahin folgen das Referenzszenario und der Zeitpunkt der Kostenbewertung Q2, der künftige Hintergrund Q8 und Q6b.",
    "design_without_screening": "Die Studie plant, erweitert oder restrukturiert ein Netz und wird als Situation A modelliert. D4.1 §4.2.3: solche Studien brauchen das ILCD-Marktscreening (Mattila et al. 2012); ohne es bleibt die Studie A, mit Situation B als Sensitivitätsanalyse. Dokumentieren Sie das Screening oder rechnen Sie B als Sensitivität.",
-   "flow_part2_chapter": "Stoffstrom „{{flow}}“: Für ihn gelten die Sektorregeln von D4.1 Part 2 {{chapter}}; sie stehen unter Sektorregeln.",
-   "case_sector_without_flow": "Der Sektor des Falls gehört zu D4.1 Part 2 {{chapter}}, aber kein Stoffstrom gibt dieses Kapitel an, daher werden seine Sektorregeln nicht aufgeführt. Die Kapitel folgen dem, was ausgetauscht wird: Geben Sie in der Stoffstromtabelle für jeden Stoffstrom den Part-2-Sektor an.",
-   "flow_configuration_unknown": "Stoffstrom „{{flow}}“: Die Konfiguration „{{configuration}}“ gehört nicht zu D4.1 Part 2.",
+   "flow_part2_chapter": "Stoffstrom „{{flow}}“: Für ihn gelten die Sektorregeln von D4.1 {{chapter}}; sie stehen unter Sektorregeln.",
+   "case_sector_without_flow": "Der Sektor des Falls gehört zu D4.1 {{chapter}}, aber kein Stoffstrom gibt dieses Kapitel an, daher werden seine Sektorregeln nicht aufgeführt. Die Kapitel folgen dem, was ausgetauscht wird: Geben Sie in der Stoffstromtabelle für jeden Stoffstrom das Sektorkapitel an.",
+   "flow_configuration_unknown": "Stoffstrom „{{flow}}“: Die Konfiguration „{{configuration}}“ gehört nicht zu den typischen Konfigurationen von D4.1 §20-§24.",
    "flow_configuration_other_chapter": "Stoffstrom „{{flow}}“: Seine Konfiguration gehört zu {{chapter}}, nicht zum angegebenen {{declared}}; die Regeln beider Kapitel werden aufgeführt.",
    "b_consequential_over_pef": "Situation B verlangt eine konsequenzielle Modellierung gegen die marginale Technologie (D4.1 Tabelle 1), während die Ausrichtung auf EU-Politiken (Q4 = D) die Circular Footprint Formula des PEF verlangt, eine attributive Aufteilung, die D4.1 §7.3.2 für an der EU-Politik ausgerichtete Studien als verpflichtend bezeichnet. Wahl von T4.6: Das konsequenzielle Modell hat Vorrang und die CFF läuft als Sensitivitätsanalyse; erklären Sie beides in der Methodencharta (D4.1 §7.3.3; D4.2 §2.2).",
    "b_lcc_not_consequential": "Situation B: Die LCA substituiert die marginale Technologie (D4.1 Tabelle 1), während die ökologische LCC verdrängte Produkte zum durchschnittlichen Marktpreis dessen bewertet, was sie ersetzen (D4.2 §6.2): Dieses Tool hat keine konsequenzielle Fassung der Kostenrechnung. D4.2 §2.2 verlangt ein Paradigma, identisch zwischen LCA und LCC: Erklären Sie den Unterschied in der Methodencharta als methodische Abweichung und bewerten Sie die verdrängten Produkte in einer Sensitivitätsanalyse zum Preis des marginalen Anbieters.",
@@ -2158,11 +2158,11 @@
    "decisionResolved": "Vom Tool vorgeschlagene Konvention: Bestätigen Sie sie oder begründen Sie eine andere Wahl"
   },
   "chapters": {
-   "§4": "§4 Agrar, Lebensmittel und Bioraffinerien",
-   "§5": "§5 Kunststoffe und Verpackungen",
-   "§6": "§6 Abwasser und Biofabriken",
-   "§7": "§7 Textil und technische Textilien",
-   "§8": "§8 Abfallverwertung"
+   "§20": "§20 Agrar, Lebensmittel und Bioraffinerien",
+   "§21": "§21 Kunststoffe und Verpackungen",
+   "§22": "§22 Abwasser und Biofabriken",
+   "§23": "§23 Textil und technische Textilien",
+   "§24": "§24 Abfallverwertung"
   },
   "common": {
    "yes": "ja",
@@ -2472,7 +2472,7 @@
     },
     "CDP-08": {
      "name": "Spannung um Gewichtung und Aggregation",
-     "body": "ISO 14044 schließt Gewichtung bei zur Veröffentlichung bestimmten vergleichenden Aussagen aus und D4.1 §12.3.4 rät sonst davon ab; D4.3 §9.3 rät von einem einzigen sozialen Wert ab; Leser wollen eine Zahl",
+     "body": "ISO 14044 schließt Gewichtung bei zur Veröffentlichung bestimmten vergleichenden Aussagen aus und D4.1 §10.3.4 rät sonst davon ab; D4.3 §9.3 rät von einem einzigen sozialen Wert ab; Leser wollen eine Zahl",
      "resolution": "Kein gewichteter oder einzelner Wert in der Veröffentlichung (IR-10); intern drei getrennte Dashboards (IR-04). Bei Ausrichtung auf EU-Politiken (Q4 = D) darf der EF-Einzelwert so angegeben werden, wie die PEF-Methode es verlangt, neben den aufgeschlüsselten Ergebnissen"
     },
     "CDP-09": {
@@ -2594,8 +2594,8 @@
    "B": "{{count}} zu den Grenzen"
   },
   "sector": {
-   "title": "Sektorregeln (D4.1 Part 2)",
-   "lead": "Die Regeln, die D4.1 Part 2 für die Sektoren Ihres Falls vorgibt. Das Tool wendet sie nicht für Sie an: Dokumentieren Sie in der Studie, wie jede eingehalten wurde. Nennt eine Regel eine Bedingung, entscheidet die Studie, ob sie zutrifft: Das Tool listet die Regel, es prüft die Bedingung nicht.",
+   "title": "Sektorregeln (D4.1 §20-§25)",
+   "lead": "Die Regeln, die D4.1 (§20-§25) für die Sektoren Ihres Falls vorgibt. Das Tool wendet sie nicht für Sie an: Dokumentieren Sie in der Studie, wie jede eingehalten wurde. Nennt eine Regel eine Bedingung, entscheidet die Studie, ob sie zutrifft: Das Tool listet die Regel, es prüft die Bedingung nicht.",
    "activatedBy": "Gelten wegen: {{reasons}}",
    "byFlow": "den Stoffstrom „{{name}}“",
    "byCaseSector": "den Sektor des Falls (Q6a)",
@@ -2685,7 +2685,7 @@
     "q3": "Q3 dimensiones",
     "q4": "Q4 uso de los resultados",
     "q5": "Q5 quién paga a quién, por flujo",
-    "q5extra": "Por flujo: vendible a otros / sector Part 2",
+    "q5extra": "Por flujo: vendible a otros / capítulo sectorial D4.1",
     "q6a": "Q6a sector",
     "q6b": "Q6b madurez tecnológica",
     "q7": "Q7 concentración de las interacciones clave",
@@ -2795,9 +2795,9 @@
    },
    "running_but_future": "Q2 dice que los intercambios ya tienen lugar, pero Q8 sitúa la operación en un año futuro o Q6b pone la tecnología clave por debajo de TRL 7. Un intercambio en curso se mide hoy: revisa Q2, Q8 y Q6b. Mientras tanto, el escenario de referencia y el calendario de la evaluación de costes siguen Q2, y el fondo futuro sigue Q8 y Q6b.",
    "design_without_screening": "El estudio diseña, amplía o reestructura una red y se modela como Situación A. D4.1 §4.2.3: estos estudios requieren el cribado de mercado ILCD (Mattila et al. 2012); sin él, el estudio sigue en A, con la Situación B como análisis de sensibilidad. Documenta el cribado o ejecuta B como sensibilidad.",
-   "flow_part2_chapter": "Flujo «{{flow}}»: se le aplican las reglas sectoriales de la D4.1 Part 2 {{chapter}}; aparecen en Reglas sectoriales.",
-   "case_sector_without_flow": "El sector del caso pertenece a la D4.1 Part 2 {{chapter}}, pero ningún flujo declara ese capítulo, así que sus reglas sectoriales no se listan. Los capítulos siguen lo que se intercambia: declara el sector de la Part 2 de cada flujo en la tabla de flujos.",
-   "flow_configuration_unknown": "Flujo «{{flow}}»: la configuración «{{configuration}}» no es una de la D4.1 Part 2.",
+   "flow_part2_chapter": "Flujo «{{flow}}»: se le aplican las reglas sectoriales de la D4.1 {{chapter}}; aparecen en Reglas sectoriales.",
+   "case_sector_without_flow": "El sector del caso pertenece a la D4.1 {{chapter}}, pero ningún flujo declara ese capítulo, así que sus reglas sectoriales no se listan. Los capítulos siguen lo que se intercambia: declara el capítulo sectorial de cada flujo en la tabla de flujos.",
+   "flow_configuration_unknown": "Flujo «{{flow}}»: la configuración «{{configuration}}» no es una de las configuraciones típicas de la D4.1 §20-§24.",
    "flow_configuration_other_chapter": "Flujo «{{flow}}»: su configuración pertenece a {{chapter}}, no al capítulo declarado {{declared}}; se listan las reglas de ambos capítulos.",
    "b_consequential_over_pef": "La situación B pide una modelización consecuencial frente a la tecnología marginal (D4.1 tabla 1), mientras que la alineación con las políticas de la UE (Q4 = D) pide la Circular Footprint Formula de la PEF, un reparto atribucional que la D4.1 §7.3.2 declara obligatorio para los estudios alineados con las políticas de la UE. Elección de T4.6: prevalece el modelo consecuencial y la CFF se ejecuta como análisis de sensibilidad; declara ambos en la carta metodológica (D4.1 §7.3.3; D4.2 §2.2).",
    "b_lcc_not_consequential": "Situación B: el LCA sustituye la tecnología marginal (D4.1 tabla 1), mientras que el LCC ambiental valora los productos desplazados al precio medio de mercado de lo que sustituyen (D4.2 §6.2): esta herramienta no tiene una formulación consecuencial del cálculo de costes. La D4.2 §2.2 pide un solo paradigma, idéntico entre LCA y LCC: declara la diferencia en la carta metodológica como desviación metodológica, y valora los productos desplazados al precio del proveedor marginal en un análisis de sensibilidad.",
@@ -2810,11 +2810,11 @@
    "decisionResolved": "Convención propuesta por la herramienta: confírmala o justifica otra elección"
   },
   "chapters": {
-   "§4": "§4 Agroalimentario y biorrefinerías",
-   "§5": "§5 Plásticos y envases",
-   "§6": "§6 Aguas residuales y biofactorías",
-   "§7": "§7 Textil y textiles técnicos",
-   "§8": "§8 Valorización de residuos"
+   "§20": "§20 Agroalimentario y biorrefinerías",
+   "§21": "§21 Plásticos y envases",
+   "§22": "§22 Aguas residuales y biofactorías",
+   "§23": "§23 Textil y textiles técnicos",
+   "§24": "§24 Valorización de residuos"
   },
   "common": {
    "yes": "sí",
@@ -3124,7 +3124,7 @@
     },
     "CDP-08": {
      "name": "Tensión sobre ponderación y agregación",
-     "body": "La ISO 14044 excluye la ponderación de las aseveraciones comparativas divulgadas al público y la D4.1 §12.3.4 la desaconseja en otros casos; la D4.3 §9.3 desaconseja una puntuación social única; los lectores piden un solo número",
+     "body": "La ISO 14044 excluye la ponderación de las aseveraciones comparativas divulgadas al público y la D4.1 §10.3.4 la desaconseja en otros casos; la D4.3 §9.3 desaconseja una puntuación social única; los lectores piden un solo número",
      "resolution": "Ninguna puntuación ponderada o única en la divulgación pública (IR-10); internamente, tres paneles separados (IR-04). Con la alineación con las políticas de la UE (Q4 = D), la puntuación única EF puede presentarse como exige el método PEF, junto a los resultados desagregados"
     },
     "CDP-09": {
@@ -3246,8 +3246,8 @@
    "B": "{{count}} sobre los límites"
   },
   "sector": {
-   "title": "Reglas sectoriales (D4.1 Part 2)",
-   "lead": "Las reglas que la D4.1 Part 2 da para los sectores que toca tu caso. La herramienta no las aplica por ti: documenta en el estudio cómo se cumplió cada una. Cuando una regla indica una condición, el estudio decide si se cumple: la herramienta enumera la regla, no comprueba la condición.",
+   "title": "Reglas sectoriales (D4.1 §20-§25)",
+   "lead": "Las reglas que la D4.1 (§20-§25) da para los sectores que toca tu caso. La herramienta no las aplica por ti: documenta en el estudio cómo se cumplió cada una. Cuando una regla indica una condición, el estudio decide si se cumple: la herramienta enumera la regla, no comprueba la condición.",
    "activatedBy": "Se aplican por: {{reasons}}",
    "byFlow": "el flujo «{{name}}»",
    "byCaseSector": "el sector del caso (Q6a)",

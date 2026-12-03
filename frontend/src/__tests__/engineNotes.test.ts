@@ -27,10 +27,16 @@ describe('engine notes in five languages', () => {
     await i18n.changeLanguage('it')
     const text = translateNote(i18n.t, {
       code: 'flow_part2_chapter', message: 'English text',
-      params: { flow: 'Digestato', chapter: '§4' },
+      params: { flow: 'Digestato', chapter: '§20' },
     })
     expect(text).toContain('Digestato')
-    expect(text).toContain('§4 Agroalimentare e bioraffinerie')
+    expect(text).toContain('§20 Agroalimentare e bioraffinerie')
+    // a result saved before the numbering of the submitted D4.1 still names its chapter
+    const saved = translateNote(i18n.t, {
+      code: 'flow_part2_chapter', message: 'English text',
+      params: { flow: 'Digestato', chapter: '§4' },
+    })
+    expect(saved).toContain('§20 Agroalimentare e bioraffinerie')
     const variant = translateNote(i18n.t, {
       code: 'flow_freedom_to_act_settles', message: 'x', params: { flow: 'F', variant: 'waste' },
     })

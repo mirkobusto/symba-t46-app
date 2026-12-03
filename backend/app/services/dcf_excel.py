@@ -706,7 +706,7 @@ def _add_flow_dropdowns(ws, columns: list[_Column], first_row: int, last_row: in
 
 def _checklist(payload: DcfPayload) -> list:
     """Everything the case has to document, in one list: the mandates and the
-    rules between the methods, then the decision points and the D4.1 Part 2
+    rules between the methods, then the decision points and the D4.1
     sector rules, which only the result page listed (UX round 6, P1-22, P6-10)."""
     return [*payload.obligations, *payload.decision_points, *payload.sector_rules]
 

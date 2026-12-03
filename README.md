@@ -6,7 +6,7 @@ assessment, D4.1 (LCA) and D4.2 (LCC), applicable to a case: a questionnaire
 on the variables the deliverables use (Q0-Q12: the study, the exchanges, the
 case) gives the methodological configuration (ILCD situation, LCC structure,
 study horizon, reference scenario, functional unit, regionalisation, D4.1
-Part 2 sector rules), the obligations to document, and a Data Collection File
+sector rules, §20-§25), the obligations to document, and a Data Collection File
 calibrated on it. It computes no LCA, LCC or S-LCA numbers: scoring comes
 from the project partners.
 
@@ -66,7 +66,7 @@ The SQLite file is created lazily under `backend/data/app.db` (gitignored).
 .
 ├── frontend/                # React + TS + Vite app (questionnaire, result, DCF, audience views)
 ├── backend/                 # FastAPI app: schema-driven engine, DCF, reports, auth
-│   └── app/schemas/         # the methodology as data: nodes, cross-method rules, DCF, Part 2 overlays
+│   └── app/schemas/         # the methodology as data: nodes, cross-method rules, DCF, D4.1 sector overlays
 ├── docs/                    # documentation (index in docs/README.md)
 ├── deploy/                  # Caddy and construction-mode files for production
 ├── .github/workflows/       # CI pipelines (frontend + backend)

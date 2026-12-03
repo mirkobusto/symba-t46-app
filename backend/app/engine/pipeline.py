@@ -70,7 +70,7 @@ def run(case: Case, schemas: LoadedSchemas | None = None) -> Case:
     # Node activation — 186 Phase 1 nodes
     activate.run(case, sch)
 
-    # D4.1 Part 2 sector rules of the chapters the case touches (mandates)
+    # D4.1 sector rules (§20-§25) of the chapters the case touches (mandates)
     sector_rules.run(case, sch)
 
     # L2 — cross-method rules (18 IR + 10 CIR + 5 FU + 7 B = 40 rules)

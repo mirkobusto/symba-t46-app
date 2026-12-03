@@ -1,4 +1,4 @@
-// D4.1 Part 2 typical IS configurations (§4.1-§8.1), by chapter. Mirrors
+// D4.1 typical IS configurations of the sector chapters (§20.1-§24.1), by chapter. Mirrors
 // `configurations` in backend/app/schemas/sector_overlays.json; a backend test
 // (test_sector_rules.py) keeps the two in step. Labels live in i18n
 // (flows.configurations.<id>).
@@ -54,7 +54,7 @@ export const CONFIGURATIONS_BY_CHAPTER: Record<string, string[]> = {
   ],
 }
 
-/** Configurations offered for a flow, given its declared Part 2 sector. */
+/** Configurations offered for a flow, given its declared sector chapter of D4.1. */
 export function configurationsFor(sector: Q6a | null | undefined): string[] {
   const chapter = sector ? CHAPTER_OF_SECTOR[sector] : undefined
   return chapter ? CONFIGURATIONS_BY_CHAPTER[chapter] : []

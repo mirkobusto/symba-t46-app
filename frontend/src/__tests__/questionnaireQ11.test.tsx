@@ -7,7 +7,7 @@ import QuestionnairePage from '../pages/QuestionnairePage'
 import { useCaseStore } from '../store/caseStore'
 
 // Q11 (what the study compares) is optional and sets the functional-unit basis
-// (D4.1 Part 2 §4.3, §6.3, §8.3); unanswered must reach the API as null.
+// (D4.1 §20.3.2, §22.3.2, §24.3.1); unanswered must reach the API as null.
 describe('Questionnaire Q11 — comparison goal', () => {
   let bodies: Array<Record<string, unknown>>
 

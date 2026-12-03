@@ -760,7 +760,7 @@ export default function QuestionnairePage() {
           })}
         </QuestionCard>
 
-        {/* Q11 — optional: what the study compares sets the functional unit basis (D4.1 Part 2) */}
+        {/* Q11 — optional: what the study compares sets the functional unit basis (D4.1 §20.3.2, §22.3.2, §24.3.1) */}
         <QuestionCard
           id="q11"
           title={t('questionnaire.q11.title')}

@@ -11,12 +11,12 @@ function Harness({ initial }: { initial: Flow[] }) {
   return <FlowsEditor flows={flows} onChange={setFlows} />
 }
 
-// The configuration (D4.1 Part 2 §4.1-§8.1) depends on the chapter of the flow.
-describe('FlowsEditor — Part 2 configuration', () => {
-  const configSelect = () => screen.getByLabelText('Configuration (Part 2)') as HTMLSelectElement
-  const sectorSelect = () => screen.getByLabelText('Sector (Part 2)') as HTMLSelectElement
+// The configuration (D4.1 §20.1-§24.1) depends on the sector chapter of the flow.
+describe('FlowsEditor — sector chapter configuration', () => {
+  const configSelect = () => screen.getByLabelText('Configuration (D4.1)') as HTMLSelectElement
+  const sectorSelect = () => screen.getByLabelText('Sector chapter of D4.1') as HTMLSelectElement
 
-  it('is disabled until a Part 2 sector is chosen, then offers that chapter only', () => {
+  it('is disabled until a sector chapter is chosen, then offers that chapter only', () => {
     render(<Harness initial={[{ id: 'f1', name: 'Digestate', q5: 'b' }]} />)
     expect(configSelect().disabled).toBe(true)
     fireEvent.change(sectorSelect(), { target: { value: 'food_production' } })

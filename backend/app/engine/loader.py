@@ -158,7 +158,7 @@ _STRENGTHS = {"must", "should", "descriptive"}
 
 
 def _check_overlays(doc: dict[str, Any], sector_ids: set[str]) -> None:
-    """`overlays` maps a D4.1 Part 2 chapter key to {chapter, q6a, rules}: the Q6a
+    """`overlays` maps a D4.1 sector chapter key (§20-§24) to {chapter, q6a, rules}: the Q6a
     sectors that activate it and its rules (engine/sector_rules)."""
     overlays = doc.get("overlays", {})
     if not isinstance(overlays, dict):
@@ -201,7 +201,7 @@ def _check_overlays(doc: dict[str, Any], sector_ids: set[str]) -> None:
 
 def _index_sectors(doc: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Index `sector_overlays.json` sectors by ID and check the overlays
-    (D4.1 Part 2 sector rules, engine/sector_rules)."""
+    (D4.1 sector rules §20-§25, engine/sector_rules)."""
     sectors = doc.get("sectors")
     if not isinstance(sectors, list):
         raise SchemaLoadError(

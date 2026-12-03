@@ -360,7 +360,7 @@ def test_cir_03_no_longer_follows_q7():
 
 
 def test_no_lca_without_the_environmental_dimension(schemas):
-    """An economic-only study gets no LCA nodes and no Part 2 sector rules (all
+    """An economic-only study gets no LCA nodes and no sector rules (all
     64 are LCA rules). What stays: the reference scenario and the classification
     of each flow, which D4.2 asks the LCC to share (L00749, §6.3), and the review
     of a public claim and the methodological charter, which govern the whole study."""

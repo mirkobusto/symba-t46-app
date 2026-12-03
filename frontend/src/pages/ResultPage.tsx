@@ -701,7 +701,7 @@ export default function ResultPage() {
 }
 
 
-/** D4.1 Part 2 rules of the chapters the case touches, grouped by chapter. */
+/** D4.1 sector rules (§20-§25) of the chapters the case touches, grouped by chapter. */
 function SectorRules({ rules }: { rules: SectorRule[] }) {
   const { t, i18n } = useTranslation()
   const lang = i18n.language

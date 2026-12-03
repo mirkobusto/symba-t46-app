@@ -251,7 +251,7 @@ def test_mandates_tab_lists_mandates_and_triggered_rules(payload_wiktor):
 
 
 def test_sector_rules_join_the_checklist(schemas, dcf_schema, mandates_census):
-    """The D4.1 Part 2 rules of the chapters a flow touches, with strength and
+    """The D4.1 sector rules of the chapters a flow touches, with strength and
     section but without the line numbers (P1-22, P8-09)."""
     case = Case(
         q1=Q1.B, q2=Q2.B, q3=Q3(env=True, eco=True), q4={Q4.E},
@@ -264,8 +264,8 @@ def test_sector_rules_join_the_checklist(schemas, dcf_schema, mandates_census):
     ws = load_workbook(BytesIO(render_xlsx(payload, lang="it")))["Scelte metodologiche"]
     rows = [[c.value for c in r] for r in ws.iter_rows(min_row=5)]
     sector = [r for r in rows if r[1] == "Regola di settore"]
-    assert sector and all(r[0] == "Regole di settore (D4.1 Parte 2)" for r in sector)
-    assert sector[0][4].startswith("§6 ") and "obbligatoria" in sector[0][4]
+    assert sector and all(r[0] == "Regole di settore (D4.1 §20-§25)" for r in sector)
+    assert sector[0][4].startswith("§22 ") and "obbligatoria" in sector[0][4]
     assert all("L0" not in str(r[4]) for r in sector)
     assert sector[0][5] == "flusso sludge"
 

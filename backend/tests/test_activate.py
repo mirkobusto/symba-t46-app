@@ -1071,7 +1071,7 @@ def test_lcc_timing_and_transfer_price_sensitivity(schemas):
 
 @pytest.mark.parametrize("goal, start", [
     (None, "Function-oriented FU, defined around the ultimate service"),     # as before Q11
-    ("waste_treatment", "Function-oriented FU on an input basis"),         # D4.1 Part 2 L00447
+    ("waste_treatment", "Function-oriented FU on an input basis"),         # D4.1 §20.3.2
     ("product_substitution", "Function-oriented FU on an output basis"),
     ("co_primary", "Function-oriented system of functional units"),        # L00449
 ])

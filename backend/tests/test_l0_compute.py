@@ -383,7 +383,7 @@ def test_slca_alone_leaves_a_note_and_changes_nothing(q3, noted):
 
 
 # ---------------------------------------------------------------------------
-# Per-flow answers: Freedom-to-Act against Q5, and the D4.1 Part 2 chapter
+# Per-flow answers: Freedom-to-Act against Q5, and the D4.1 sector chapter
 # ---------------------------------------------------------------------------
 
 _FLOW_CODES = {"flow_sellable_but_waste", "flow_price_without_market", "flow_freedom_to_act_settles"}
@@ -409,22 +409,22 @@ def test_freedom_to_act_is_checked_against_q5(q5, sellable, code):
 
 @pytest.mark.parametrize(
     "sector, chapter",
-    [("agriculture_agrifood_biorefineries", "§4"), ("food_production", "§4"), ("plastics_packaging", "§5"),
-     ("biobased_polymers", "§5"), ("wastewater_sludge_biofactories", "§6"), ("textile_leather", "§7"),
-     ("waste_valorization", "§8"), ("steel_metals", None), (None, None)],
+    [("agriculture_agrifood_biorefineries", "§20"), ("food_production", "§20"), ("plastics_packaging", "§21"),
+     ("biobased_polymers", "§21"), ("wastewater_sludge_biofactories", "§22"), ("textile_leather", "§23"),
+     ("waste_valorization", "§24"), ("steel_metals", None), (None, None)],
 )
-def test_flow_sector_names_the_part2_chapter(sector, chapter):
+def test_flow_sector_names_the_sector_chapter(sector, chapter):
     case = Case(q1=Q1.A, q2=Q2.A, q3=Q3(env=True),
                 flows=[{"id": "f1", "name": "x", "q5": "c", "sector": sector}])
     run(case, None)
     notes = [w["message"] for w in case.warnings if w["code"] == "flow_part2_chapter"]
     assert len(notes) == (1 if chapter else 0)
     if chapter:
-        assert f"Part 2 {chapter} " in notes[0]
+        assert f"D4.1 {chapter} " in notes[0]
 
 
-def test_no_part2_chapter_note_without_the_lca():
-    """The Part 2 rules are listed only with the LCA (#156): the note pointed
+def test_no_sector_chapter_note_without_the_lca():
+    """The sector rules are listed only with the LCA (#156): the note pointed
     to an empty list in a social-only study (Kimi test 2026-11-04, A2-04)."""
     case = Case(q1=Q1.A, q2=Q2.A, q3=Q3(soc=True),
                 flows=[{"id": "f1", "name": "x", "q5": "c", "sector": "food_production"}])

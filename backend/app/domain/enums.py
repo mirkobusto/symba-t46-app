@@ -166,7 +166,7 @@ class DecisionContext(StrEnum):
 
 class ComparisonGoal(StrEnum):
     """Q11 (optional) — what the study compares, which sets the basis of the
-    functional unit (D4.1 Part 2 §4.3, §6.3, §8.3; Part 1 §5.2.1, §5.3.2).
+    functional unit (D4.1 §20.3.2, §22.3.2, §24.3.1; §5.2.1, §5.3.2).
 
     WASTE_TREATMENT: waste management routes or plant/service performance →
     input-based FU. PRODUCT_SUBSTITUTION: products against market alternatives or

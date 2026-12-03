@@ -49,7 +49,7 @@ def test_loader_indexes_58_cross_method_rules(schemas: LoadedSchemas):
 
 def test_loader_indexes_14_sectors_plus_other(schemas: LoadedSchemas):
     """sector_overlays.json: 14 sectors + 'other' = 15 entries; `overlays` holds
-    the five D4.1 Part 2 chapters and their rules since 2026-10-15."""
+    the five D4.1 sector chapters (§20-§24) and their rules since 2026-10-15."""
     assert len(schemas.sectors_by_id) == 15
     assert "wastewater_sludge_biofactories" in schemas.sectors_by_id
     assert "other" in schemas.sectors_by_id

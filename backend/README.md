@@ -39,7 +39,7 @@ app/
 ├── db.py              SQLAlchemy engine / session factory
 ├── schemas/           the methodology as data: 186 nodes, cross-method rules,
 │                      system / computed / CIR output fields, DCF schema,
-│                      D4.1 Part 2 sector overlays
+│                      D4.1 sector overlays (§20-§25)
 ├── domain/            Case, Flow and the answer enums (Q0-Q12), DCF data, scoring
 ├── engine/            pipeline: L0 → L1 blocks → node activation → sector rules
 │                      → L2 rules → L3 report; branch keys, answer phrases,

@@ -81,21 +81,33 @@ What has to exist before it works, and who does it:
 3. **Secrets** in `.env`: `SYMBA_JWT_SECRET` (`openssl rand -hex 32`), `SYMBA_ADMIN_EMAIL` (the only address that
    becomes administrator; without it the first person to register would be admin) and, if the instance is
    invite-only, `SYMBA_REGISTRATION_OPEN=false` (only the admin email can still register).
-4. **Privacy**: the notice at `/privacy` is a draft with placeholders (controller, legal basis, hosting, retention of
-   backups, contact, authority); complete and review it before announcing the address.
+4. **Privacy**: the notice at `/privacy` (draft 3, 2026-12-03) is a draft for legal review. It names the controller
+   (ENCO S.r.l.), the contact for privacy requests and the supervisory authority (the Garante), and proposes the legal
+   basis (GDPR art. 6(1)(b) and 6(1)(f)) marked "to be confirmed by the controller". Its placeholders are what only the
+   controller knows: whether a Data Protection Officer is appointed, data centre country and processing agreement with
+   the hosting provider, retention period of the data and of the backup copy pulled off the server, whether the proxy
+   keeps access logs. The rest it states as facts of this repository and of the live server (Contabo hosting, nightly
+   backups with 14 copies, uvicorn access log rotated 5 x 10 MB, Caddy without an access log, 12-hour tokens, HSTS): if a
+   deployment differs, edit the `privacy` block of the locale files to match. It also describes the Terms of use
+   (`/terms`, accepted at registration) and the My account page (`/account`: "Download my data" and "Delete my account";
+   the admin account cannot be deleted there). Complete and review it before announcing the address.
 5. **After the first start**, check from outside with GET requests (the app answers 405 to `HEAD`, so `curl -I` reports a
    failure on a healthy instance): `curl -s -o /dev/null -w "%{http_code} %{content_type}\n" <url>` for
-   `/health`, `/brand/logo.png` (200 image/png), `/fonts/pt-sans-latin-400.woff2` (200 font/woff2) and `/privacy` (200 text/html),
+   `/health`, `/brand/logo.png` (200 image/png), `/fonts/pt-sans-latin-400.woff2` (200 font/woff2), `/privacy` and `/terms` (200 text/html),
    then register with the admin email.
 6. **Existing saved cases**: after an upgrade run `scripts/rerun_saved_cases.py` (dry run first, then `--apply`).
    A database created before 2026-10-18 needs `scripts/migrate_remove_pathway.py` once, before the first request
    (dry run, then `--apply`): it renames `case_records.pathway_id` to `ilcd_situation` and drops the legacy tables.
    A database created before 2026-11-03 needs `scripts/migrate_add_case_sharing.py` once, before the first request:
    it adds `shared_at`, `prepared_by` and `case_contact` to `case_records` (idempotent; existing cases stay unshared).
+   A database created before 2026-12-03 needs `scripts/migrate_add_user_terms.py` once, before the first request (dry run,
+   then `--apply`): it adds `terms_accepted_at` and `terms_version` to `users` (idempotent; existing accounts stay without an
+   acceptance and are asked to accept the terms of use at their next visit).
 
-Known limits of a public instance, to decide as owner: cases saved **without signing in** are readable and writable
-by anyone who can reach the tool (fine for demo data, not for personal data); login and registration have no rate
-limit; the report links `/r/...` are unlisted, not private.
+Known limits of a public instance, to decide as owner: login and registration have no rate limit; the report links
+`/r/...` are unlisted, not private (a case is public only after its owner shares it). Saving without signing in is off by
+default (`SYMBA_ANON_SAVE`, see "Authorization model"): with it on, cases saved without signing in are readable and
+writable by anyone who can reach the tool.
 
 ## Environment variables
 
@@ -158,15 +170,18 @@ behind a feature-flag.
 
 ## Production hardening checklist (Phase D / post-MVP)
 
-- [x] Auth + role-based access control (Phase D: JWT + bcrypt, first
-      registered user becomes admin)
+- [x] Auth + role-based access control (Phase D: JWT + bcrypt; the admin is
+      the address in `SYMBA_ADMIN_EMAIL`, mandatory in the public overlay; the
+      first-registered-user rule applies only when it is not set)
 - [x] `/api/scoring/*` restricted to the owner of the scored case (admins
       included); see "Authorization model" below
 - [ ] Switch to PostgreSQL via `SYMBA_DB_URL` (Phase D)
 - [ ] Alembic migrations (post-MVP)
 - [ ] Sentry / APM (post-MVP)
 - [ ] Rate limiting on `/api/scoring` ingest endpoint (post-MVP)
-- [ ] Backup automation (cron); see "Data backup" above
+- [x] Backup automation: on the live server a nightly cron job (03:30) keeps the
+      last 14 copies, and a copy is pulled daily to the operator's computer (the
+      scripts are not in this repository); see "Data backup" above
 - [ ] HTTPS via reverse proxy (Caddy / Traefik / nginx); see above
 
 ## Authorization model (what is open, what is not)
@@ -182,6 +197,8 @@ behind a feature-flag.
 | `/api/cases/{id}/share` | refused | own rows only | all rows |
 | `/api/public/report/*` (share links) | shared cases only (404 otherwise) | same | same |
 | `/api/public/region/*` | counts shared cases only | same | same |
+| `/api/auth/me/export`, `/api/auth/me/summary` | refused (401) | own account and own cases only | same (never other users' cases) |
+| `DELETE /api/auth/me` (password required) | refused (401) | deletes own account, cases, DCF content and scores | refused (409) for `SYMBA_ADMIN_EMAIL` |
 
 The table is the default. `SYMBA_ANON_SAVE=true` restores the pre-2026-11-02
 flow: visitors save without signing in, cases without an owner are listed to
@@ -198,7 +215,7 @@ One deliberate gap to keep in mind before announcing a public URL:
    sites, scenarios and diagnostics, but the answers and the flow names are
    readable: do not share a case with confidential data. The name and contact
    written in "Prepared by" are published by the owner's choice; the privacy
-   notice has to say so (owner, legal).
+   notice says so (section 5).
 
 The pipeline and DCF endpoints are stateless computations over the body
 the caller posts, so they carry no data of other users; they are left

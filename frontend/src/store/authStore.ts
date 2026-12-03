@@ -13,6 +13,8 @@ interface AuthState {
   token: string | null
   user: UserPublic | null
   setSession: (token: string, user: UserPublic) => void
+  /** The account as the server describes it now (e.g. after accepting the terms). */
+  setUser: (user: UserPublic) => void
   clearSession: () => void
 }
 
@@ -22,6 +24,7 @@ export const useAuthStore = create<AuthState>()(
       token: null,
       user: null,
       setSession: (token, user) => set({ token, user }),
+      setUser: (user) => set({ user }),
       clearSession: () => set({ token: null, user: null }),
     }),
     {

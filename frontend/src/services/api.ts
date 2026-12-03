@@ -448,6 +448,11 @@ export function authMe(): Promise<UserPublic> {
   return request<UserPublic>('/api/auth/me')
 }
 
+/** The signed-in account accepts the privacy notice and terms of use now in force. */
+export function authAcceptTerms(): Promise<UserPublic> {
+  return request<UserPublic>('/api/auth/accept-terms', { method: 'POST' })
+}
+
 // ----- My account: the data an account holds, and erasure -----
 
 export function authSummary(): Promise<AccountSummary> {

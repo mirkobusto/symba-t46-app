@@ -77,7 +77,7 @@ All endpoints are under `/api`, except `/health`.
 | Cases | `GET/POST /api/cases`, `GET/PUT/DELETE /api/cases/{id}`, `GET /api/cases/aggregate/breakdown` |
 | Data Collection File | `POST /api/dcf/preview`, `POST /api/dcf/export/{xlsx,docx}`, `GET/PUT/DELETE /api/dcf/{id}/data`, `GET /api/dcf/{id}/export/{xlsx,docx}` |
 | Scoring | `GET/PUT/DELETE /api/scoring/{case_id}` |
-| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` |
+| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/accept-terms` |
 | Public | `GET /api/public/report/{key}`, `GET /api/public/region/{code}` |
 
 The authorization model is tabled in [`docs/DEPLOY.md`](../docs/DEPLOY.md).

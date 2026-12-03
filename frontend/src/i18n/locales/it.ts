@@ -45,6 +45,7 @@ const it: Locale = {
     copyright: 'Copyright © {{year}} Symba Project, tutti i diritti riservati.',
     privacy: 'Informativa sulla privacy',
     cookies: 'Archiviazione nel browser',
+    terms: "Condizioni d'uso",
   },
 
   siteHeader: {
@@ -364,14 +365,14 @@ const it: Locale = {
   privacy: {
     "title": "Privacy e conservazione dei dati",
     "draft": "BOZZA per revisione legale, non è ancora l'informativa definitiva. Le voci tra [parentesi quadre] devono essere completate dal titolare di questa installazione.",
-    "updated": "Versione: bozza 2, 2026-11-03.",
+    "updated": "Versione: bozza 3, 2026-12-03.",
     "languageNote": "",
     "sections": [
       {
         "id": "controller",
         "title": "1. Chi è responsabile",
         "paragraphs": [
-          "[SEGNAPOSTO: il partner SYMBA che gestisce questo sottodominio: nome, indirizzo, contatto. Da completare a cura del proprietario.]",
+          "Il titolare del trattamento dei dati trattati da questo strumento è ENCO S.r.l., Via Michelangelo Schipa 115, 80122 Napoli (Italia), partita IVA / codice fiscale 05195140636. Contatto per le richieste sulla privacy: info@enco-consulting.it (PEC: enco-consulting@pec.it). Non è stato nominato un responsabile della protezione dei dati (DPO) [SEGNAPOSTO: confermare].",
           "Il sito del progetto https://www.symbaproject.eu/ ha una propria informativa, che riguarda il sito. Questa pagina riguarda questo strumento."
         ],
         "items": []
@@ -380,7 +381,8 @@ const it: Locale = {
         "id": "what",
         "title": "2. Cosa fa questo strumento",
         "paragraphs": [
-          "Aiuta chi si occupa di simbiosi industriale a configurare la metodologia di uno studio di ciclo di vita e a preparare il file di raccolta dati e i report (progetto Horizon Europe SYMBA, Grant Agreement 101135562, task T4.6). Non calcola risultati ambientali, economici o sociali."
+          "Aiuta chi si occupa di simbiosi industriale a configurare la metodologia di uno studio di ciclo di vita e a preparare il file di raccolta dati e i report (progetto Horizon Europe SYMBA, Grant Agreement 101135562, task T4.6). Non calcola risultati ambientali, economici o sociali.",
+          "Usarlo con un account è soggetto alle [Condizioni d'uso](/terms). Le accetti, dopo aver letto questa informativa, quando crei l'account (chi aveva già un account lo fa alla prossima visita). Lo strumento conserva la data e la versione che hai accettato."
         ],
         "items": []
       },
@@ -389,17 +391,19 @@ const it: Locale = {
         "title": "3. Cosa conserviamo",
         "paragraphs": [],
         "items": [
-          "Il tuo account: indirizzo email, un hash bcrypt della password (mai la password), il ruolo e la data di creazione. L'email è anche dentro il token di accesso (valido 12 ore) che il browser conserva. La registrazione è aperta a tutti salvo che il gestore la chiuda; solo l'indirizzo del gestore diventa amministratore.",
+          "Il tuo account: indirizzo email, un hash bcrypt della password (mai la password), il ruolo, la data di creazione, e la data e la versione delle condizioni che hai accettato. La registrazione è aperta a tutti, salvo che il gestore la chiuda.",
           "I casi che salvi: nome, risposte al questionario, flussi, siti facoltativi (coordinate, paese), il contenuto del file di raccolta dati (nomi degli attori, ruoli di contatto, costi), i dati di scoring, il proprietario e il nome del link pubblico se condividi un report.",
-          "Log tecnici: il log di accesso del server registra l'indirizzo IP del visitatore, l'ora, il percorso e lo stato di ogni richiesta; finisce nel log del container dell'host, ruotato su 5 file da 10 MB. [SEGNAPOSTO: log del reverse proxy o del terminatore TLS davanti allo strumento.]",
-          "Nel tuo browser (local storage, non cookie): symba-auth (accesso), symba-case-draft e symba-dcf-draft (lavoro non salvato), symba-preferences e symba-language. Lo strumento non imposta cookie e carica i font dal proprio server, senza richieste a terzi."
+          "Log tecnici: il log di accesso del server dell'applicazione registra, per ogni richiesta, l'indirizzo IP del visitatore, l'ora, il percorso e lo stato. Dietro il proxy è l'indirizzo del visitatore vero. Finisce nel log del container del server, che tiene gli ultimi 5 file da 10 MB e sovrascrive il più vecchio: quanto resta una riga dipende dal traffico.",
+          "Il reverse proxy (Caddy) davanti allo strumento è configurato senza log di accesso: il Caddyfile del progetto non ha la direttiva log. Il suo log di container (avvio, rinnovo del certificato, errori) ha la stessa rotazione e può contenere indirizzi IP. [SEGNAPOSTO: confermare che il server in linea usa questa configurazione senza modifiche, oppure dire per quanto tempo il proxy conserva i log di accesso.]",
+          "Nel tuo browser (local storage, non cookie): symba-auth (il token di accesso, valido 12 ore, con email e ruolo), symba-case-draft e symba-dcf-draft (lavoro non salvato), symba-preferences (modalità e suggerimenti chiusi) e symba-language (lingua). Il session storage della scheda tiene symba-stale-chunk-reload, l'ora dell'ultimo ricaricamento, che serve a ricaricare la pagina una sola volta dopo un aggiornamento. Uscendo dall'account si tolgono l'accesso e le due bozze. Lo strumento non imposta cookie e carica i font dal proprio server, senza richieste a terzi."
         ]
       },
       {
         "id": "purposes",
         "title": "4. Perché, e su quale base giuridica",
         "paragraphs": [
-          "[SEGNAPOSTO: finalità e base giuridica, da completare a cura del titolare: gestione dello strumento e degli account per il progetto SYMBA (GA 101135562), sicurezza del servizio.]"
+          "Lo strumento tratta i tuoi dati per fornirti il servizio che chiedi: l'account, i casi salvati, i report e il file di raccolta dati. La base giuridica è la prestazione di quel servizio, GDPR articolo 6(1)(b) [da confermare da parte del titolare].",
+          "Tratta anche dati tecnici (log e backup) per garantire la sicurezza del servizio. La base giuridica è il legittimo interesse del titolare alla sicurezza del servizio, GDPR articolo 6(1)(f) [da confermare da parte del titolare]."
         ],
         "items": []
       },
@@ -407,25 +411,47 @@ const it: Locale = {
         "id": "recipients",
         "title": "5. Chi può vederli",
         "paragraphs": [
-          "Fornitore di hosting: [SEGNAPOSTO]. Un caso salvato non è pubblico: il suo report si legge a un link del tipo /r/… solo dopo che chi lo ha salvato attiva la condivisione nella finestra Condividi, e smette di essere leggibile quando la condivisione viene spenta. Finché è condiviso, chiunque abbia il link può leggere il report: le risposte e i nomi dei flussi, senza note, quantità, siti o scenari. Il nome e il contatto scritti in \"Preparato da\" e \"Contatto per questo caso\" sono pubblicati sul report per scelta dell'utente; lasciali vuoti per non pubblicare nulla. Per salvare un caso sul server serve un account; ogni caso salvato può essere letto e modificato solo da chi lo ha salvato e dall'amministratore (il primo account registrato), che può leggere e modificare ogni caso: non inserire dati personali di terzi."
+          "Hosting: lo strumento gira su un server virtuale affittato da Contabo GmbH (Germania), nella sede \"Hub Europe\" [SEGNAPOSTO: confermare il paese del data center]. Il fornitore agisce come responsabile del trattamento [SEGNAPOSTO: accordo sul trattamento dei dati con il fornitore]. Anche chi gestisce lo strumento e il server può raggiungere il database e i backup.",
+          "Un caso salvato non è pubblico: il suo report si legge a un link del tipo /r/… solo dopo che chi lo ha salvato attiva la condivisione nella finestra Condividi, e smette di essere leggibile quando la condivisione viene spenta. Finché è condiviso, chiunque abbia il link può leggere il report: le risposte e i nomi dei flussi, senza note, quantità, siti o scenari. Il nome e il contatto scritti in \"Preparato da\" e \"Contatto per questo caso\" sono pubblicati sul report per scelta dell'utente; lasciali vuoti per non pubblicare nulla.",
+          "Per salvare un caso sul server serve un account. Ogni caso salvato può essere letto e modificato solo da chi lo ha salvato e dall'amministratore. L'amministratore è l'account dell'indirizzo email fissato nella configurazione dello strumento. Può leggere e modificare ogni caso: non inserire dati personali di terzi."
         ],
         "items": []
+      },
+      {
+        "id": "security",
+        "title": "6. Come sono protetti",
+        "paragraphs": [],
+        "items": [
+          "Le password sono conservate solo come hash bcrypt, mai in chiaro.",
+          "La connessione è cifrata (HTTPS) e il server dice ai browser di usare solo HTTPS (HSTS, per un anno).",
+          "I token di accesso valgono 12 ore; poi si accede di nuovo.",
+          "Un caso salvato è privato, visibile solo a chi lo ha salvato e all'amministratore, finché chi lo ha salvato non lo condivide."
+        ]
       },
       {
         "id": "storage",
-        "title": "6. Per quanto tempo, e come cancellare",
+        "title": "7. Per quanto tempo, e come cancellare",
         "paragraphs": [
-          "Nulla viene cancellato automaticamente. Puoi cancellare i tuoi casi e il contenuto del file di raccolta dati di un caso dallo strumento. La cancellazione dell'account non è ancora in autonomia: scrivi a [SEGNAPOSTO: contatto]. Backup: [SEGNAPOSTO: frequenza e conservazione]."
+          "Nulla viene cancellato automaticamente. [SEGNAPOSTO: per quanto tempo il titolare conserva i dati, per esempio fino a N anni dopo la fine del progetto.]",
+          "Dallo strumento cancelli i casi che hai salvato, con il contenuto del file di raccolta dati e i punteggi. Nella pagina [Il mio account](/account) puoi cancellare anche l'intero account: spariscono l'account, tutti i casi salvati, il contenuto dei file di raccolta dati e i punteggi. L'account dell'amministratore non si può cancellare da lì."
         ],
-        "items": []
+        "items": [
+          "Backup: ogni notte il database viene copiato. Le ultime 14 copie notturne restano sul server e una copia viene anche scaricata ogni giorno su un computer di chi gestisce lo strumento. [SEGNAPOSTO: per quanto tempo si conserva quella copia.]",
+          "I dati che cancelli spariscono dai backup quando le copie che li contengono vengono sovrascritte: circa 14 giorni sul server."
+        ]
       },
       {
         "id": "rights",
-        "title": "7. I tuoi diritti",
+        "title": "8. I tuoi diritti",
         "paragraphs": [
-          "Ai sensi del GDPR (articoli da 15 a 22) puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento: [SEGNAPOSTO: contatto]. Puoi proporre reclamo all'autorità di controllo: [SEGNAPOSTO: autorità]."
+          "Ai sensi del GDPR (articoli da 15 a 22) hai dei diritti sui tuoi dati personali."
         ],
-        "items": []
+        "items": [
+          "Accesso e portabilità: nella pagina [Il mio account](/account), \"Scarica i miei dati\" ti dà tutto ciò che lo strumento conserva su di te, in un file JSON.",
+          "Cancellazione: nella stessa pagina, \"Cancella il mio account\" toglie il tuo account, tutti i tuoi casi salvati, il contenuto dei file di raccolta dati e i punteggi.",
+          "Rettifica, limitazione del trattamento, opposizione e gli altri diritti: scrivi a info@enco-consulting.it (PEC: enco-consulting@pec.it).",
+          "Puoi proporre reclamo all'autorità di controllo: il Garante per la protezione dei dati personali (Italia), www.garanteprivacy.it."
+        ]
       }
     ]
   },
@@ -1616,6 +1642,7 @@ const it: Locale = {
     passwordLabel: 'Password',
     passwordHelp: 'Almeno 8 caratteri.',
     privacyLink: "Leggi come sono trattati i tuoi dati",
+    acceptTerms: "Ho letto l'<privacy>informativa sulla privacy</privacy> e accetto le <terms>condizioni d'uso</terms>.",
     submitLogin: 'Accedi',
     submitRegister: 'Crea account',
     submitting: 'Invio in corso…',
@@ -1628,6 +1655,15 @@ const it: Locale = {
       invalidCredentials: 'Email o password errate.',
       invalidEmail: 'Indirizzo email non valido: controlla la parte dopo la @ (es. nome@azienda.it).',
       invalidInput: 'Controlla email e password (almeno 8 caratteri).',
+      termsRequired: "Per creare un account, spunta la casella con cui accetti le condizioni d'uso e l'informativa sulla privacy.",
+    },
+    termsGate: {
+      title: "Condizioni d'uso e informativa sulla privacy",
+      body: "Per continuare a usare il tuo account, leggi l'<privacy>informativa sulla privacy</privacy> e le <terms>condizioni d'uso</terms> e accettale. I tuoi casi salvati non cambiano.",
+      accept: "Accetto",
+      accepting: "Salvataggio…",
+      signOut: "Esci",
+      failed: "Non è stato possibile registrare la tua accettazione. Riprova.",
     },
     roles: {
       admin: 'amministratore',
@@ -2011,6 +2047,106 @@ const it: Locale = {
     confirmDeleteShared: "Il link pubblico condiviso per questo caso smetterà di funzionare.",
     confirmDeleteOpen: "È il caso aperto ora: le sue risposte restano in questo browser come caso non ancora salvato.",
     deletedOpen: "Il caso \"{{name}}\" è stato eliminato da I miei casi. Le sue risposte sono ancora in questo browser: salvale di nuovo con \"{{button}}\" per continuare a lavorarci.",
+  },
+
+  // Terms of use (TermsPage): a draft for legal review, like `privacy`. TERMS_VERSION in
+  // backend/app/auth/terms.py is the date in `updated`; a backend test keeps them equal.
+  terms: {
+    "title": "Condizioni d'uso",
+    "draft": "BOZZA per revisione legale, non sono ancora le condizioni d'uso definitive. Le voci tra [parentesi quadre] devono essere completate dal titolare di questa installazione.",
+    "updated": "Versione: bozza, 2026-12-03.",
+    "languageNote": "",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Chi gestisce lo strumento",
+        "paragraphs": [
+          "Lo strumento è gestito da ENCO S.r.l., Via Michelangelo Schipa 115, 80122 Napoli (Italia), partita IVA / codice fiscale 05195140636, che ne risponde ed è il titolare indicato nell'[informativa sulla privacy](/privacy). Contatto: info@enco-consulting.it (PEC: enco-consulting@pec.it).",
+          "Queste condizioni riguardano questo strumento. Non riguardano il sito del progetto https://www.symbaproject.eu/."
+        ],
+        "items": []
+      },
+      {
+        "id": "what",
+        "title": "2. Che cos'è lo strumento e che cosa non è",
+        "paragraphs": [
+          "Lo strumento aiuta chi si occupa di simbiosi industriale a configurare la metodologia di uno studio di ciclo di vita (LCA, LCC e S-LCA) e a preparare il file di raccolta dati e i report che lo accompagnano. È nato nel progetto Horizon Europe SYMBA (Grant Agreement 101135562, task T4.6).",
+          "Non calcola risultati ambientali, economici o sociali. Dice come impostare uno studio e quali dati raccogliere; i numeri li producono le persone e i programmi che eseguono lo studio.",
+          "Ciò che lo strumento mostra (la configurazione, le note, gli obblighi, i report) segue la metodologia dei deliverable di SYMBA ed è fornito così com'è. Non c'è alcuna garanzia che sia corretto, completo o adatto a uno scopo particolare, e le decisioni che prendi o pubblichi su questa base sono tue. Non è una consulenza legale, finanziaria o di investimento.",
+          "Come nel piè di pagina di ogni pagina: le opinioni espresse sono quelle dell'autore o degli autori e non riflettono necessariamente quelle dell'Unione Europea o dell'Agenzia esecutiva europea per la ricerca, che non ne possono essere ritenute responsabili."
+        ],
+        "items": []
+      },
+      {
+        "id": "account",
+        "title": "3. Il tuo account",
+        "paragraphs": [],
+        "items": [
+          "Un account è per una sola persona. Non condividerlo e non creare account per altri.",
+          "Tieni riservata la password. Ciò che si fa con il tuo account si considera fatto da te; se pensi che lo usi qualcun altro, scrivi a info@enco-consulting.it.",
+          "Indica un indirizzo email tuo, che puoi leggere, e tienilo aggiornato: è l'unico modo per raggiungerti.",
+          "La registrazione può essere chiusa o limitata da chi gestisce l'installazione."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "4. Che cosa inserisci",
+        "paragraphs": [
+          "Sei responsabile di ciò che inserisci e salvi: risposte, nomi dei flussi e degli attori, costi, note e i file che carichi."
+        ],
+        "items": [
+          "Non inserire dati personali di terzi.",
+          "Non inserire informazioni che non puoi condividere. I dati delle aziende, come costi, quantità e prezzi, possono essere riservati: inseriscili solo se puoi, tenendo presente chi può vederli (sezione seguente).",
+          "Non usare lo strumento per pubblicare contenuti che non hai il diritto di pubblicare, per accedere agli account o ai casi di altre persone, né per sovraccaricare o disturbare il servizio."
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "5. Chi può vedere ciò che salvi",
+        "paragraphs": [],
+        "items": [
+          "Un caso che salvi è privato: lo vedono solo tu e l'amministratore di questa installazione, che può leggere e modificare ogni caso.",
+          "Un report diventa pubblico solo quando attivi la condivisione nella finestra Condividi. Da quel momento chiunque abbia il link può leggerlo, finché non spegni la condivisione.",
+          "Se compili \"Preparato da\" e \"Contatto per questo caso\", il nome e il contatto che scrivi sono pubblicati sul report condiviso. Lasciali vuoti per non pubblicare né l'uno né l'altro.",
+          "Il lavoro che non salvi resta nel tuo browser. L'informativa sulla privacy dice che cos'altro viene conservato, dove e per quanto tempo."
+        ]
+      },
+      {
+        "id": "suspension",
+        "title": "6. Chiusura o sospensione di un account",
+        "paragraphs": [
+          "Chi gestisce lo strumento può sospendere o chiudere un account, e rimuovere un report condiviso, quando il servizio viene usato in modo improprio: per violare la legge, per danneggiare altre persone o il servizio, o contro queste condizioni. Cercherà di avvisarti all'indirizzo email dell'account, salvo che non sia possibile o consentito.",
+          "[SEGNAPOSTO: preavviso e contestazione. Da completare a cura del titolare.]",
+          "[SEGNAPOSTO: disponibilità del servizio. Da completare a cura del titolare.]",
+          "[SEGNAPOSTO: che cosa succede ai dati salvati alla fine del progetto SYMBA. Da completare a cura del titolare.]"
+        ],
+        "items": []
+      },
+      {
+        "id": "deletion",
+        "title": "7. Cancellare il tuo account",
+        "paragraphs": [
+          "Puoi scaricare i tuoi dati e cancellare il tuo account in qualsiasi momento da \"[Il mio account](/account)\". L'[informativa sulla privacy](/privacy) dice che cosa viene cancellato e che cosa resta."
+        ],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "8. Modifiche a queste condizioni",
+        "paragraphs": [
+          "Queste condizioni hanno una data di versione. Quando cambiano, cambia la versione: la volta successiva che apri lo strumento ti viene chiesto di leggere la nuova versione e di accettarla prima di continuare. Se non accetti, puoi uscire o cancellare il tuo account."
+        ],
+        "items": []
+      },
+      {
+        "id": "law",
+        "title": "9. Legge applicabile",
+        "paragraphs": [
+          "Queste condizioni sono regolate dalla legge italiana. [SEGNAPOSTO: foro competente. Da completare a cura del titolare.]"
+        ],
+        "items": []
+      }
+    ]
   },
 }
 

@@ -3,6 +3,8 @@
   POST /api/auth/register  -> create user + return token
   POST /api/auth/login     -> verify password + return token
   GET  /api/auth/me        -> who am I (requires Bearer token)
+  POST /api/auth/accept-terms -> record that the signed-in account accepts the
+                                 current privacy notice and terms of use
   GET  /api/auth/me/summary -> how many cases the account owns (for the account page)
   GET  /api/auth/me/export -> everything the account holds, as a JSON file (access / portability)
   DELETE /api/auth/me      -> delete the account and its data, after the password (erasure)
@@ -26,6 +28,7 @@ from sqlalchemy.orm import Session as OrmSession
 
 from app.auth import create_access_token, hash_password, verify_password
 from app.auth.deps import get_current_user
+from app.auth.terms import TERMS_VERSION, terms_are_current
 from app.db import get_db
 from app.models import CaseDcfData, CaseRecord, CaseScoring, User
 
@@ -40,6 +43,9 @@ router = APIRouter(tags=["auth"])
 class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(..., min_length=8, max_length=128)
+    # The box ticked on the form: "I have read the privacy notice and accept the terms of
+    # use". Absent counts as not accepted, so the answer is a 400 with a reason, not a 422.
+    accept_terms: bool = False
 
 
 class LoginRequest(BaseModel):
@@ -52,6 +58,11 @@ class UserPublic(BaseModel):
     email: str
     role: str
     created_at: datetime
+    # NULL until the account accepts the privacy notice and the terms of use
+    terms_accepted_at: datetime | None = None
+    terms_version: str | None = None
+    # True when the accepted version is the one in force (TERMS_VERSION)
+    terms_current: bool = False
 
 
 class TokenResponse(BaseModel):
@@ -66,7 +77,15 @@ def _to_public(user: User) -> UserPublic:
         email=user.email,
         role=user.role,
         created_at=user.created_at,
+        terms_accepted_at=user.terms_accepted_at,
+        terms_version=user.terms_version,
+        terms_current=terms_are_current(user.terms_version),
     )
+
+
+def _now() -> datetime:
+    """Naive UTC, as the other timestamps of the database (``shared_at``)."""
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 def _find_user_by_email(db: OrmSession, email: str) -> User | None:
@@ -75,6 +94,9 @@ def _find_user_by_email(db: OrmSession, email: str) -> User | None:
 
 def _already_registered(email: str) -> HTTPException:
     return HTTPException(status_code=400, detail=f"Email {email!r} already registered")
+
+
+TERMS_NOT_ACCEPTED = "You must accept the terms of use and the privacy notice to create an account"
 
 
 def _registration_closed() -> bool:
@@ -104,7 +126,12 @@ def register(
     Registration. Open by default. ``SYMBA_REGISTRATION_OPEN=false`` closes it: only
     ``SYMBA_ADMIN_EMAIL`` can still register (to create the admin account), or, when
     that is not set, the very first user (the old bootstrap).
+
+    Terms. ``accept_terms`` must be true: the account stores when it accepted the privacy
+    notice and the terms of use, and which version (``TERMS_VERSION``).
     """
+    if not payload.accept_terms:
+        raise HTTPException(status_code=400, detail=TERMS_NOT_ACCEPTED)
     email = payload.email.lower()
     admin_email = (os.environ.get("SYMBA_ADMIN_EMAIL") or "").strip().lower()
     no_users_yet = db.execute(select(User).limit(1)).first() is None
@@ -120,6 +147,8 @@ def register(
         email=email,
         password_hash=hash_password(payload.password),
         role="admin" if is_admin else "analyst",
+        terms_accepted_at=_now(),
+        terms_version=TERMS_VERSION,
     )
     db.add(user)
     try:
@@ -151,6 +180,23 @@ def login(
 
 @router.get("/me", response_model=UserPublic)
 def get_me(current_user: User = Depends(get_current_user)) -> UserPublic:
+    return _to_public(current_user)
+
+
+@router.post("/accept-terms", response_model=UserPublic)
+def accept_terms(
+    current_user: User = Depends(get_current_user),
+    db: OrmSession = Depends(get_db),
+) -> UserPublic:
+    """Record that the signed-in account accepts the privacy notice and terms now in force.
+
+    For accounts created before the terms existed (``terms_version`` NULL) and for every
+    account after ``TERMS_VERSION`` is raised.
+    """
+    current_user.terms_accepted_at = _now()
+    current_user.terms_version = TERMS_VERSION
+    db.commit()
+    db.refresh(current_user)
     return _to_public(current_user)
 
 
@@ -207,7 +253,8 @@ def export_my_data(
 ) -> Response:
     """Everything the account holds, as one JSON file to download.
 
-    The account (never the password hash) and every case the user owns, with the
+    The account (never the password hash; with when it accepted the terms of use and
+    which version) and every case the user owns, with the
     stored case, its Data Collection File content, its scoring, the sharing state
     and the slug. Cases of other users, and cases saved without an owner, are not
     included, not even for an admin: the file is about this account.
@@ -275,7 +322,14 @@ def export_my_data(
         "format": "symba-account-export",
         "format_version": 1,
         "exported_at": now,
-        "account": _to_public(current_user),
+        "account": {
+            "id": current_user.id,
+            "email": current_user.email,
+            "role": current_user.role,
+            "created_at": current_user.created_at,
+            "terms_accepted_at": current_user.terms_accepted_at,
+            "terms_version": current_user.terms_version,
+        },
         "cases": cases,
     }
     body = json.dumps(jsonable_encoder(payload), ensure_ascii=False, indent=2)

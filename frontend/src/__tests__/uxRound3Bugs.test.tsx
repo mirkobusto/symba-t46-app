@@ -27,6 +27,7 @@ describe('UX round 3 bugs', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'Create account' }))
     fireEvent.change(screen.getByLabelText(/Email/), { target: { value: 'marco@zuccherificio' } })
     fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'hunter2-strong' } })
+    fireEvent.click(screen.getByRole('checkbox'))   // accepting the terms is required to register
     fireEvent.click(screen.getAllByRole('button', { name: 'Create account' }).find((b) => b.getAttribute('type') === 'submit')!)
     expect(await screen.findByText(/This email address is not valid/)).toBeInTheDocument()
     expect(screen.queryByText(/value_error/)).not.toBeInTheDocument()

@@ -21,7 +21,7 @@ CASE = {
 
 
 def _register(client, email: str) -> dict:
-    r = client.post("/api/auth/register", json={"email": email, "password": PASSWORD})
+    r = client.post("/api/auth/register", json={"email": email, "password": PASSWORD, "accept_terms": True})
     assert r.status_code == 201, r.text
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
@@ -121,6 +121,8 @@ def test_export_holds_the_account_and_the_full_case_without_the_password_hash(cl
     assert body["account"]["email"] == "alice@example.eu"
     assert body["account"]["role"] == "analyst"
     assert body["account"]["id"] and body["account"]["created_at"]
+    # when the terms of use were accepted, and which version (the signed-up account accepted them)
+    assert body["account"]["terms_accepted_at"] and body["account"]["terms_version"]
     # at least the four public fields, and never anything about the password
     assert {"id", "email", "role", "created_at"} <= set(body["account"])
     assert not any("password" in key or "hash" in key for key in body["account"])
@@ -217,7 +219,8 @@ def test_delete_removes_the_account_its_cases_and_their_content(client, db_sessi
     # the token no longer opens anything, and the address can register again
     assert client.get("/api/auth/me", headers=alice).status_code == 401
     assert client.post("/api/auth/login", json={"email": "alice@example.eu", "password": PASSWORD}).status_code == 401
-    assert client.post("/api/auth/register", json={"email": "alice@example.eu", "password": PASSWORD}).status_code == 201
+    assert client.post("/api/auth/register", json={
+        "email": "alice@example.eu", "password": PASSWORD, "accept_terms": True}).status_code == 201
 
 
 def test_a_shared_report_stops_being_readable(client, monkeypatch):

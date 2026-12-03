@@ -5,6 +5,11 @@ export interface UserPublic {
   email: string
   role: string
   created_at: string
+  // when the account accepted the privacy notice and the terms of use, and which version
+  terms_accepted_at: string | null
+  terms_version: string | null
+  // the accepted version is the one in force; false asks the user to accept again
+  terms_current: boolean
 }
 
 export interface TokenResponse {
@@ -21,6 +26,8 @@ export interface LoginRequest {
 export interface RegisterRequest {
   email: string
   password: string
+  // the box "I have read the privacy notice and accept the terms of use"
+  accept_terms: boolean
 }
 
 /** GET /api/auth/me/summary: the cases this account owns (what the export holds

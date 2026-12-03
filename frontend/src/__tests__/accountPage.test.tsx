@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import i18n from '../i18n'
+import TermsGate from '../components/TermsGate'
 import AccountPage from '../pages/AccountPage'
 import { accountExportFilename } from '../pages/accountFilename'
 import { authDeleteAccount } from '../services/api'
@@ -15,7 +16,10 @@ import { useToastStore } from '../store/toastStore'
 // portability, erasure). The delete call must not sign the user out on a wrong
 // password: the server answers that with a 401 too.
 
-const USER = { id: 'u1', email: 'alice@example.eu', role: 'analyst', created_at: '2026-11-09T10:30:00' }
+const USER = {
+  id: 'u1', email: 'alice@example.eu', role: 'analyst', created_at: '2026-11-09T10:30:00',
+  terms_accepted_at: '2026-12-03T09:00:00', terms_version: '2026-12-03', terms_current: true,
+}
 
 interface Reply { status: number; body?: unknown; blob?: Blob }
 
@@ -88,6 +92,21 @@ describe('AccountPage', () => {
     stubApi({})
     renderPage()
     expect(screen.getByText('login page')).toBeInTheDocument()
+  })
+
+  it('is not covered by the terms notice: whoever has not accepted can still download and delete', async () => {
+    useAuthStore.getState().setSession('tok', { ...USER, terms_accepted_at: null, terms_version: null, terms_current: false })
+    stubApi(SUMMARY)
+    render(
+      <MemoryRouter initialEntries={['/account']}>
+        <TermsGate />
+        <Routes>
+          <Route path="/account" element={<AccountPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Download my data' })).toBeEnabled()
   })
 
   it('shows the email, the role, the creation date and the number of saved cases', async () => {

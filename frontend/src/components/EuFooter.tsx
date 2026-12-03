@@ -82,6 +82,9 @@ export default function EuFooter() {
               <a href="/privacy">{t('footer.privacy')}</a>
             </li>
             <li>
+              <a href="/terms">{t('footer.terms')}</a>
+            </li>
+            <li>
               <a href="/privacy#data">{t('footer.cookies')}</a>
             </li>
           </ul>

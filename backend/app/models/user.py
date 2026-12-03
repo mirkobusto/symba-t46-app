@@ -22,3 +22,8 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime, server_default=func.now(), nullable=False
     )
+    # When the account accepted the privacy notice and the terms of use, and which
+    # version (app.auth.terms.TERMS_VERSION). NULL: not accepted (accounts that
+    # existed before the terms were introduced). scripts/migrate_add_user_terms.py.
+    terms_accepted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    terms_version: Mapped[str | None] = mapped_column(String(32), nullable=True)

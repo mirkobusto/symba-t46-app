@@ -181,7 +181,7 @@ def test_put_rejects_extra_indicator_fields(client):
 
 def _register(client, email: str, password: str = "hunter2-strong") -> str:
     """Register a user and return its access token."""
-    r = client.post("/api/auth/register", json={"email": email, "password": password})
+    r = client.post("/api/auth/register", json={"email": email, "password": password, "accept_terms": True})
     assert r.status_code == 201, r.text
     return r.json()["access_token"]
 

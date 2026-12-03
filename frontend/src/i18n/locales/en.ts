@@ -226,6 +226,7 @@ const en = {
     copyright: 'Copyright © {{year}} Symba Project, All Rights Reserved.',
     privacy: 'Privacy policy',
     cookies: 'Browser storage',
+    terms: "Terms of use",
   },
 
   // Header (SiteHeader) — website-style navigation back to symbaproject.eu.
@@ -1588,6 +1589,7 @@ const en = {
     passwordLabel: 'Password',
     passwordHelp: 'At least 8 characters.',
     privacyLink: 'Read how your data are handled',
+    acceptTerms: "I have read the <privacy>privacy notice</privacy> and accept the <terms>terms of use</terms>.",
     submitLogin: 'Sign in',
     submitRegister: 'Create account',
     submitting: 'Submitting…',
@@ -1600,6 +1602,15 @@ const en = {
       invalidCredentials: 'Wrong email or password.',
       invalidEmail: 'This email address is not valid: check the part after the @ (e.g. name@company.com).',
       invalidInput: 'Check the email and the password (at least 8 characters).',
+      termsRequired: "To create an account, tick the box to accept the terms of use and the privacy notice.",
+    },
+    termsGate: {
+      title: "Terms of use and privacy notice",
+      body: "To go on using your account, read the <privacy>privacy notice</privacy> and the <terms>terms of use</terms> and accept them. Your saved cases are not changed.",
+      accept: "I accept",
+      accepting: "Saving…",
+      signOut: "Sign out",
+      failed: "Your acceptance could not be recorded. Try again.",
     },
     roles: {
       admin: 'administrator',
@@ -1984,6 +1995,104 @@ const en = {
     confirmDeleteShared: "The public link shared for it will stop working.",
     confirmDeleteOpen: "It is the case open now: its answers stay in this browser as a case not saved yet.",
     deletedOpen: "The case “{{name}}” was deleted from My cases. Its answers are still in this browser: save them again with “{{button}}” to keep working on them.",
+  },
+
+  // Terms of use (TermsPage): a draft for legal review, like `privacy`. TERMS_VERSION in
+  // backend/app/auth/terms.py is the date in `updated`; a backend test keeps them equal.
+  terms: {
+    "title": "Terms of use",
+    "draft": "DRAFT for legal review, not yet the terms of use of record. Items in [square brackets] are for the controller of this deployment to complete.",
+    "updated": "Version: draft, 2026-12-03.",
+    "languageNote": "",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Who operates the tool",
+        "paragraphs": [
+          "[PLACEHOLDER: the SYMBA partner that operates this subdomain and answers for it: name, address, contact. It is the same controller as in the privacy notice. To be completed by the owner.]",
+          "These terms cover this tool. They do not cover the project website https://www.symbaproject.eu/."
+        ],
+        "items": []
+      },
+      {
+        "id": "what",
+        "title": "2. What the tool is, and what it is not",
+        "paragraphs": [
+          "The tool helps practitioners configure the methodology of life-cycle studies of industrial symbioses (LCA, LCC and S-LCA) and prepare the data collection file and the reports that go with them. It was made in the Horizon Europe project SYMBA (Grant Agreement 101135562, task T4.6).",
+          "It does not compute environmental, cost or social results. It tells you how a study should be set up and which data to collect; the figures come from the people and the software that carry the study out.",
+          "What the tool shows (the configuration, the notes, the obligations, the reports) follows the methodology of the SYMBA deliverables and is provided as it is. There is no warranty that it is correct, complete or fit for a particular purpose, and the decisions you take or publish on the basis of it are yours. It is not legal, financial or investment advice.",
+          "As in the footer of every page: views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or of the European Research Executive Agency, which cannot be held responsible for them."
+        ],
+        "items": []
+      },
+      {
+        "id": "account",
+        "title": "3. Your account",
+        "paragraphs": [],
+        "items": [
+          "An account is for one person. Do not share it, and do not create accounts for other people.",
+          "Keep your password private. What is done with your account is taken to be done by you; if you think someone else is using it, write to [PLACEHOLDER: contact].",
+          "Give an email address that is yours and that you can read, and keep it accurate: it is the only way to reach you.",
+          "Registration can be closed or limited by the operator of the deployment."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "4. What you enter",
+        "paragraphs": [
+          "You are responsible for what you enter and save: answers, names of flows and of actors, costs, notes, and the files you load."
+        ],
+        "items": [
+          "Do not enter personal data of third parties.",
+          "Do not enter information you are not allowed to share. Company data such as costs, quantities and prices may be confidential: enter them only if you may, bearing in mind who can see them (next section).",
+          "Do not use the tool to publish content you have no right to publish, to reach other people's accounts or cases, or to overload or disturb the service."
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "5. Who can see what you save",
+        "paragraphs": [],
+        "items": [
+          "A case you save is private to you and to the administrator of this deployment, who can read and change every case.",
+          "A report becomes public only when you turn sharing on in the Share dialog. From then on anyone who has the link can read it, until you turn sharing off.",
+          "If you fill in \"Prepared by\" and \"Contact for this case\", the name and the contact you write are published on the shared report. Leave them empty to publish neither.",
+          "Work that you do not save stays in your browser. The privacy notice says what else is kept, where and for how long."
+        ]
+      },
+      {
+        "id": "suspension",
+        "title": "6. Closing or suspending an account",
+        "paragraphs": [
+          "The operator can suspend or close an account, and take down a shared report, when the service is misused: to break the law, to harm other people or the service, or against these terms. The operator will try to tell you at the email address of the account, unless that is not possible or not allowed.",
+          "[PLACEHOLDER: notice and appeal, availability of the service, and what happens to saved data when the SYMBA project ends. To be completed by the controller.]"
+        ],
+        "items": []
+      },
+      {
+        "id": "deletion",
+        "title": "7. Deleting your account",
+        "paragraphs": [
+          "You can delete your account at any time from \"My account\". The privacy notice says what is deleted and what is kept."
+        ],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "8. Changes to these terms",
+        "paragraphs": [
+          "These terms carry a version date. When they change, the version changes: the next time you open the tool you are asked to read the new version and accept it before you go on. If you do not accept, you can sign out or delete your account."
+        ],
+        "items": []
+      },
+      {
+        "id": "law",
+        "title": "9. Applicable law",
+        "paragraphs": [
+          "[PLACEHOLDER: applicable law and competent courts. To be completed by the controller.]"
+        ],
+        "items": []
+      }
+    ]
   },
 }
 

@@ -45,6 +45,7 @@ const fr: Locale = {
     copyright: 'Copyright © {{year}} Symba Project, tous droits réservés.',
     privacy: 'Politique de confidentialité',
     cookies: 'Stockage dans le navigateur',
+    terms: "Conditions d'utilisation",
   },
 
   siteHeader: {
@@ -1549,6 +1550,7 @@ const fr: Locale = {
     passwordLabel: 'Mot de passe',
     passwordHelp: 'Au moins 8 caractères.',
     privacyLink: "Lire comment vos données sont traitées",
+    acceptTerms: "J'ai lu la <privacy>politique de confidentialité</privacy> et j'accepte les <terms>conditions d'utilisation</terms>.",
     submitLogin: 'Se connecter',
     submitRegister: 'Créer un compte',
     submitting: 'Envoi…',
@@ -1561,6 +1563,15 @@ const fr: Locale = {
       invalidCredentials: 'Email ou mot de passe incorrect.',
       invalidEmail: 'Adresse e-mail non valide : vérifiez la partie après le @ (par ex. nom@entreprise.fr).',
       invalidInput: 'Vérifiez l\'e-mail et le mot de passe (au moins 8 caractères).',
+      termsRequired: "Pour créer un compte, cochez la case par laquelle vous acceptez les conditions d'utilisation et la politique de confidentialité.",
+    },
+    termsGate: {
+      title: "Conditions d'utilisation et politique de confidentialité",
+      body: "Pour continuer à utiliser votre compte, lisez la <privacy>politique de confidentialité</privacy> et les <terms>conditions d'utilisation</terms>, puis acceptez-les. Vos cas enregistrés ne changent pas.",
+      accept: "J'accepte",
+      accepting: "Enregistrement…",
+      signOut: "Se déconnecter",
+      failed: "Votre acceptation n'a pas pu être enregistrée. Réessayez.",
     },
     roles: {
       admin: 'administrateur',
@@ -1944,6 +1955,104 @@ const fr: Locale = {
     confirmDeleteShared: "Le lien public partagé pour ce cas cessera de fonctionner.",
     confirmDeleteOpen: "C'est le cas ouvert en ce moment : ses réponses restent dans ce navigateur comme un cas pas encore enregistré.",
     deletedOpen: "Le cas « {{name}} » a été supprimé de Mes cas. Ses réponses sont toujours dans ce navigateur : enregistrez-les de nouveau avec « {{button}} » pour continuer à y travailler.",
+  },
+
+  // Terms of use (TermsPage): a draft for legal review, like `privacy`. TERMS_VERSION in
+  // backend/app/auth/terms.py is the date in `updated`; a backend test keeps them equal.
+  terms: {
+    "title": "Terms of use",
+    "draft": "DRAFT for legal review, not yet the terms of use of record. Items in [square brackets] are for the controller of this deployment to complete.",
+    "updated": "Version: draft, 2026-12-03.",
+    "languageNote": "Version provisoire en cours de relecture juridique, sans valeur définitive. Cette page n'existe pour l'instant qu'en anglais.",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Who operates the tool",
+        "paragraphs": [
+          "[PLACEHOLDER: the SYMBA partner that operates this subdomain and answers for it: name, address, contact. It is the same controller as in the privacy notice. To be completed by the owner.]",
+          "These terms cover this tool. They do not cover the project website https://www.symbaproject.eu/."
+        ],
+        "items": []
+      },
+      {
+        "id": "what",
+        "title": "2. What the tool is, and what it is not",
+        "paragraphs": [
+          "The tool helps practitioners configure the methodology of life-cycle studies of industrial symbioses (LCA, LCC and S-LCA) and prepare the data collection file and the reports that go with them. It was made in the Horizon Europe project SYMBA (Grant Agreement 101135562, task T4.6).",
+          "It does not compute environmental, cost or social results. It tells you how a study should be set up and which data to collect; the figures come from the people and the software that carry the study out.",
+          "What the tool shows (the configuration, the notes, the obligations, the reports) follows the methodology of the SYMBA deliverables and is provided as it is. There is no warranty that it is correct, complete or fit for a particular purpose, and the decisions you take or publish on the basis of it are yours. It is not legal, financial or investment advice.",
+          "As in the footer of every page: views and opinions expressed are those of the author(s) only and do not necessarily reflect those of the European Union or of the European Research Executive Agency, which cannot be held responsible for them."
+        ],
+        "items": []
+      },
+      {
+        "id": "account",
+        "title": "3. Your account",
+        "paragraphs": [],
+        "items": [
+          "An account is for one person. Do not share it, and do not create accounts for other people.",
+          "Keep your password private. What is done with your account is taken to be done by you; if you think someone else is using it, write to [PLACEHOLDER: contact].",
+          "Give an email address that is yours and that you can read, and keep it accurate: it is the only way to reach you.",
+          "Registration can be closed or limited by the operator of the deployment."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "4. What you enter",
+        "paragraphs": [
+          "You are responsible for what you enter and save: answers, names of flows and of actors, costs, notes, and the files you load."
+        ],
+        "items": [
+          "Do not enter personal data of third parties.",
+          "Do not enter information you are not allowed to share. Company data such as costs, quantities and prices may be confidential: enter them only if you may, bearing in mind who can see them (next section).",
+          "Do not use the tool to publish content you have no right to publish, to reach other people's accounts or cases, or to overload or disturb the service."
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "5. Who can see what you save",
+        "paragraphs": [],
+        "items": [
+          "A case you save is private to you and to the administrator of this deployment, who can read and change every case.",
+          "A report becomes public only when you turn sharing on in the Share dialog. From then on anyone who has the link can read it, until you turn sharing off.",
+          "If you fill in \"Prepared by\" and \"Contact for this case\", the name and the contact you write are published on the shared report. Leave them empty to publish neither.",
+          "Work that you do not save stays in your browser. The privacy notice says what else is kept, where and for how long."
+        ]
+      },
+      {
+        "id": "suspension",
+        "title": "6. Closing or suspending an account",
+        "paragraphs": [
+          "The operator can suspend or close an account, and take down a shared report, when the service is misused: to break the law, to harm other people or the service, or against these terms. The operator will try to tell you at the email address of the account, unless that is not possible or not allowed.",
+          "[PLACEHOLDER: notice and appeal, availability of the service, and what happens to saved data when the SYMBA project ends. To be completed by the controller.]"
+        ],
+        "items": []
+      },
+      {
+        "id": "deletion",
+        "title": "7. Deleting your account",
+        "paragraphs": [
+          "You can delete your account at any time from \"My account\". The privacy notice says what is deleted and what is kept."
+        ],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "8. Changes to these terms",
+        "paragraphs": [
+          "These terms carry a version date. When they change, the version changes: the next time you open the tool you are asked to read the new version and accept it before you go on. If you do not accept, you can sign out or delete your account."
+        ],
+        "items": []
+      },
+      {
+        "id": "law",
+        "title": "9. Applicable law",
+        "paragraphs": [
+          "[PLACEHOLDER: applicable law and competent courts. To be completed by the controller.]"
+        ],
+        "items": []
+      }
+    ]
   },
 }
 

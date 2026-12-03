@@ -446,3 +446,8 @@ export function authLogin(payload: LoginRequest): Promise<TokenResponse> {
 export function authMe(): Promise<UserPublic> {
   return request<UserPublic>('/api/auth/me')
 }
+
+/** The signed-in account accepts the privacy notice and terms of use now in force. */
+export function authAcceptTerms(): Promise<UserPublic> {
+  return request<UserPublic>('/api/auth/accept-terms', { method: 'POST' })
+}

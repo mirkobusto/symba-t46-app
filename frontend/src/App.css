@@ -2720,6 +2720,33 @@ kbd {
   outline-offset: 1px;
 }
 
+/* "I have read the privacy notice and accept the terms of use" on the Register tab */
+.auth-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--slate-700);
+}
+
+.auth-terms input {
+  margin-top: 3px;
+  flex: none;
+}
+
+/* the notice over every page for an account that has not accepted the current terms (TermsGate) */
+.terms-gate-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.terms-gate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 .auth-skip {
   text-align: center;
   margin: 8px 0 0;

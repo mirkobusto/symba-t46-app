@@ -32,6 +32,9 @@ async function submit(tab: 'Sign in' | 'Create account') {
   fireEvent.click(screen.getByRole('tab', { name: tab }))
   fireEvent.change(screen.getByLabelText(/Email/), { target: { value: 'someone@example.eu' } })
   fireEvent.change(screen.getByLabelText(/Password/), { target: { value: 'hunter2-strong' } })
+  // the box that accepts the privacy notice and the terms of use is required to register
+  const box = screen.queryByRole('checkbox')
+  if (box) fireEvent.click(box)
   fireEvent.click(screen.getAllByRole('button', { name: tab }).find((b) => b.getAttribute('type') === 'submit')!)
 }
 

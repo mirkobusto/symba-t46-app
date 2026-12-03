@@ -45,6 +45,7 @@ const it: Locale = {
     copyright: 'Copyright © {{year}} Symba Project, tutti i diritti riservati.',
     privacy: 'Informativa sulla privacy',
     cookies: 'Archiviazione nel browser',
+    terms: "Condizioni d'uso",
   },
 
   siteHeader: {
@@ -1564,6 +1565,7 @@ const it: Locale = {
     passwordLabel: 'Password',
     passwordHelp: 'Almeno 8 caratteri.',
     privacyLink: "Leggi come sono trattati i tuoi dati",
+    acceptTerms: "Ho letto l'<privacy>informativa sulla privacy</privacy> e accetto le <terms>condizioni d'uso</terms>.",
     submitLogin: 'Accedi',
     submitRegister: 'Crea account',
     submitting: 'Invio in corso…',
@@ -1576,6 +1578,15 @@ const it: Locale = {
       invalidCredentials: 'Email o password errate.',
       invalidEmail: 'Indirizzo email non valido: controlla la parte dopo la @ (es. nome@azienda.it).',
       invalidInput: 'Controlla email e password (almeno 8 caratteri).',
+      termsRequired: "Per creare un account, spunta la casella con cui accetti le condizioni d'uso e l'informativa sulla privacy.",
+    },
+    termsGate: {
+      title: "Condizioni d'uso e informativa sulla privacy",
+      body: "Per continuare a usare il tuo account, leggi l'<privacy>informativa sulla privacy</privacy> e le <terms>condizioni d'uso</terms> e accettale. I tuoi casi salvati non cambiano.",
+      accept: "Accetto",
+      accepting: "Salvataggio…",
+      signOut: "Esci",
+      failed: "Non è stato possibile registrare la tua accettazione. Riprova.",
     },
     roles: {
       admin: 'amministratore',
@@ -1959,6 +1970,104 @@ const it: Locale = {
     confirmDeleteShared: "Il link pubblico condiviso per questo caso smetterà di funzionare.",
     confirmDeleteOpen: "È il caso aperto ora: le sue risposte restano in questo browser come caso non ancora salvato.",
     deletedOpen: "Il caso \"{{name}}\" è stato eliminato da I miei casi. Le sue risposte sono ancora in questo browser: salvale di nuovo con \"{{button}}\" per continuare a lavorarci.",
+  },
+
+  // Terms of use (TermsPage): a draft for legal review, like `privacy`. TERMS_VERSION in
+  // backend/app/auth/terms.py is the date in `updated`; a backend test keeps them equal.
+  terms: {
+    "title": "Condizioni d'uso",
+    "draft": "BOZZA per revisione legale, non sono ancora le condizioni d'uso definitive. Le voci tra [parentesi quadre] devono essere completate dal titolare di questa installazione.",
+    "updated": "Versione: bozza, 2026-12-03.",
+    "languageNote": "",
+    "sections": [
+      {
+        "id": "controller",
+        "title": "1. Chi gestisce lo strumento",
+        "paragraphs": [
+          "[SEGNAPOSTO: il partner SYMBA che gestisce questo sottodominio e ne risponde: nome, indirizzo, contatto. È lo stesso titolare dell'informativa sulla privacy. Da completare a cura del proprietario.]",
+          "Queste condizioni riguardano questo strumento. Non riguardano il sito del progetto https://www.symbaproject.eu/."
+        ],
+        "items": []
+      },
+      {
+        "id": "what",
+        "title": "2. Che cos'è lo strumento e che cosa non è",
+        "paragraphs": [
+          "Lo strumento aiuta chi si occupa di simbiosi industriale a configurare la metodologia di uno studio di ciclo di vita (LCA, LCC e S-LCA) e a preparare il file di raccolta dati e i report che lo accompagnano. È nato nel progetto Horizon Europe SYMBA (Grant Agreement 101135562, task T4.6).",
+          "Non calcola risultati ambientali, economici o sociali. Dice come impostare uno studio e quali dati raccogliere; i numeri li producono le persone e i programmi che eseguono lo studio.",
+          "Ciò che lo strumento mostra (la configurazione, le note, gli obblighi, i report) segue la metodologia dei deliverable di SYMBA ed è fornito così com'è. Non c'è alcuna garanzia che sia corretto, completo o adatto a uno scopo particolare, e le decisioni che prendi o pubblichi su questa base sono tue. Non è una consulenza legale, finanziaria o di investimento.",
+          "Come nel piè di pagina di ogni pagina: le opinioni espresse sono quelle dell'autore o degli autori e non riflettono necessariamente quelle dell'Unione Europea o dell'Agenzia esecutiva europea per la ricerca, che non ne possono essere ritenute responsabili."
+        ],
+        "items": []
+      },
+      {
+        "id": "account",
+        "title": "3. Il tuo account",
+        "paragraphs": [],
+        "items": [
+          "Un account è per una sola persona. Non condividerlo e non creare account per altri.",
+          "Tieni riservata la password. Ciò che si fa con il tuo account si considera fatto da te; se pensi che lo usi qualcun altro, scrivi a [SEGNAPOSTO: contatto].",
+          "Indica un indirizzo email tuo, che puoi leggere, e tienilo aggiornato: è l'unico modo per raggiungerti.",
+          "La registrazione può essere chiusa o limitata da chi gestisce l'installazione."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "4. Che cosa inserisci",
+        "paragraphs": [
+          "Sei responsabile di ciò che inserisci e salvi: risposte, nomi dei flussi e degli attori, costi, note e i file che carichi."
+        ],
+        "items": [
+          "Non inserire dati personali di terzi.",
+          "Non inserire informazioni che non puoi condividere. I dati delle aziende, come costi, quantità e prezzi, possono essere riservati: inseriscili solo se puoi, tenendo presente chi può vederli (sezione seguente).",
+          "Non usare lo strumento per pubblicare contenuti che non hai il diritto di pubblicare, per accedere agli account o ai casi di altre persone, né per sovraccaricare o disturbare il servizio."
+        ]
+      },
+      {
+        "id": "visibility",
+        "title": "5. Chi può vedere ciò che salvi",
+        "paragraphs": [],
+        "items": [
+          "Un caso che salvi è privato: lo vedono solo tu e l'amministratore di questa installazione, che può leggere e modificare ogni caso.",
+          "Un report diventa pubblico solo quando attivi la condivisione nella finestra Condividi. Da quel momento chiunque abbia il link può leggerlo, finché non spegni la condivisione.",
+          "Se compili \"Preparato da\" e \"Contatto per questo caso\", il nome e il contatto che scrivi sono pubblicati sul report condiviso. Lasciali vuoti per non pubblicare né l'uno né l'altro.",
+          "Il lavoro che non salvi resta nel tuo browser. L'informativa sulla privacy dice che cos'altro viene conservato, dove e per quanto tempo."
+        ]
+      },
+      {
+        "id": "suspension",
+        "title": "6. Chiusura o sospensione di un account",
+        "paragraphs": [
+          "Chi gestisce lo strumento può sospendere o chiudere un account, e rimuovere un report condiviso, quando il servizio viene usato in modo improprio: per violare la legge, per danneggiare altre persone o il servizio, o contro queste condizioni. Cercherà di avvisarti all'indirizzo email dell'account, salvo che non sia possibile o consentito.",
+          "[SEGNAPOSTO: preavviso e contestazione, disponibilità del servizio e che cosa succede ai dati salvati alla fine del progetto SYMBA. Da completare a cura del titolare.]"
+        ],
+        "items": []
+      },
+      {
+        "id": "deletion",
+        "title": "7. Cancellare il tuo account",
+        "paragraphs": [
+          "Puoi cancellare il tuo account in qualsiasi momento da \"Il mio account\". L'informativa sulla privacy dice che cosa viene cancellato e che cosa resta."
+        ],
+        "items": []
+      },
+      {
+        "id": "changes",
+        "title": "8. Modifiche a queste condizioni",
+        "paragraphs": [
+          "Queste condizioni hanno una data di versione. Quando cambiano, cambia la versione: la volta successiva che apri lo strumento ti viene chiesto di leggere la nuova versione e di accettarla prima di continuare. Se non accetti, puoi uscire o cancellare il tuo account."
+        ],
+        "items": []
+      },
+      {
+        "id": "law",
+        "title": "9. Legge applicabile",
+        "paragraphs": [
+          "[SEGNAPOSTO: legge applicabile e foro competente. Da completare a cura del titolare.]"
+        ],
+        "items": []
+      }
+    ]
   },
 }
 

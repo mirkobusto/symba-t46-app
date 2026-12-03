@@ -19,7 +19,7 @@ CASE = {
 
 
 def _token(client, email: str) -> str:
-    r = client.post("/api/auth/register", json={"email": email, "password": "hunter2-strong"})
+    r = client.post("/api/auth/register", json={"email": email, "password": "hunter2-strong", "accept_terms": True})
     assert r.status_code == 201, r.text
     return r.json()["access_token"]
 

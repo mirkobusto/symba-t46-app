@@ -85,13 +85,16 @@ What has to exist before it works, and who does it:
    backups, contact, authority); complete and review it before announcing the address.
 5. **After the first start**, check from outside with GET requests (the app answers 405 to `HEAD`, so `curl -I` reports a
    failure on a healthy instance): `curl -s -o /dev/null -w "%{http_code} %{content_type}\n" <url>` for
-   `/health`, `/brand/logo.png` (200 image/png), `/fonts/pt-sans-latin-400.woff2` (200 font/woff2) and `/privacy` (200 text/html),
+   `/health`, `/brand/logo.png` (200 image/png), `/fonts/pt-sans-latin-400.woff2` (200 font/woff2), `/privacy` and `/terms` (200 text/html),
    then register with the admin email.
 6. **Existing saved cases**: after an upgrade run `scripts/rerun_saved_cases.py` (dry run first, then `--apply`).
    A database created before 2026-10-18 needs `scripts/migrate_remove_pathway.py` once, before the first request
    (dry run, then `--apply`): it renames `case_records.pathway_id` to `ilcd_situation` and drops the legacy tables.
    A database created before 2026-11-03 needs `scripts/migrate_add_case_sharing.py` once, before the first request:
    it adds `shared_at`, `prepared_by` and `case_contact` to `case_records` (idempotent; existing cases stay unshared).
+   A database created before 2026-12-03 needs `scripts/migrate_add_user_terms.py` once, before the first request (dry run,
+   then `--apply`): it adds `terms_accepted_at` and `terms_version` to `users` (idempotent; existing accounts stay without an
+   acceptance and are asked to accept the terms of use at their next visit).
 
 Known limits of a public instance, to decide as owner: cases saved **without signing in** are readable and writable
 by anyone who can reach the tool (fine for demo data, not for personal data); login and registration have no rate

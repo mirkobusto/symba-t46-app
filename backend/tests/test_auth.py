@@ -4,7 +4,7 @@ from __future__ import annotations
 
 def _register(client, email: str, password: str = "hunter2-strong") -> dict:
     r = client.post(
-        "/api/auth/register", json={"email": email, "password": password}
+        "/api/auth/register", json={"email": email, "password": password, "accept_terms": True}
     )
     assert r.status_code == 201, r.text
     return r.json()
@@ -54,7 +54,7 @@ def test_register_duplicate_email_400(client):
     _register(client, "alice@example.eu")
     r = client.post(
         "/api/auth/register",
-        json={"email": "alice@example.eu", "password": "hunter2-strong"},
+        json={"email": "alice@example.eu", "password": "hunter2-strong", "accept_terms": True},
     )
     assert r.status_code == 400
 
@@ -62,7 +62,7 @@ def test_register_duplicate_email_400(client):
 def test_register_password_too_short_422(client):
     r = client.post(
         "/api/auth/register",
-        json={"email": "alice@example.eu", "password": "short"},
+        json={"email": "alice@example.eu", "password": "short", "accept_terms": True},
     )
     assert r.status_code == 422
 
@@ -215,7 +215,7 @@ def test_admin_can_modify_other_users_case(client):
 
 
 def _try_register(client, email):
-    return client.post("/api/auth/register", json={"email": email, "password": "hunter2-strong"})
+    return client.post("/api/auth/register", json={"email": email, "password": "hunter2-strong", "accept_terms": True})
 
 
 def test_admin_email_pins_the_admin_whoever_registers_first(client, monkeypatch):
@@ -263,7 +263,7 @@ def test_register_duplicate_is_400_even_when_the_check_is_raced(client, monkeypa
     # the second request passes the "already registered?" check before the first one commits
     monkeypatch.setattr(auth_router, "_find_user_by_email", lambda db, email: None)
     r = client.post(
-        "/api/auth/register", json={"email": "racer@example.eu", "password": "hunter2-strong"}
+        "/api/auth/register", json={"email": "racer@example.eu", "password": "hunter2-strong", "accept_terms": True}
     )
     assert r.status_code == 400, r.text
     assert "already registered" in r.json()["detail"]

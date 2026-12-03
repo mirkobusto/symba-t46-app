@@ -15,7 +15,8 @@ on:
 jobs:
   frontend-lint-test:
     name: Frontend (lint + test + build)
-    runs-on: ubuntu-latest
+    # Our own runner (OrbStack machine janas-ci); never GitHub-hosted runners.
+    runs-on: [self-hosted, symba-ci]
     defaults:
       run:
         working-directory: frontend

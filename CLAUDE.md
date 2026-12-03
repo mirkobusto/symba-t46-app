@@ -365,6 +365,7 @@ I 5 JSON sono **closure ufficiale** post-round-2 (vedi `field_gaps.md`):
 - Build frontend: `cd frontend && npm run build` (tsc + vite).
 - Validation script: `python backend/scripts/validate_phase1_artifacts.py --schema-dir backend/app/schemas --out-dir backend/coordination`
   Atteso: 0 critical / 0 warning / 0 UNKNOWN / status PASS.
+- CI: i due workflow girano sul runner self-hosted `symba-ci` (macchina OrbStack `janas-ci`, dal 2026-12-03); mai runner ospitati da GitHub.
 
 ---
 

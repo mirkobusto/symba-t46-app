@@ -14,6 +14,7 @@ import type {
 import i18n from '../i18n'
 import { currentAuthToken, useAuthStore } from '../store/authStore'
 import type {
+  AccountSummary,
   LoginRequest,
   RegisterRequest,
   TokenResponse,
@@ -445,4 +446,62 @@ export function authLogin(payload: LoginRequest): Promise<TokenResponse> {
 
 export function authMe(): Promise<UserPublic> {
   return request<UserPublic>('/api/auth/me')
+}
+
+// ----- My account: the data an account holds, and erasure -----
+
+export function authSummary(): Promise<AccountSummary> {
+  return request<AccountSummary>('/api/auth/me/summary')
+}
+
+/** The server's refusal as an ApiError (its `detail` text, or the status text). */
+async function refusal(res: Response): Promise<ApiError> {
+  let detail = res.statusText
+  try {
+    const text = await res.text()
+    try {
+      const parsed = JSON.parse(text) as { detail?: unknown }
+      detail = parsed && typeof parsed.detail === 'string' ? parsed.detail : text || detail
+    } catch {
+      detail = text || detail
+    }
+  } catch {
+    // keep statusText
+  }
+  return new ApiError(res.status, detail)
+}
+
+/** Everything the account holds, as the JSON file to save (GET /api/auth/me/export). */
+export async function authExport(): Promise<Blob> {
+  const sentToken = currentAuthToken() !== null
+  const res = await fetch(`${API_BASE_URL}/api/auth/me/export`, { headers: authHeader() })
+  // a token the server no longer accepts: forget it, as every other call does
+  if (res.status === 401 && sentToken) useAuthStore.getState().clearSession()
+  if (!res.ok) throw await refusal(res)
+  return res.blob()
+}
+
+/** The detail the server gives for a wrong password (it is also the login refusal). */
+export const WRONG_PASSWORD_DETAIL = 'Invalid credentials'
+
+/**
+ * DELETE /api/auth/me: delete the account and everything it holds (204, no body).
+ * Not sent through `request()`: that forgets the session on any 401, and a wrong
+ * password is a 401 too, so a typo would sign the user out. Here only a token
+ * the server refuses ends the session; a wrong password stays an ApiError.
+ */
+export async function authDeleteAccount(password: string): Promise<void> {
+  const sentToken = currentAuthToken() !== null
+  const res = await fetch(`${API_BASE_URL}/api/auth/me`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json', ...authHeader() },
+    body: JSON.stringify({ password }),
+  })
+  if (!res.ok) {
+    const error = await refusal(res)
+    if (res.status === 401 && sentToken && error.detail !== WRONG_PASSWORD_DETAIL) {
+      useAuthStore.getState().clearSession()
+    }
+    throw error
+  }
 }

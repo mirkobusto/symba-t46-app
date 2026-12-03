@@ -22,3 +22,10 @@ export interface RegisterRequest {
   email: string
   password: string
 }
+
+/** GET /api/auth/me/summary: the cases this account owns (what the export holds
+ * and the deletion removes). */
+export interface AccountSummary {
+  case_count: number
+  shared_count: number
+}

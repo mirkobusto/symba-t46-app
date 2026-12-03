@@ -1,4 +1,4 @@
-// AccountControls · signed-in user with "Sign out", or the "Sign in" link.
+// AccountControls · signed-in user with "My account" and "Sign out", or the "Sign in" link.
 //
 // Shared by the Topbar (wide screens) and by the phone menu in the Sidebar:
 // on a phone the topbar row is hidden and its controls move into the one
@@ -36,6 +36,9 @@ export default function AccountControls() {
         <span className="dd-topbar-user-email">{user.email}</span>
         <span className="dd-topbar-user-role">{t(`auth.roles.${user.role}`, { defaultValue: user.role })}</span>
       </span>
+      <Link to="/account" className="dd-topbar-logout dd-topbar-account">
+        {t('account.menuLink')}
+      </Link>
       <button
         type="button"
         className="dd-topbar-logout"

@@ -32,6 +32,12 @@ export default function LoginPage() {
   function errorText(err: unknown, current: Tab): string {
     if (!(err instanceof ApiError)) return (err as Error).message
     if (current === 'register' && err.status === 403) return t('auth.errors.registrationClosed')
+    // 429: too many attempts from this connection; the wait comes from the Retry-After header
+    if (err.status === 429) {
+      return err.retryAfterSeconds
+        ? t('auth.errors.tooManyAttempts', { count: Math.max(1, Math.ceil(err.retryAfterSeconds / 60)) })
+        : t('auth.errors.tooManyAttemptsNoWait')
+    }
     // the server's reason for refusing a registration without the box ticked; an address
     // cannot contain spaces, so the phrase cannot come from the "already registered" answer
     if (current === 'register' && err.status === 400 && err.detail.includes('accept the terms')) {

@@ -1,13 +1,15 @@
 """Auth HTTP endpoints (Phase D).
 
-  POST /api/auth/register  -> create user + return token
-  POST /api/auth/login     -> verify password + return token
+  POST /api/auth/register  -> create user + return token (rate limited per client address)
+  POST /api/auth/login     -> verify password + return token (rate limited per client address)
   GET  /api/auth/me        -> who am I (requires Bearer token)
   POST /api/auth/accept-terms -> record that the signed-in account accepts the
                                  current privacy notice and terms of use
   GET  /api/auth/me/summary -> how many cases the account owns (for the account page)
   GET  /api/auth/me/export -> everything the account holds, as a JSON file (access / portability)
   DELETE /api/auth/me      -> delete the account and its data, after the password (erasure)
+
+The limits (429 with Retry-After) are in ``app.auth.ratelimit``.
 
 The Bearer dependency lives in ``app.auth.deps`` and is reused by
 protected routers (e.g. ``cases.py`` once ownership is wired up).
@@ -28,6 +30,7 @@ from sqlalchemy.orm import Session as OrmSession
 
 from app.auth import create_access_token, hash_password, verify_password
 from app.auth.deps import get_current_user
+from app.auth.ratelimit import limit_login, limit_register
 from app.auth.terms import TERMS_VERSION, terms_are_current
 from app.db import get_db
 from app.models import CaseDcfData, CaseRecord, CaseScoring, User
@@ -109,7 +112,10 @@ def _registration_closed() -> bool:
 
 
 @router.post(
-    "/register", response_model=TokenResponse, status_code=status.HTTP_201_CREATED
+    "/register",
+    response_model=TokenResponse,
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(limit_register)],
 )
 def register(
     payload: RegisterRequest,
@@ -164,7 +170,7 @@ def register(
     return TokenResponse(access_token=token, user=_to_public(user))
 
 
-@router.post("/login", response_model=TokenResponse)
+@router.post("/login", response_model=TokenResponse, dependencies=[Depends(limit_login)])
 def login(
     payload: LoginRequest,
     db: OrmSession = Depends(get_db),

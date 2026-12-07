@@ -11,7 +11,8 @@ calibrated on it. It computes no LCA, LCC or S-LCA numbers: scoring comes
 from the project partners.
 
 Documentation index: [`docs/README.md`](docs/README.md). Deployment:
-[`docs/DEPLOY.md`](docs/DEPLOY.md).
+[`docs/DEPLOY.md`](docs/DEPLOY.md). Copyright and terms of use of the code:
+[`NOTICE.md`](NOTICE.md).
 
 ## Stack
 
@@ -68,6 +69,7 @@ The SQLite file is created lazily under `backend/data/app.db` (gitignored).
 ├── backend/                 # FastAPI app: schema-driven engine, DCF, reports, auth
 │   └── app/schemas/         # the methodology as data: nodes, cross-method rules, DCF, D4.1 sector overlays
 ├── docs/                    # documentation (index in docs/README.md)
+├── NOTICE.md                # copyright notice: the code is published for transparency, no licence granted
 ├── deploy/                  # Caddy and construction-mode files for production
 ├── .github/workflows/       # CI pipelines (frontend + backend)
 ├── docker-compose.yml       # dev stack
@@ -75,3 +77,8 @@ The SQLite file is created lazily under `backend/data/app.db` (gitignored).
 ```
 
 `coordination/` holds the planning record of the early sprints and is historical.
+
+## Copyright
+
+See [`NOTICE.md`](NOTICE.md): the source code is published for transparency and no licence to
+use, copy, modify or distribute it is granted.

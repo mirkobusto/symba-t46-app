@@ -393,7 +393,7 @@ const it: Locale = {
         "items": [
           "Il tuo account: indirizzo email, un hash bcrypt della password (mai la password), il ruolo, la data di creazione, e la data e la versione delle condizioni che hai accettato. La registrazione è aperta a tutti, salvo che il gestore la chiuda.",
           "I casi che salvi: nome, risposte al questionario, flussi, siti facoltativi (coordinate, paese), il contenuto del file di raccolta dati (nomi degli attori, ruoli di contatto, costi), i dati di scoring, il proprietario e il nome del link pubblico se condividi un report.",
-          "Log tecnici: il log di accesso del server dell'applicazione registra, per ogni richiesta, l'indirizzo IP del visitatore, l'ora, il percorso e lo stato. Dietro il proxy è l'indirizzo del visitatore vero. Finisce nel log del container del server, che tiene gli ultimi 5 file da 10 MB e sovrascrive il più vecchio: quanto resta una riga dipende dal traffico.",
+          "Log tecnici: il log di accesso del server dell'applicazione registra, per ogni richiesta, l'indirizzo IP del visitatore, l'ora, il percorso e lo stato. Dietro il proxy è l'indirizzo del visitatore vero. Finisce nel log del container del server, che tiene gli ultimi 5 file da 10 MB e sovrascrive il più vecchio: quanto resta una riga dipende dal traffico. Per limitare i tentativi ripetuti di accesso e di registrazione, lo strumento tiene inoltre in memoria l'indirizzo IP e l'ora di quei tentativi, per cinque minuti (accesso) o un'ora (registrazione); non viene scritto su disco e si perde al riavvio del server.",
           "Il reverse proxy (Caddy) davanti allo strumento è configurato senza log di accesso: il Caddyfile del progetto non ha la direttiva log. Il suo log di container (avvio, rinnovo del certificato, errori) ha la stessa rotazione e può contenere indirizzi IP. [SEGNAPOSTO: confermare che il server in linea usa questa configurazione senza modifiche, oppure dire per quanto tempo il proxy conserva i log di accesso.]",
           "Nel tuo browser (local storage, non cookie): symba-auth (il token di accesso, valido 12 ore, con email e ruolo), symba-case-draft e symba-dcf-draft (lavoro non salvato), symba-preferences (modalità e suggerimenti chiusi) e symba-language (lingua). Il session storage della scheda tiene symba-stale-chunk-reload, l'ora dell'ultimo ricaricamento, che serve a ricaricare la pagina una sola volta dopo un aggiornamento. Uscendo dall'account si tolgono l'accesso e le due bozze. Lo strumento non imposta cookie e carica i font dal proprio server, senza richieste a terzi."
         ]
@@ -413,6 +413,7 @@ const it: Locale = {
         "paragraphs": [
           "Hosting: lo strumento gira su un server virtuale affittato da Contabo GmbH (Germania), nella sede \"Hub Europe\" [SEGNAPOSTO: confermare il paese del data center]. Il fornitore agisce come responsabile del trattamento [SEGNAPOSTO: accordo sul trattamento dei dati con il fornitore]. Anche chi gestisce lo strumento e il server può raggiungere il database e i backup.",
           "Un caso salvato non è pubblico: il suo report si legge a un link del tipo /r/… solo dopo che chi lo ha salvato attiva la condivisione nella finestra Condividi, e smette di essere leggibile quando la condivisione viene spenta. Finché è condiviso, chiunque abbia il link può leggere il report: le risposte e i nomi dei flussi, senza note, quantità, siti o scenari. Il nome e il contatto scritti in \"Preparato da\" e \"Contatto per questo caso\" sono pubblicati sul report per scelta dell'utente; lasciali vuoti per non pubblicare nulla.",
+          "La dashboard dei casi è aperta a chiunque, con o senza account. Mostra solo conteggi su tutti i casi salvati, condivisi o no: il totale e il numero di casi per situazione ILCD, tipo di costing, settore e concentrazione delle interazioni. Non mostra mai il contenuto di un caso né chi lo ha salvato. Le pagine per paese contano ed elencano solo i casi condivisi.",
           "Per salvare un caso sul server serve un account. Ogni caso salvato può essere letto e modificato solo da chi lo ha salvato e dall'amministratore. L'amministratore è l'account dell'indirizzo email fissato nella configurazione dello strumento. Può leggere e modificare ogni caso: non inserire dati personali di terzi."
         ],
         "items": []
@@ -1656,6 +1657,9 @@ const it: Locale = {
       invalidEmail: 'Indirizzo email non valido: controlla la parte dopo la @ (es. nome@azienda.it).',
       invalidInput: 'Controlla email e password (almeno 8 caratteri).',
       termsRequired: "Per creare un account, spunta la casella con cui accetti le condizioni d'uso e l'informativa sulla privacy.",
+      tooManyAttempts_one: "Troppi tentativi da questa connessione. Aspetta {{count}} minuto e riprova.",
+      tooManyAttempts_other: "Troppi tentativi da questa connessione. Aspetta {{count}} minuti e riprova.",
+      tooManyAttemptsNoWait: "Troppi tentativi da questa connessione. Aspetta qualche minuto e riprova.",
     },
     termsGate: {
       title: "Condizioni d'uso e informativa sulla privacy",

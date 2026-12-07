@@ -31,6 +31,12 @@ services:
       SYMBA_JWT_SECRET: "${SYMBA_JWT_SECRET:-}"
       SYMBA_ADMIN_EMAIL: "${SYMBA_ADMIN_EMAIL:-}"
       SYMBA_REGISTRATION_OPEN: "${SYMBA_REGISTRATION_OPEN:-true}"
+      # Rate limit of sign-in and registration, per client address (see docs/DEPLOY.md).
+      SYMBA_RATE_LIMIT: "${SYMBA_RATE_LIMIT:-true}"
+      SYMBA_LOGIN_RATE_ATTEMPTS: "${SYMBA_LOGIN_RATE_ATTEMPTS:-10}"
+      SYMBA_LOGIN_RATE_WINDOW_SECONDS: "${SYMBA_LOGIN_RATE_WINDOW_SECONDS:-300}"
+      SYMBA_REGISTER_RATE_ATTEMPTS: "${SYMBA_REGISTER_RATE_ATTEMPTS:-5}"
+      SYMBA_REGISTER_RATE_WINDOW_SECONDS: "${SYMBA_REGISTER_RATE_WINDOW_SECONDS:-3600}"
     volumes:
       - symba-data:/app/backend/data
     # The access log carries visitors' IP addresses (uvicorn, to stdout): rotate it so it

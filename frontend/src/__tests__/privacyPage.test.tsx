@@ -71,6 +71,33 @@ describe('PrivacyPage (draft notice)', () => {
     expect(text).not.toContain('not self-service yet')
   })
 
+  it('says who can see the counts of the cases dashboard, and that the country pages use shared cases only', () => {
+    renderPage()
+    const text = document.body.textContent ?? ''
+    expect(text).toContain('The cases dashboard is open to anyone')
+    expect(text).toContain('counts over all saved cases, shared or not')
+    expect(text).toContain('never shows the content of a case or who saved it')
+    expect(text).toContain('The country pages count and list only shared cases')
+  })
+
+  it('says the sign-in limiter keeps the IP address of attempts in memory only, and for how long', () => {
+    renderPage()
+    const text = document.body.textContent ?? ''
+    expect(text).toContain('keeps in memory the IP address and the time of those attempts')
+    expect(text).toContain('five minutes (sign-in) or one hour (registration)')
+    expect(text).toContain('not written to disk')
+  })
+
+  it('has the dashboard sentence in every language, in section 5 (who can see it)', () => {
+    for (const loc of [en, itLocale, fr, de, es]) {
+      const recipients = loc.privacy.sections.find((sec: { id: string }) => sec.id === 'recipients')
+      expect(recipients?.paragraphs).toHaveLength(4)
+    }
+    expect(itLocale.privacy.sections.find((sec: { id: string }) => sec.id === 'recipients')?.paragraphs.join(' ')).toContain(
+      'Le pagine per paese contano ed elencano solo i casi condivisi',
+    )
+  })
+
   it('links the Terms of use and My account instead of printing the markup', () => {
     renderPage()
     expect(screen.getByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/terms')

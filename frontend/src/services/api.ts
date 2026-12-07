@@ -52,12 +52,22 @@ export function apiOriginLabel(): string {
 export class ApiError extends Error {
   status: number
   detail: string
-  constructor(status: number, detail: string) {
+  /** Seconds to wait, from the Retry-After header of a 429 (too many sign-in attempts). */
+  retryAfterSeconds?: number
+  constructor(status: number, detail: string, retryAfterSeconds?: number) {
     super(detail)
     this.name = 'ApiError'
     this.status = status
     this.detail = detail
+    this.retryAfterSeconds = retryAfterSeconds
   }
+}
+
+/** The Retry-After header as whole seconds, or undefined when absent or not a number. */
+function retryAfterOf(res: Response): number | undefined {
+  const raw = res.headers?.get?.('Retry-After')
+  const seconds = raw ? Number.parseInt(raw, 10) : Number.NaN
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : undefined
 }
 
 function authHeader(): Record<string, string> {
@@ -103,7 +113,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     } catch {
       // fall through; keep statusText
     }
-    throw new ApiError(res.status, detail)
+    throw new ApiError(res.status, detail, res.status === 429 ? retryAfterOf(res) : undefined)
   }
   return (await res.json()) as T
 }

@@ -104,10 +104,35 @@ What has to exist before it works, and who does it:
    then `--apply`): it adds `terms_accepted_at` and `terms_version` to `users` (idempotent; existing accounts stay without an
    acceptance and are asked to accept the terms of use at their next visit).
 
-Known limits of a public instance, to decide as owner: login and registration have no rate limit; the report links
+Known limits of a public instance, to decide as owner: the report links
 `/r/...` are unlisted, not private (a case is public only after its owner shares it). Saving without signing in is off by
 default (`SYMBA_ANON_SAVE`, see "Authorization model"): with it on, cases saved without signing in are readable and
 writable by anyone who can reach the tool.
+
+## Rate limiting of sign-in and registration
+
+`POST /api/auth/login` and `POST /api/auth/register` are limited per client address by a small in-memory limiter
+(`backend/app/auth/ratelimit.py`, no dependency): by default 10 sign-in attempts per 5 minutes and 5 registrations per
+hour. Over the limit the answer is `429` with a `Retry-After` header (seconds) and the login page tells the visitor to wait,
+in the interface language. Every attempt counts, whatever its outcome; a refused one is not counted, so waiting out the
+window is enough. The limiter keeps the address and the time of the attempts in the memory of the process for the length
+of the window: nothing is written to disk, and a restart forgets the counts. The privacy notice says so (section 3).
+
+The client is the first address of `X-Forwarded-For` when the header is present, else the address of the connection.
+Caddy replaces any `X-Forwarded-For` a visitor sends with the real address, which is what makes the first hop reliable:
+**keep the proxy in front**. Reached directly, without a proxy that overwrites the header, a visitor could pick the
+address and so get a fresh count for every request. The limiter is per process: it assumes the single uvicorn process
+the tool runs as; with several workers each one counts on its own. Visitors behind one shared address (an office, a
+university) share one count.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `SYMBA_RATE_LIMIT` | `true` | `false` / `0` / `no` / `off` turns the limiter off (the tests do) |
+| `SYMBA_LOGIN_RATE_ATTEMPTS` / `SYMBA_LOGIN_RATE_WINDOW_SECONDS` | `10` / `300` | Sign-in attempts allowed per window, and the window |
+| `SYMBA_REGISTER_RATE_ATTEMPTS` / `SYMBA_REGISTER_RATE_WINDOW_SECONDS` | `5` / `3600` | Registrations allowed per window, and the window |
+
+A value that is not a positive integer falls back to the default. The variables are read at every request, but a
+container only sees a new value after `docker compose up -d` recreates it.
 
 ## Environment variables
 
@@ -178,6 +203,7 @@ behind a feature-flag.
 - [ ] Switch to PostgreSQL via `SYMBA_DB_URL` (Phase D)
 - [ ] Alembic migrations (post-MVP)
 - [ ] Sentry / APM (post-MVP)
+- [x] Rate limiting on sign-in and registration (per client address, in memory); see "Rate limiting of sign-in and registration"
 - [ ] Rate limiting on `/api/scoring` ingest endpoint (post-MVP)
 - [x] Backup automation: on the live server a nightly cron job (03:30) keeps the
       last 14 copies, and a copy is pulled daily to the operator's computer (the
@@ -196,7 +222,8 @@ behind a feature-flag.
 | `/api/scoring/{case_id}` | follows the owning case | follows the owning case | all |
 | `/api/cases/{id}/share` | refused | own rows only | all rows |
 | `/api/public/report/*` (share links) | shared cases only (404 otherwise) | same | same |
-| `/api/public/region/*` | counts shared cases only | same | same |
+| `/api/cases/aggregate/breakdown` (cases dashboard) | counts of **all** saved cases, shared or not (total; by ILCD situation, costing type, sector and concentration of the interactions); never content or owner | same | same |
+| `/api/public/countries`, `/api/public/region/*` (country pages) | count and list shared cases only | same | same |
 | `/api/auth/me/export`, `/api/auth/me/summary` | refused (401) | own account and own cases only | same (never other users' cases) |
 | `DELETE /api/auth/me` (password required) | refused (401) | deletes own account, cases, DCF content and scores | refused (409) for `SYMBA_ADMIN_EMAIL` |
 
@@ -205,7 +232,7 @@ flow: visitors save without signing in, cases without an owner are listed to
 and writable by everyone. Leave it off on a public deployment: with it on, any
 visitor can delete or overwrite another visitor's study.
 
-One deliberate gap to keep in mind before announcing a public URL:
+Two deliberate gaps to keep in mind before announcing a public URL:
 
 1. **Share links are unlisted, not private.** Since 2026-11-03 a saved case
    is public only once its owner shares it from the share dialog (and stops
@@ -216,6 +243,12 @@ One deliberate gap to keep in mind before announcing a public URL:
    readable: do not share a case with confidential data. The name and contact
    written in "Prepared by" are published by the owner's choice; the privacy
    notice says so (section 5).
+
+2. **The cases dashboard counts every saved case.** `GET /api/cases/aggregate/breakdown` needs no sign-in and counts all
+   saved cases, shared or not. It returns only the total and four tables of counts (ILCD situation, costing type,
+   sector, concentration of the interactions: the fields `ilcd_situation`, `lcc_type`, Q6a and the sector declared on
+   each flow, Q7), with no case name, content or owner. The country pages (`/api/public/countries`,
+   `/api/public/region/*`) count and list shared cases only. The privacy notice says so (section 5, "Who can see it").
 
 The pipeline and DCF endpoints are stateless computations over the body
 the caller posts, so they carry no data of other users; they are left

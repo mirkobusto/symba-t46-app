@@ -65,6 +65,8 @@ def create_app() -> FastAPI:
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
+        # a page on another origin reads how long to wait after a 429 (sign-in rate limit)
+        expose_headers=["Retry-After"],
     )
 
     app.include_router(health.router, prefix="/api")

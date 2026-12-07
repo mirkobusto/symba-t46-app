@@ -81,6 +81,19 @@ def client(sqlite_engine) -> Generator[TestClient, None, None]:
         db_module._SessionLocal = None  # type: ignore[attr-defined]
 
 
+@pytest.fixture(autouse=True)
+def _no_rate_limit(monkeypatch):
+    """The sign-in and registration limiter is off in the tests (they all share one client
+    address and register many times); a test that checks it turns it on with
+    ``monkeypatch.setenv("SYMBA_RATE_LIMIT", "true")``. Its memory is emptied around each test."""
+    from app.auth.ratelimit import limiter
+
+    monkeypatch.setenv("SYMBA_RATE_LIMIT", "false")
+    limiter.reset()
+    yield
+    limiter.reset()
+
+
 @pytest.fixture(scope="session")
 def schemas() -> LoadedSchemas:
     """Load the 5 schema JSON files once per test session.

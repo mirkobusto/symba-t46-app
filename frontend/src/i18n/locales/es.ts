@@ -372,7 +372,7 @@ const es: Locale = {
         "items": [
           "Your account: email address, a bcrypt hash of your password (never the password itself), your role, the creation date, and the date and version of the terms you accepted. Registration is open to anyone unless the operator has closed it.",
           "The cases you save: name, questionnaire answers, flows, optional sites (coordinates, country), the content of the data collection file (actor names, contact roles, costs), scoring data, the owner, and a public link name if you share a report.",
-          "Technical logs: the access log of the application server records, for each request, the visitor's IP address, the time, the path and the status. Behind the proxy it is the address of the real visitor. It goes to the container log of the server, which keeps the last 5 files of 10 MB and overwrites the oldest, so how long a line stays depends on the traffic.",
+          "Technical logs: the access log of the application server records, for each request, the visitor's IP address, the time, the path and the status. Behind the proxy it is the address of the real visitor. It goes to the container log of the server, which keeps the last 5 files of 10 MB and overwrites the oldest, so how long a line stays depends on the traffic. To limit repeated sign-in and registration attempts, the tool also keeps in memory the IP address and the time of those attempts, for five minutes (sign-in) or one hour (registration); this is not written to disk and is lost when the server restarts.",
           "The reverse proxy (Caddy) in front of the tool is set up without an access log: the Caddyfile of the project has no log directive. Its own container log (start-up, certificate renewal, errors) has the same rotation and may contain IP addresses. [PLACEHOLDER: confirm that the live server runs this configuration unchanged, or say how long the proxy keeps access logs.]",
           "In your browser (local storage, not cookies): symba-auth (your sign-in token, valid 12 hours, with your email and role), symba-case-draft and symba-dcf-draft (work not saved yet), symba-preferences (mode and closed hints) and symba-language. The session storage of the tab holds symba-stale-chunk-reload, a time stamp used to reload the page once after an update. Signing out removes your sign-in and empties the two drafts. The tool sets no cookies and loads its fonts from its own server, with no request to third parties."
         ]
@@ -392,6 +392,7 @@ const es: Locale = {
         "paragraphs": [
           "Hosting: the tool runs on a virtual server rented from Contabo GmbH (Germany), in its \"Hub Europe\" location [PLACEHOLDER: confirm the data centre country]. The provider acts as processor [PLACEHOLDER: data processing agreement with the provider]. The operator of the tool, who runs the server, can also reach the database and its backups.",
           "A saved case is not public: its report can be read at a link of the form /r/… only after its owner turns sharing on in the Share dialog, and stops being readable when sharing is turned off. While shared, anyone who has the link can read the report: the answers and the names of the flows, without flow notes, quantities, sites or scenarios. The name and the contact written in \"Prepared by\" and \"Contact for this case\" are published on the report by the user's choice; leave them empty to publish neither.",
+          "The cases dashboard is open to anyone, with or without an account. It shows only counts over all saved cases, shared or not: the total and the number of cases by ILCD situation, costing type, sector and concentration of the interactions. It never shows the content of a case or who saved it. The country pages count and list only shared cases.",
           "Saving a case on the server requires an account. Each saved case can be read and changed only by its owner and by the administrator. The administrator is the account of the email address fixed in the configuration of the tool. It can read and change every saved case: do not enter personal data of third parties."
         ],
         "items": []
@@ -1635,6 +1636,9 @@ const es: Locale = {
       invalidEmail: 'Dirección de correo no válida: revisa la parte después de la @ (p. ej. nombre@empresa.es).',
       invalidInput: 'Revisa el correo y la contraseña (al menos 8 caracteres).',
       termsRequired: "Para crear una cuenta, marca la casilla con la que aceptas las condiciones de uso y la política de privacidad.",
+      tooManyAttempts_one: "Demasiados intentos desde esta conexión. Espera {{count}} minuto y vuelve a intentarlo.",
+      tooManyAttempts_other: "Demasiados intentos desde esta conexión. Espera {{count}} minutos y vuelve a intentarlo.",
+      tooManyAttemptsNoWait: "Demasiados intentos desde esta conexión. Espera unos minutos y vuelve a intentarlo.",
     },
     termsGate: {
       title: "Condiciones de uso y política de privacidad",

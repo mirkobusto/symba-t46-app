@@ -239,6 +239,8 @@ def test_procedural_mandate_activates_without_field_write(schemas):
 # operates in a future year (Q8a; unanswered: the year of the study), when the key technology is
 # below TRL 7 (Q6b), or when the study horizon (Q8b analysis period, else Q8c asset
 # lifetime) exceeds 15 years. Lifetime tests use Q2=A, no TRL, Q8a unanswered.
+# Decision d42-93 (Fable 2026-12-03, owner OK): and when the exchanges do not take
+# place yet (Q2 = B), whatever the other four say (D4.2 §7.1, §9.3; D4.1 §12.3.2).
 
 
 def _lifetime_case(schemas, lifetime=None, q2=Q2.A):
@@ -268,9 +270,51 @@ def test_future_operating_year_gives_future_background_whatever_q2(schemas, q2):
 
 def test_unanswered_operating_year_is_the_year_of_the_study(schemas):
     """Until 2026-10-18 an unanswered Q8a counted as future for the former Q2=D;
-    with Q2 in two answers it is the year of the study for both."""
-    for q2 in (Q2.A, Q2.B):
-        assert _future(_horizon_case(schemas, q2=q2)) == (False, False), q2
+    with Q2 in two answers it is the year of the study. Q2 = A (ex post) and Q2
+    unanswered stay static; Q2 = B is ex ante and gets the future background anyway
+    (decision d42-93)."""
+    assert _future(_horizon_case(schemas, q2=Q2.A)) == (False, False)
+    assert _future(_horizon_case(schemas)) == (False, False)
+    assert _future(_horizon_case(schemas, q2=Q2.B)) == (True, True)
+
+
+@pytest.mark.parametrize("q8a", ["now", None])
+@pytest.mark.parametrize("q6b", [Q6b.TRL9, Q6b.TRL7_8])
+@pytest.mark.parametrize("horizon", [None, 10])
+def test_ex_ante_study_gets_future_background_whatever_q8_and_trl(schemas, q8a, q6b, horizon):
+    """Decision d42-93: Q2 = B ("the exchanges do not take place yet") is the D4.2 §7.1
+    definition of ex ante, and D4.2 §9.3 asks the dynamic background for any ex-ante
+    IS-LCC (D4.1 §12.3.2 for the LCA), however short the horizon, mature the
+    technology or present the operating year."""
+    kw = dict(q2=Q2.B, q6b=q6b, operating_start=q8a)
+    if horizon is not None:
+        kw.update(analysis_period_years=horizon, asset_lifetime_years=horizon)
+    case = pipeline_run(Case(q1=Q1.A, q3=Q3(env=True, eco=True), **kw))
+    assert _future(case) == (True, True)
+    assert "lcc_mc_13" not in case.activated_nodes
+    assert "CIR-01" in {r.get("rule_id") or r.get("id") for r in case.applicable_rules}
+    assert case.lca["background_futurisation"].startswith("Future background (SSP/RCP)")
+    assert case.lcc["background_dynamic"].startswith("Dynamic SSP/RCP scenarios")
+
+
+def test_ex_ante_future_background_needs_only_the_dimension_asked(schemas):
+    """Environmental dimension alone: lca_mc_21 on, the LCC nodes stay off."""
+    case = _horizon_case(schemas, q2=Q2.B)
+    only_env = _baseline_case(q2=Q2.B, q3=Q3(env=True))
+    l0_run(only_env, schemas)
+    run(only_env, schemas)
+    assert _future(case) == (True, True)
+    assert _future(only_env) == (True, False)
+
+
+def test_ex_post_and_unanswered_q2_keep_only_the_other_four_conditions(schemas):
+    """Q2 = A, or Q2 unanswered, adds nothing: only Q8a, Q6b and the horizon decide."""
+    for q2 in (Q2.A, None):
+        kw = {} if q2 is None else {"q2": q2}
+        case = pipeline_run(Case(q1=Q1.A, q3=Q3(env=True, eco=True), q6b=Q6b.TRL9, **kw))
+        assert _future(case) == (False, False), q2
+        assert "lcc_mc_13" in case.activated_nodes
+        assert "CIR-01" not in {r.get("rule_id") or r.get("id") for r in case.applicable_rules}
 
 
 @pytest.mark.parametrize("q6b, expected", [(Q6b.TRL9, False), (Q6b.TRL7_8, False), (Q6b.TRL5_6, True), (Q6b.TRL_LT_5, True)])
@@ -597,8 +641,10 @@ def test_q1_q2_q7_in_set_on_lcc_nodes(schemas):
     # Q1 = D with Q9 unanswered is Situation C2: the partner leaving, no percolation (UX round 6)
     assert _activated(schemas, q1=Q1.D, q3=eco).lcc["counterparty_risk"].startswith(
         "Counterparty risk for the one company")
-    # lcc_mc_13 no longer reads Q2: the study horizon decides through CIR-01 (L2)
-    assert _activated(schemas, q2=Q2.B, q3=eco).lcc["background_dynamic"].startswith("Static background")
+    # lcc_mc_13 is the negation of the study horizon (CIR-01, L2): Q2 = A is ex post and
+    # static; Q2 = B is ex ante, so it gets the dynamic background (decision d42-93)
+    assert _activated(schemas, q2=Q2.A, q3=eco).lcc["background_dynamic"].startswith("Static background")
+    assert _activated(schemas, q2=Q2.B, q3=eco).lcc["background_dynamic"].startswith("Dynamic SSP/RCP scenarios")
     assert _activated(schemas, q7=Q7.A, q3=eco).lcc["transport_costs"].startswith("Break-even distance for every flow")
 
 

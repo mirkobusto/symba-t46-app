@@ -511,7 +511,7 @@
   "reasons": {
    "q3.env and ilcd_situation != \"ILCD Situation C2\"": "the study credits substitution (not the strict accounting of one company, Situation C2)",
    "(q3.env or q3.eco) and ilcd_situation != \"ILCD Situation C2\"": "the study has the environmental or the economic dimension, outside the strict accounting of one company (Situation C2)",
-   "future_background and (q3.env or q3.eco)": "the study needs a future background (Q8 or Q6b)",
+   "future_background and (q3.env or q3.eco)": "the study needs a future background (Q2, Q8 or Q6b)",
    "lcc_type in [\"C+E\", \"C+E+S\"]": "the costing includes the environmental LCC",
    "lcc_type in [\"C+E+S\", \"C+N+S\"]": "the costing includes the societal LCC",
    "q2 == \"A\"": "the exchanges already take place (Q2)",
@@ -1276,7 +1276,7 @@
   "reasons": {
    "q3.env and ilcd_situation != \"ILCD Situation C2\"": "lo studio riconosce crediti di sostituzione (non è il rendiconto di una sola azienda, Situazione C2)",
    "(q3.env or q3.eco) and ilcd_situation != \"ILCD Situation C2\"": "lo studio ha la dimensione ambientale o quella economica, fuori dal rendiconto di una sola azienda (Situazione C2)",
-   "future_background and (q3.env or q3.eco)": "lo studio richiede un background futuro (Q8 o Q6b)",
+   "future_background and (q3.env or q3.eco)": "lo studio richiede un background futuro (Q2, Q8 o Q6b)",
    "lcc_type in [\"C+E\", \"C+E+S\"]": "la valutazione dei costi include l'LCC ambientale",
    "lcc_type in [\"C+E+S\", \"C+N+S\"]": "la valutazione dei costi include l'LCC sociale",
    "q2 == \"A\"": "gli scambi avvengono già (Q2)",
@@ -2041,7 +2041,7 @@
   "reasons": {
    "q3.env and ilcd_situation != \"ILCD Situation C2\"": "l'étude crédite la substitution (ce n'est pas la comptabilité d'une seule entreprise, situation C2)",
    "(q3.env or q3.eco) and ilcd_situation != \"ILCD Situation C2\"": "l'étude a la dimension environnementale ou économique, hors de la comptabilité d'une seule entreprise (situation C2)",
-   "future_background and (q3.env or q3.eco)": "l'étude demande un arrière-plan futur (Q8 ou Q6b)",
+   "future_background and (q3.env or q3.eco)": "l'étude demande un arrière-plan futur (Q2, Q8 ou Q6b)",
    "lcc_type in [\"C+E\", \"C+E+S\"]": "l'évaluation des coûts inclut le LCC environnemental",
    "lcc_type in [\"C+E+S\", \"C+N+S\"]": "l'évaluation des coûts inclut le LCC sociétal",
    "q2 == \"A\"": "les échanges ont déjà lieu (Q2)",
@@ -2792,7 +2792,7 @@
   "reasons": {
    "q3.env and ilcd_situation != \"ILCD Situation C2\"": "die Studie rechnet Substitution an (keine Bilanz eines einzelnen Unternehmens, Situation C2)",
    "(q3.env or q3.eco) and ilcd_situation != \"ILCD Situation C2\"": "die Studie hat die ökologische oder die ökonomische Dimension, außerhalb der Bilanz eines einzelnen Unternehmens (Situation C2)",
-   "future_background and (q3.env or q3.eco)": "die Studie braucht einen künftigen Hintergrund (Q8 oder Q6b)",
+   "future_background and (q3.env or q3.eco)": "die Studie braucht einen künftigen Hintergrund (Q2, Q8 oder Q6b)",
    "lcc_type in [\"C+E\", \"C+E+S\"]": "die Kostenbewertung umfasst das ökologische LCC",
    "lcc_type in [\"C+E+S\", \"C+N+S\"]": "die Kostenbewertung umfasst das gesellschaftliche LCC",
    "q2 == \"A\"": "die Austausche finden bereits statt (Q2)",
@@ -3557,7 +3557,7 @@
   "reasons": {
    "q3.env and ilcd_situation != \"ILCD Situation C2\"": "el estudio acredita la sustitución (no es la contabilidad de una sola empresa, situación C2)",
    "(q3.env or q3.eco) and ilcd_situation != \"ILCD Situation C2\"": "el estudio tiene la dimensión ambiental o la económica, fuera de la contabilidad de una sola empresa (situación C2)",
-   "future_background and (q3.env or q3.eco)": "el estudio necesita un fondo futuro (Q8 o Q6b)",
+   "future_background and (q3.env or q3.eco)": "el estudio necesita un fondo futuro (Q2, Q8 o Q6b)",
    "lcc_type in [\"C+E\", \"C+E+S\"]": "la evaluación de costes incluye el LCC ambiental",
    "lcc_type in [\"C+E+S\", \"C+N+S\"]": "la evaluación de costes incluye el LCC social",
    "q2 == \"A\"": "los intercambios ya tienen lugar (Q2)",

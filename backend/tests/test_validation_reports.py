@@ -131,3 +131,23 @@ def test_cir01_why_names_the_q8_answer_that_triggered_it():
     trigger = "operating start in a future year OR Q6b < TRL7 OR analysis period or asset lifetime > 15y"
     # since 2026-11-03 (B7) only the answer that fires the disjunction is cited
     assert answers_in(trigger, kase) == [("Q8c", "30 y")]
+
+
+def test_cir01_why_cites_q2_only_when_the_exchanges_do_not_take_place_yet(schemas):
+    """Decision d42-93 (2026-12-03): CIR-01 also fires on Q2 = B. The trigger text now
+    names Q2, and the disjunction cites only what fires it: Q2 = B yes, Q2 = A never
+    (without a 'Q2' branch in _horizon_fires the fallback would cite "Q2 = A")."""
+    from app.domain.enums import Q1, Q2, DecisionContext, Q6b
+    from app.domain.models import Q3, Case
+    from app.services.narrative import answers_in
+
+    trigger = schemas.rules_by_id["CIR-01"]["trigger_condition_raw"]
+    assert "Q2 = B" in trigger
+    ex_post = Case(q1=Q1.B, q2=Q2.A, q3=Q3(env=True, eco=True), q6b=Q6b.TRL9,
+                   operating_start="now", asset_lifetime_years=30,
+                   decision_context=DecisionContext.NONE)
+    assert answers_in(trigger, ex_post) == [("Q8c", "30 y")]
+    ex_ante = ex_post.model_copy(update={"q2": Q2.B, "asset_lifetime_years": 10})
+    assert answers_in(trigger, ex_ante) == [("Q2", "B")]
+    both = ex_post.model_copy(update={"q2": Q2.B})
+    assert answers_in(trigger, both) == [("Q2", "B"), ("Q8c", "30 y")]

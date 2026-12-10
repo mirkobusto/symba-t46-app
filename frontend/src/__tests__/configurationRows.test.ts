@@ -101,6 +101,40 @@ describe('configurationRows edge cases', () => {
     expect(keys).toContain('fu')
   })
 
+  it('an ex-ante study (Q2 = B) says why it takes a future background even in the present year', async () => {
+    await i18n.changeLanguage('en')
+    // decision d42-93 (2026-12-03): exchanges that do not take place yet, mature technology,
+    // operation now, short horizon: the future background is the study's, not Q8's or Q6b's
+    const exAnte: Case = { ...BASE, q2: 'B', q6b: 'TRL9', operating_start: 'now', operating_start_year: undefined,
+      analysis_period_years: 10, asset_lifetime_years: 10, activated_nodes: ['lca_mc_21', 'lcc_hc_23'] }
+    const horizon = configurationRows(exAnte, t).find((r) => r.key === 'horizon')!
+    expect(horizon.value).toMatch(/Future background/)
+    expect(horizon.why).toBe('the exchanges do not take place yet: an ex-ante study takes a future background in LCA and LCC (D4.1 §12.3.2, D4.2 §9.3)')
+    // with a long asset lifetime as well, the exchanges come first and the lifetime is no "lifetime only" case
+    const both = configurationRows({ ...exAnte, analysis_period_years: undefined, asset_lifetime_years: 30 }, t)
+      .find((r) => r.key === 'horizon')!
+    expect(both.why).toMatch(/^the exchanges do not take place yet.*; the assets last 30 years, more than 15$/)
+    expect(both.why).not.toMatch(/even though the study describes the present year/)
+    // the same lifetime on an ex-post study (Q2 = A) is still the "lifetime only" case
+    const exPost = configurationRows({ ...exAnte, q2: 'A', analysis_period_years: undefined, asset_lifetime_years: 30 }, t)
+      .find((r) => r.key === 'horizon')!
+    expect(exPost.why).toMatch(/even though the study describes the present year/)
+    expect(exPost.why).not.toMatch(/exchanges do not take place yet/)
+    // Q2 unanswered adds no ex-ante reason
+    const unanswered = configurationRows({ ...exAnte, q2: undefined, analysis_period_years: undefined, asset_lifetime_years: 30 }, t)
+      .find((r) => r.key === 'horizon')!
+    expect(unanswered.why).not.toMatch(/exchanges do not take place yet/)
+  })
+
+  it('the guided reading of the ex-ante reason has no deliverable citations or question codes', async () => {
+    await i18n.changeLanguage('en')
+    const exAnte: Case = { ...BASE, q2: 'B', q6b: 'TRL9', operating_start: 'now', operating_start_year: undefined,
+      analysis_period_years: 10, asset_lifetime_years: 10, activated_nodes: ['lca_mc_21', 'lcc_hc_23'] }
+    const why = configurationRows(exAnte, t, { guided: true }).find((r) => r.key === 'horizon')!.why!
+    expect(why).toMatch(/the exchanges do not take place yet, so the study looks ahead/)
+    expect(why).not.toMatch(/D4\.[12]|Q\d/)
+  })
+
   it('an unanswered Q10 says the costing was read off Q1', async () => {
     await i18n.changeLanguage('en')
     const rows = configurationRows({ ...BASE, policy_objective: null, lcc_type: 'C+E' }, t)

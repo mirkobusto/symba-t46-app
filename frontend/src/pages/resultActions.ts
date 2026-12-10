@@ -143,6 +143,8 @@ function horizonFires(kase: Case, label: string): boolean {
   const custom = Number(kase.advanced?.['future_background_threshold_years'])
   const threshold = Number.isFinite(custom) && custom > 0 ? custom : 15
   switch (label) {
+    case 'Q2':
+      return kase.q2 === 'B'
     case 'Q6b':
       return kase.q6b === 'TRL5-6' || kase.q6b === 'TRL<5'
     case 'Q8a':

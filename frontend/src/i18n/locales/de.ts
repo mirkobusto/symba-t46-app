@@ -598,7 +598,7 @@ const de: Locale = {
     q2: {
       title: 'Q2 — Finden die Austausche, die die Studie misst, bereits statt?',
       details:
-        'Antworten Sie zu den symbiotischen Austauschen, nicht zu den Anlagen: Eine Anlage kann existieren, während der untersuchte Austausch noch ein Plan ist. A. Ja: Die Austausche finden heute statt und ihre Stoffströme lassen sich messen (z. B. Kalundborg; das Gerbereicluster von Daddi 2017). Die Referenz ist, was jedes Unternehmen heute täte, wenn die Verbindungen getrennt würden (HNSRS, D4.1 §11.1). Läuft das Netzwerk seit vielen Jahren, ist diese Referenz ein modernes Kontrafaktum, nicht die Konfiguration der Unternehmen vor Jahrzehnten (D4.1 §11.2.2): Danach fragt die Folgefrage. B. Noch nicht: Die Austausche sind geplant, entworfen, hypothetisch oder beginnen gerade erst, auch zwischen bereits laufenden Anlagen. Die Referenz ist die heutige Situation ohne sie, einschließlich bereits laufender Austausche (CNSRS, D4.1 §11.1). Alternativen zu vergleichen (eine Erweiterung, eine neue Technologie) steht jeder Studie offen: Fügen Sie sie unten als Szenarien hinzu (D4.1 §4.3.3). Wann das System betrieben wird, fragt Q8.',
+        'Antworten Sie zu den symbiotischen Austauschen, nicht zu den Anlagen: Eine Anlage kann existieren, während der untersuchte Austausch noch ein Plan ist. A. Ja: Die Austausche finden heute statt und ihre Stoffströme lassen sich messen (z. B. Kalundborg; das Gerbereicluster von Daddi 2017). Die Referenz ist, was jedes Unternehmen heute täte, wenn die Verbindungen getrennt würden (HNSRS, D4.1 §11.1). Läuft das Netzwerk seit vielen Jahren, ist diese Referenz ein modernes Kontrafaktum, nicht die Konfiguration der Unternehmen vor Jahrzehnten (D4.1 §11.2.2): Danach fragt die Folgefrage. B. Noch nicht: Die Austausche sind geplant, entworfen, hypothetisch oder beginnen gerade erst, auch zwischen bereits laufenden Anlagen. Die Referenz ist die heutige Situation ohne sie, einschließlich bereits laufender Austausche (CNSRS, D4.1 §11.1). LCA und LCC verwenden dann einen zukünftigen Hintergrund (D4.1 §12.3.2, D4.2 §9.3). Alternativen zu vergleichen (eine Erweiterung, eine neue Technologie) steht jeder Studie offen: Fügen Sie sie unten als Szenarien hinzu (D4.1 §4.3.3). Wann das System betrieben wird, fragt Q8.',
       options: {
         A: { label: 'A. Ja, sie finden bereits statt', description: 'Die Austausche laufen heute: Ihre Stoffströme lassen sich messen.' },
         B: { label: 'B. Noch nicht', description: 'Geplant, entworfen oder gerade erst beginnend, auch zwischen bereits bestehenden Anlagen. Auch wenn ein Teil des Austauschs läuft und ein anderer geplant ist.' },
@@ -759,7 +759,7 @@ const de: Locale = {
       invalidShort: "Jahre: eine Zahl über 0, höchstens 500",
       help: 'Optional. Ein Horizont für LCA und LCC gleichermaßen.',
       horizonWarning: 'Über {{threshold}} Jahre: Die Studie muss abschätzen, wie sich Energie und Märkte verändern (zukünftiger Hintergrund für LCA und LCC).',
-      details: 'Die Deliverables verlangen einen Zeithorizont für LCA, LCC und S-LCA (D4.2 §11, D4.1 §14). Zukünftige Hintergrundszenarien (SSP/RCP) kommen in beiden hinzu, wenn das System in einem zukünftigen Jahr betrieben wird (D4.1 §9.3.5, §12.3.2), wenn die Schlüsseltechnologie unter TRL 7 liegt (Q6b) oder wenn der Analysezeitraum oder die Lebensdauer der Hauptanlagen 15 Jahre übersteigt (D4.2 §9.3, das den Wert ohne Quelle angibt; er lässt sich in den erweiterten Einstellungen ändern). Ohne Antwort gilt als Betriebsjahr das Jahr der Studie. Der Analysezeitraum ist die von der Studie abgedeckte Zeitspanne; in der Regel entspricht er der technischen Lebensdauer der Hauptanlagen (D4.2 §9). Die Lebensdauer der Hauptanlagen ist zugleich der Abschreibungszeitraum ihrer Investitionsgüter, gleich in LCA und LCC (D4.1 §6.3.3, §14.2.2); Anlagen mit anderer Lebensdauer gehören in die Datenerhebungsdatei.',
+      details: 'Die Deliverables verlangen einen Zeithorizont für LCA, LCC und S-LCA (D4.2 §11, D4.1 §14). Zukünftige Hintergrundszenarien (SSP/RCP) kommen in beiden hinzu, wenn die Austausche noch nicht stattfinden (Q2 = B: jede Ex-ante-Studie, D4.1 §12.3.2, D4.2 §9.3), wenn das System in einem zukünftigen Jahr betrieben wird (D4.1 §9.3.5, §12.3.2), wenn die Schlüsseltechnologie unter TRL 7 liegt (Q6b) oder wenn der Analysezeitraum oder die Lebensdauer der Hauptanlagen 15 Jahre übersteigt (D4.2 §9.3, eine erklärte Schwelle, standardmäßig fünfzehn Jahre; sie lässt sich in den erweiterten Einstellungen ändern). Ohne Antwort gilt als Betriebsjahr das Jahr der Studie. Bei einer Ex-ante-Studie, die im Jahr der Studie beginnt, wird der Hintergrund auf den Betriebszeitraum abgestimmt und über den Analysezeitraum projiziert (D4.1 §9.3.5). Der Analysezeitraum ist die von der Studie abgedeckte Zeitspanne; in der Regel entspricht er der technischen Lebensdauer der Hauptanlagen (D4.2 §9). Die Lebensdauer der Hauptanlagen ist zugleich der Abschreibungszeitraum ihrer Investitionsgüter, gleich in LCA und LCC (D4.1 §6.3.3, §14.2.2); Anlagen mit anderer Lebensdauer gehören in die Datenerhebungsdatei.',
       start: {
         label: 'In welchem Jahr wird das System betrieben, oder in welchem Jahr soll es betrieben werden?',
         options: {
@@ -779,7 +779,7 @@ const de: Locale = {
       placeholder: 'z. B. 20',
       unit: 'Jahre',
       plain:
-        'Über welche Jahre betrachtet die Studie das System? Beschreibt sie, wie die Dinge heute funktionieren, genügt ein Bild der Gegenwart. Geht es um eine Anlage, die erst in einem späteren Jahr läuft, oder verfolgt sie das System über Jahrzehnte, hängt das Ergebnis davon ab, wie sich Strom, Brennstoffe und Märkte verändern, und das Werkzeug bittet Sie um eine Einschätzung dieser Zukunft: dieselbe Zukunft für die ökologische und die wirtschaftliche Betrachtung. Halten die Anlagen länger als 15 Jahre, muss die Studie berücksichtigen, wie sich Energie und Märkte in diesen Jahren verändern.',
+        'Über welche Jahre betrachtet die Studie das System? Beschreibt sie, wie die Dinge heute funktionieren, genügt ein Bild der Gegenwart. Geht es um eine Anlage, die erst in einem späteren Jahr läuft, oder verfolgt sie das System über Jahrzehnte, hängt das Ergebnis davon ab, wie sich Strom, Brennstoffe und Märkte verändern, und das Werkzeug bittet Sie um eine Einschätzung dieser Zukunft: dieselbe Zukunft für die ökologische und die wirtschaftliche Betrachtung. Finden die Austausche noch nicht statt, bittet das Werkzeug auch dann um diese Einschätzung der Zukunft, wenn die Anlagen schon dieses Jahr starten würden. Halten die Anlagen länger als 15 Jahre, muss die Studie berücksichtigen, wie sich Energie und Märkte in diesen Jahren verändern.',
     },
     q9: {
       title: "Q9 — Welche Entscheidung unterstützt die Studie, und wie weit reichen ihre Folgen? *",
@@ -973,7 +973,7 @@ const de: Locale = {
       slca_framework_override: "Auf 'absolute' setzen, um L1 BLOCK 2 zu testen (mit Q3.soc=true)",
       asset_lifetime: 'Jahre (alt; genutzt, wenn die Lebensdauer in Q8 leer ist); ein Horizont über der Schwelle (standardmäßig 15) ergänzt LCA und LCC um zukünftigen Hintergrund (lca_mc_21, lcc_hc_23, CIR-01)',
       future_background_threshold_years:
-        'Jahre. Der Studienhorizont, ab dem LCA und LCC einen zukünftigen Hintergrund brauchen (lca_mc_21, lcc_hc_23, CIR-01). Standard 15, der Wert, den D4.2 §9.3 ohne Quelle angibt; wenn Sie ihn ändern, begründen Sie es in der methodischen Charta',
+        'Jahre. Der Studienhorizont, ab dem LCA und LCC einen zukünftigen Hintergrund brauchen (lca_mc_21, lcc_hc_23, CIR-01). Standard 15, der Vorgabewert der erklärten Schwelle in D4.2 §9.3; wenn Sie ihn ändern, begründen Sie es in der methodischen Charta',
     },
     invalid: {
       years: "Jahre: eine Zahl über 0, höchstens 500.",
@@ -1223,6 +1223,7 @@ const de: Locale = {
         claim: 'die Ergebnisse stützen eine zur Veröffentlichung bestimmte vergleichende Aussage über Überlegenheit oder Gleichwertigkeit (Q4 = C)',
         horizonFutureGeneric: 'der Studienhorizont reicht in die Zukunft',
         horizonFutureYear: 'das System wird in einem zukünftigen Jahr betrieben',
+        horizonExAnte: 'die Austausche finden noch nicht statt: Eine Ex-ante-Studie erhält in LCA und LCC einen zukünftigen Hintergrund (D4.1 §12.3.2, D4.2 §9.3)',
         label: 'Warum:',
         lccC2: 'strikte Bilanzierung eines einzelnen Unternehmens: nur Kosten auf Unternehmensebene',
         referenceC2: "strikte Bilanzierung eines einzelnen Unternehmens: Allokation, keine Gutschrift für das, was die Symbiose ersetzt (D4.1 §7.2.3)",
@@ -1317,6 +1318,7 @@ const de: Locale = {
       claimNone: "Keine öffentliche Aussage, dass ein Produkt besser als ein anderes oder gleich gut ist",
       claimPolicy: "Keine solche Aussage; die Studie folgt den EU-Regeln zum Umweltfußabdruck, deshalb wird die Prüfung durch ein Gremium unabhängiger Fachleute empfohlen (eine Entscheidung dieses Tools, keine EU-Vorschrift)",
       why: {
+        horizonExAnte: "die Austausche finden noch nicht statt, daher blickt die Studie nach vorn: Strom, Brennstoffe und Materialien, wie sie in den kommenden Jahren erwartet werden, auch wenn die Anlagen schon dieses Jahr starten",
         horizonUnanswered: "kein Betriebsjahr, keine Studiendauer, keine Lebensdauer der Anlagen und kein Reifegrad der Technik angegeben, daher wird die Gegenwart angenommen; laufen die Anlagen länger als {{threshold}} Jahre, beantworten Sie die Frage zum Zeithorizont",
         horizonPresentYear: "Betrieb im laufenden Jahr",
         horizonPresentTrl: "eine Technik, die über den Prototyp hinaus ist",

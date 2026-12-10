@@ -870,7 +870,7 @@ const en = {
     q11: {
       title: "Q11 — What does the study compare?",
       help: "Optional. It sets the basis of the functional unit; unanswered, the function-oriented unit of D4.1 §5.3.1 applies.",
-      details: "D4.1 asks the functional unit to reflect the primary function of the system (§20.3.2, §22.3.2, §24.3.1): an input-based unit (e.g. treatment of 1 tonne of waste) when the study compares waste management routes or the performance of a plant or service; an output-based unit (e.g. 1 kg of product, 1 MJ of energy) when it compares products against market alternatives or supports a substitution claim; a system of functional units when both functions are co-primary (D4.1 §5.3.2). D4.2 §3.1 asks a dual unit (waste treated + output generated) for the LCC when product substitution drives the study: the two deliverables differ, and the tool follows D4.1 for the LCA and reports the difference.",
+      details: "D4.1 asks the functional unit to reflect the primary function of the system (§20.3.2, §22.3.2, §24.3.1): an input-based unit (e.g. treatment of 1 tonne of waste) when the study compares waste management routes or the performance of a plant or service; an output-based unit (e.g. 1 kg of product, 1 MJ of energy) when it compares products against market alternatives or supports a substitution claim; a system of functional units when both functions are co-primary (D4.1 §5.3.2). The LCC follows the same basis as the LCA: input-based, output-based, or a system of functional units (D4.2 §3.1, as in D4.1 §5.3.1 and §5.3.2).",
       options: {
         unset: 'I don\'t know / nothing is compared (the tool uses a unit built on the service delivered)',
         waste_treatment: "How a residue is managed: treatment routes, plant or service performance (input-based unit)",
@@ -1184,7 +1184,8 @@ const en = {
           fu_co_primary: "Both: the treatment of the residue and the products it yields",
           fu_function: "The service the exchange delivers as a whole",
           fuLcc_waste_treatment: "The treatment of the residue one company hands over, not the product you buy",
-          fuLcc_dual: "Both: the residue treated and what the exchange produces",
+          fuLcc_product_substitution: "The products the exchange makes and the products they replace",
+          fuLcc_co_primary: "Both: the residue treated and what the exchange produces",
           fuLcc_function: "The services the exchange delivers as a whole",
         },
         community: {
@@ -1254,7 +1255,8 @@ const en = {
         multiPefConsequential: "; the PEF Circular Footprint Formula, which D4.1 §7.3.2 calls mandatory in PEF studies and an accepted alternative for other EU policy-aligned studies, is run as a sensitivity: a T4.6 choice for Situation B, where the consequential model governs (Q4 = D). Q4 = D does not tell a PEF study from another EU policy-aligned study, so a PEF study declares this choice as a departure from §7.3.2",
         multiPefAllocation: "; the CFF is not applied: one company's account allocates and takes no credits (D4.1 §7.2.3)",
         fuLcc_waste_treatment: "Input-based: the treatment of the incoming residue (D4.2 §3.1)",
-        fuLcc_dual: "Dual: the residue treated and the output generated, each with its avoided costs and revenues (D4.2 §3.1)",
+        fuLcc_product_substitution: "Output-based: the products and what they replace (D4.2 §3.1)",
+        fuLcc_co_primary: "A system of functional units: the residue treated and the output generated, each with its avoided costs and revenues (D4.2 §3.1)",
         fuLcc_function: 'The portfolio of functions the network delivers, each with its avoided costs and revenues (D4.2 §3.1)',
       },
       why: {
@@ -1347,7 +1349,8 @@ const en = {
       fu_co_primary: "Per tonne treated and per unit of product, side by side",
       fu_function: "Per unit of the service the exchange delivers",
       fuLcc_waste_treatment: "Per tonne of waste treated",
-      fuLcc_dual: "Per tonne of waste treated and per unit of product, side by side, each with the costs it avoids and the revenues it brings",
+      fuLcc_product_substitution: "Per unit of recovered product, compared with the product it replaces",
+      fuLcc_co_primary: "Per tonne of waste treated and per unit of product, side by side, each with the costs it avoids and the revenues it brings",
       fuLcc_function: "Per unit of the service the network delivers, each function with the costs it avoids and the revenues it brings",
       regional_A: "Water, acidification and excess nutrients assessed with data for the site itself",
       regional_B: "Water, acidification and excess nutrients assessed with data for your region or country",

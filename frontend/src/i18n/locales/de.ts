@@ -825,7 +825,7 @@ const de: Locale = {
     q11: {
       title: "Q11 — Was vergleicht die Studie?",
       help: "Optional. Sie legt die Basis der funktionellen Einheit fest; ohne Antwort gilt die funktionsorientierte Einheit von D4.1 §5.3.1.",
-      details: "D4.1 verlangt, dass die funktionelle Einheit die Hauptfunktion des Systems widerspiegelt (§20.3.2, §22.3.2, §24.3.1): eine inputbasierte Einheit (z. B. Behandlung von 1 Tonne Abfall), wenn die Studie Entsorgungswege oder die Leistung einer Anlage oder Dienstleistung vergleicht; eine outputbasierte Einheit (z. B. 1 kg Produkt, 1 MJ Energie), wenn sie Produkte mit Marktalternativen vergleicht oder eine Substitutionsaussage stützt; ein System funktioneller Einheiten, wenn beide Funktionen gleichrangig sind (D4.1 §5.3.2). D4.2 §3.1 verlangt für die LCC eine doppelte Einheit (behandelter Abfall + erzeugter Output), wenn die Produktsubstitution die Studie leitet: Die beiden Deliverables weichen ab; das Tool folgt für die LCA der D4.1 und weist auf den Unterschied hin.",
+      details: "D4.1 verlangt, dass die funktionelle Einheit die Hauptfunktion des Systems widerspiegelt (§20.3.2, §22.3.2, §24.3.1): eine inputbasierte Einheit (z. B. Behandlung von 1 Tonne Abfall), wenn die Studie Entsorgungswege oder die Leistung einer Anlage oder Dienstleistung vergleicht; eine outputbasierte Einheit (z. B. 1 kg Produkt, 1 MJ Energie), wenn sie Produkte mit Marktalternativen vergleicht oder eine Substitutionsaussage stützt; ein System funktioneller Einheiten, wenn beide Funktionen gleichrangig sind (D4.1 §5.3.2). Die LCC folgt derselben Grundlage wie die LCA: eine inputbasierte Einheit, eine outputbasierte Einheit oder ein System funktioneller Einheiten (D4.2 §3.1, wie in D4.1 §5.3.1 und §5.3.2).",
       options: {
         unset: 'Weiß nicht / nichts wird verglichen (das Tool nutzt eine Einheit, die auf der erbrachten Leistung beruht)',
         waste_treatment: "Wie ein Reststoff behandelt wird: Behandlungswege, Leistung einer Anlage oder Dienstleistung (inputbasierte Einheit)",
@@ -1139,7 +1139,8 @@ const de: Locale = {
           fu_co_primary: "Beides: die Behandlung des Reststoffs und die Produkte, die daraus entstehen",
           fu_function: "Die Leistung, die der Austausch insgesamt erbringt",
           fuLcc_waste_treatment: "Die Behandlung des Reststoffs, den ein Unternehmen abgibt, nicht das Produkt, das Sie kaufen",
-          fuLcc_dual: "Beides: der behandelte Reststoff und was der Austausch erzeugt",
+          fuLcc_product_substitution: "Die Produkte, die der Austausch erzeugt, und die Produkte, die sie ersetzen",
+          fuLcc_co_primary: "Beides: der behandelte Reststoff und was der Austausch erzeugt",
           fuLcc_function: "Die Leistungen, die der Austausch insgesamt erbringt",
         },
         community: {
@@ -1209,7 +1210,8 @@ const de: Locale = {
         multiPefConsequential: "; die Circular Footprint Formula des PEF, die D4.1 §7.3.2 in PEF-Studien als verpflichtend und für andere an der EU-Politik ausgerichtete Studien als akzeptierte Alternative bezeichnet, läuft als Sensitivitätsanalyse: eine Wahl von T4.6 für Situation B, in der das konsequenzielle Modell Vorrang hat (Q4 = D). Q4 = D unterscheidet eine PEF-Studie nicht von einer anderen an der EU-Politik ausgerichteten Studie, daher erklärt eine PEF-Studie diese Wahl als Abweichung von §7.3.2",
         multiPefAllocation: "; die CFF wird nicht angewendet: die Bilanz eines einzelnen Unternehmens alloziert und nimmt keine Gutschriften (D4.1 §7.2.3)",
         fuLcc_waste_treatment: "Inputbasiert: die Behandlung des eingehenden Reststoffs (D4.2 §3.1)",
-        fuLcc_dual: "Doppelt: der behandelte Reststoff und das erzeugte Produkt, jeweils mit vermiedenen Kosten und Erlösen (D4.2 §3.1)",
+        fuLcc_product_substitution: "Outputbasiert: die Produkte und was sie ersetzen (D4.2 §3.1)",
+        fuLcc_co_primary: "Ein System funktioneller Einheiten: der behandelte Reststoff und das erzeugte Produkt, jeweils mit vermiedenen Kosten und Erlösen (D4.2 §3.1)",
         fuLcc_function: 'Das Bündel der Funktionen, die das Netzwerk erbringt, jeweils mit vermiedenen Kosten und Erlösen (D4.2 §3.1)',
       },
       why: {
@@ -1302,7 +1304,8 @@ const de: Locale = {
       fu_co_primary: "Pro behandelte Tonne und pro Produkteinheit, nebeneinander",
       fu_function: "Pro Einheit der Leistung, die der Austausch erbringt",
       fuLcc_waste_treatment: "Pro Tonne behandelten Abfalls",
-      fuLcc_dual: "Pro Tonne behandelten Abfalls und pro Produkteinheit, nebeneinander, jeweils mit den vermiedenen Kosten und den Erlösen",
+      fuLcc_product_substitution: "Pro Einheit zurückgewonnenen Produkts, verglichen mit dem Produkt, das es ersetzt",
+      fuLcc_co_primary: "Pro Tonne behandelten Abfalls und pro Produkteinheit, nebeneinander, jeweils mit den vermiedenen Kosten und den Erlösen",
       fuLcc_function: "Pro Einheit der Leistung, die das Netz erbringt, jede Funktion mit den vermiedenen Kosten und den Erlösen",
       regional_A: "Wasser, Versauerung und Nährstoffüberschuss mit Daten des Standorts selbst bewertet",
       regional_B: "Wasser, Versauerung und Nährstoffüberschuss mit Daten Ihrer Region oder Ihres Landes bewertet",

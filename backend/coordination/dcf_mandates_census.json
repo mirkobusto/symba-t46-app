@@ -1065,7 +1065,7 @@
           "q6b"
         ],
         "trigger_condition": "case.q4 \u2229 {'C','D','E'} \u2260 \u2205 OR case.q6b != 'TRL9'",
-        "statement": "Monte Carlo mandatory: at least 1,000 iterations with a convergence check, correlated parameters handled, the 95 % interval reported (D4.1 \u00a713.3.2). T4.6 choice: the tool requires it when Q4 is C, D or E or the technology is below TRL 9; D4.1 asks it by default of every study, and its only TRL threshold is TRL 7",
+        "statement": "Monte Carlo mandatory: at least 1,000 iterations with a convergence check, correlated parameters handled, the 95 % interval reported (D4.1 \u00a713.3.2). T4.6 choice: the tool requires it when Q4 is C, D or E or the technology is below TRL 9; D4.1 asks it by default of every study, and its only TRL threshold is TRL 7. Where data are too limited to support input distributions, the minimum is the contribution analysis, a one-at-a-time sensitivity on the dominant parameters, the break-even values and the scenario analysis; a Monte Carlo on default ranges may be run as an exploratory analysis, labelled as such; the level applied and the reason are stated in the report (D4.1 \u00a713.3.2)",
         "all_matched_categories": [
           "uncertainty_sensitivity"
         ],
@@ -1113,7 +1113,7 @@
         "source_section": "D4.2 \u00a710.3",
         "trigger_q": null,
         "trigger_condition": null,
-        "statement": "Monte Carlo mandatory; 1,000-10,000 iterations chosen by convergence of the NPV statistics, 10,000 as the working default (D4.2 \u00a710.3)",
+        "statement": "Monte Carlo mandatory; 1,000-10,000 iterations chosen by convergence of the NPV statistics, 10,000 as the working default (D4.2 \u00a710.3). Where data are too limited to support input distributions, the minimum is the contribution analysis, a one-at-a-time sensitivity on the dominant parameters, the break-even values and the scenario analysis; a Monte Carlo on default ranges may be run as an exploratory analysis, labelled as such; the level applied and the reason are stated in the report (D4.2 \u00a710.3)",
         "all_matched_categories": [
           "uncertainty_sensitivity"
         ],
@@ -1279,7 +1279,7 @@
         "source_section": "D4.2 \u00a710.3",
         "trigger_q": null,
         "trigger_condition": null,
-        "statement": "90% CI + P(NPV>0) reported",
+        "statement": "Mean NPV and standard deviation, the 95 % uncertainty interval (2.5th and 97.5th percentiles) and the probability that the NPV is positive, at network and entity level (D4.2 \u00a710.3)",
         "all_matched_categories": [
           "reporting_disclosure",
           "lcc_method_specific"

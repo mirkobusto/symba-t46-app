@@ -1071,7 +1071,7 @@ def test_lcc_timing_and_transfer_price_sensitivity(schemas):
 
 @pytest.mark.parametrize("goal, start", [
     (None, "Function-oriented FU, defined around the ultimate service"),     # as before Q11
-    ("waste_treatment", "Function-oriented FU on an input basis"),         # D4.1 §20.3.2
+    ("waste_treatment", "Flow-oriented FU on an input basis"),             # D4.1 §5.3.1
     ("product_substitution", "Function-oriented FU on an output basis"),
     ("co_primary", "Function-oriented system of functional units"),        # L00449
 ])
@@ -1080,3 +1080,15 @@ def test_q11_comparison_goal_sets_the_functional_unit_basis(schemas, goal, start
     case = _activated(schemas, comparison_goal=ComparisonGoal(goal) if goal else None)
     assert case.lca["functional_unit"].startswith(start)
     assert "function-oriented" in case.lca["functional_unit"].lower()   # FU-01 still holds
+
+
+def test_values_aligned_to_the_submitted_deliverables(schemas):
+    """D4.1 §13.3.2 and D4.2 §3.1, §10.3 as submitted: 95 % uncertainty interval, no
+    dual FU for product substitution, a stated minimum when data cannot support input
+    distributions."""
+    nodes = {n["id"]: n for n in schemas.phase1_nodes}
+    assert "95 %" in nodes["lcc_hc_33"]["default_value"]
+    for node_id in ("lca_mc_07", "lcc_mc_03"):
+        assert all("dual" not in v for v in nodes[node_id]["default_value"].values())
+    for node_id in ("lca_hc_14", "lcc_hc_24"):
+        assert "too limited to support input distributions" in nodes[node_id]["default_value"]

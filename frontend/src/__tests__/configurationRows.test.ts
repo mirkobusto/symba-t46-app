@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
 import i18n from '../i18n'
+import de from '../i18n/locales/de'
+import en from '../i18n/locales/en'
+import es from '../i18n/locales/es'
+import fr from '../i18n/locales/fr'
+import itLocale from '../i18n/locales/it'
 import { AUDIENCE_ROWS, configurationRows, obligationGroups } from '../pages/configurationRows'
 import type { Case } from '../types/api'
 
@@ -101,6 +106,41 @@ describe('configurationRows edge cases', () => {
     const rows = configurationRows({ ...BASE, policy_objective: null, lcc_type: 'C+E' }, t)
     expect(rows.find((r) => r.key === 'lcc')!.why).toMatch(/read off Q1/)
   })
+})
+
+describe('functional equivalent of a costing without LCA (D4.2 §3.1)', () => {
+  const costOnly: Case = { ...BASE, q3: { env: false, eco: true, soc: false }, lcc_type: 'C+N' }
+  const fu = (kase: Case, opts: { audience?: string; guided?: boolean } = {}) =>
+    configurationRows(kase, t, opts).find((r) => r.key === 'fu')!.value
+
+  it.each([
+    ['waste_treatment', /^Input-based/],
+    ['product_substitution', /^Output-based/],
+    ['co_primary', /^A system of functional units/],
+    [null, /^The portfolio of functions/],
+  ] as const)('follows Q11 as the LCA row does: %s', async (comparison_goal, start) => {
+    await i18n.changeLanguage('en')
+    expect(fu({ ...costOnly, comparison_goal })).toMatch(start)
+  })
+
+  it('keeps product substitution and co-primary apart in guided mode and for the end user', async () => {
+    await i18n.changeLanguage('en')
+    const product: Case = { ...costOnly, comparison_goal: 'product_substitution' }
+    const both: Case = { ...costOnly, comparison_goal: 'co_primary' }
+    expect(fu(product, { guided: true })).toBe(en.result.configPlain.fuLcc_product_substitution)
+    expect(fu(both, { guided: true })).toBe(en.result.configPlain.fuLcc_co_primary)
+    expect(fu(product, { audience: 'end-user' })).toBe(en.result.config.values.endUser.fuLcc_product_substitution)
+    expect(fu(both, { audience: 'end-user' })).toBe(en.result.config.values.endUser.fuLcc_co_primary)
+  })
+
+  it.each([['en', en], ['it', itLocale], ['fr', fr], ['de', de], ['es', es]])(
+    '%s asks no dual unit', (_, locale) => {
+      const { details } = locale.questionnaire.q11
+      expect(details).toContain('D4.2 §3.1')
+      expect(details).toContain('§5.3.2')
+      expect(details).not.toMatch(/\b(dual|doppia|double|doppelte|doble)\b/i)
+      expect(JSON.stringify(locale.result)).not.toContain('fuLcc_dual')
+    })
 })
 
 describe('AUDIENCE_ROWS', () => {

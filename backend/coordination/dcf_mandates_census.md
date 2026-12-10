@@ -129,7 +129,7 @@
 
 | ID | Method | Layer | Trigger | Statement |
 |---|---|---|---|---|
-| `lcc_hc_33` | LCC | L2 | — | 90% CI + P(NPV>0) reported |
+| `lcc_hc_33` | LCC | L2 | — | Mean NPV and standard deviation, the 95 % uncertainty interval (2.5th and 97.5th percentiles) and the probability that the NPV is positive, at network and entity level (D4.2 §10.3) |
 | `slca_hc_21` | SLCA | L2 | — | Sources/assumptions/limitations documented |
 | `slca_hc_23` | SLCA | L2 | — | Proxy assumptions documented |
 | `slca_hc_45` | SLCA | L2 | — | Scores accompanied by qualitative explanations |

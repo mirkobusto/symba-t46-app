@@ -846,7 +846,7 @@ const it: Locale = {
     q11: {
       title: "Q11 — Che cosa confronta lo studio?",
       help: "Facoltativa. Decide la base dell'unità funzionale; senza risposta vale l'unità orientata alla funzione della D4.1 §5.3.1.",
-      details: "La D4.1 chiede che l'unità funzionale rifletta la funzione primaria del sistema (§20.3.2, §22.3.2, §24.3.1): un'unità basata sull'input (es. trattamento di 1 tonnellata di rifiuto) quando lo studio confronta modi di gestire un rifiuto o le prestazioni di un impianto o servizio; un'unità basata sull'output (es. 1 kg di prodotto, 1 MJ di energia) quando confronta prodotti con le alternative di mercato o sostiene un'affermazione di sostituzione; un sistema di unità funzionali quando le due funzioni sono co-primarie (D4.1 §5.3.2). La D4.2 §3.1 chiede per l'LCC un'unità doppia (rifiuto trattato + prodotto ottenuto) quando a guidare lo studio è la sostituzione di prodotto: i due deliverable divergono, e il tool segue la D4.1 per l'LCA e segnala la differenza.",
+      details: "La D4.1 chiede che l'unità funzionale rifletta la funzione primaria del sistema (§20.3.2, §22.3.2, §24.3.1): un'unità basata sull'input (es. trattamento di 1 tonnellata di rifiuto) quando lo studio confronta modi di gestire un rifiuto o le prestazioni di un impianto o servizio; un'unità basata sull'output (es. 1 kg di prodotto, 1 MJ di energia) quando confronta prodotti con le alternative di mercato o sostiene un'affermazione di sostituzione; un sistema di unità funzionali quando le due funzioni sono co-primarie (D4.1 §5.3.2). L'LCC segue la stessa base dell'LCA: un'unità basata sull'input, un'unità basata sull'output o un sistema di unità funzionali (D4.2 §3.1, come nella D4.1 §5.3.1 e §5.3.2).",
       options: {
         unset: 'Non lo so / non si confronta niente (lo strumento usa un\'unità costruita sul servizio reso)',
         waste_treatment: "Come si gestisce un residuo: vie di trattamento, prestazioni di un impianto o servizio (unità basata sull'input)",
@@ -1160,7 +1160,8 @@ const it: Locale = {
           fu_co_primary: "Entrambi: il trattamento del residuo e i prodotti che ne derivano",
           fu_function: "Il servizio che lo scambio offre nel suo insieme",
           fuLcc_waste_treatment: "Il trattamento del residuo che un'azienda cede, non il prodotto che compri",
-          fuLcc_dual: "Entrambi: il residuo trattato e ciò che lo scambio produce",
+          fuLcc_product_substitution: "I prodotti che lo scambio genera e i prodotti che sostituiscono",
+          fuLcc_co_primary: "Entrambi: il residuo trattato e ciò che lo scambio produce",
           fuLcc_function: "I servizi che lo scambio offre nel suo insieme",
         },
         community: {
@@ -1230,7 +1231,8 @@ const it: Locale = {
         multiPefConsequential: "; la Circular Footprint Formula della PEF, che la D4.1 §7.3.2 dice obbligatoria negli studi PEF e un'alternativa accettata per gli altri studi allineati alle politiche UE, si esegue come analisi di sensibilità: una scelta T4.6 per la Situazione B, dove governa il modello conseguenziale (Q4 = D). Q4 = D non distingue uno studio PEF da un altro studio allineato alle politiche UE, quindi uno studio PEF dichiara questa scelta come scostamento dal §7.3.2",
         multiPefAllocation: "; la CFF non si applica: il rendiconto di una sola azienda alloca e non prende crediti (D4.1 §7.2.3)",
         fuLcc_waste_treatment: "Basato sull'input: il trattamento del residuo in ingresso (D4.2 §3.1)",
-        fuLcc_dual: "Duplice: il residuo trattato e l'output generato, ciascuno con i suoi costi evitati e ricavi (D4.2 §3.1)",
+        fuLcc_product_substitution: "Basato sull'output: i prodotti e ciò che sostituiscono (D4.2 §3.1)",
+        fuLcc_co_primary: "Un sistema di unità funzionali: il residuo trattato e l'output generato, ciascuno con i suoi costi evitati e ricavi (D4.2 §3.1)",
         fuLcc_function: 'Il portafoglio di funzioni che la rete svolge, ciascuna con i suoi costi evitati e ricavi (D4.2 §3.1)',
       },
       why: {
@@ -1323,7 +1325,8 @@ const it: Locale = {
       fu_co_primary: "Per tonnellata trattata e per unità di prodotto, fianco a fianco",
       fu_function: "Per unità del servizio che lo scambio fornisce",
       fuLcc_waste_treatment: "Per tonnellata di rifiuto trattato",
-      fuLcc_dual: "Per tonnellata di rifiuto trattato e per unità di prodotto, fianco a fianco, ciascuna con i costi che evita e i ricavi che porta",
+      fuLcc_product_substitution: "Per unità di prodotto recuperato, confrontato con il prodotto che sostituisce",
+      fuLcc_co_primary: "Per tonnellata di rifiuto trattato e per unità di prodotto, fianco a fianco, ciascuna con i costi che evita e i ricavi che porta",
       fuLcc_function: "Per unità del servizio che la rete fornisce, ogni funzione con i costi che evita e i ricavi che porta",
       regional_A: "Acqua, acidificazione e nutrienti in eccesso valutati con dati del sito stesso",
       regional_B: "Acqua, acidificazione e nutrienti in eccesso valutati con dati della tua regione o del tuo paese",

@@ -831,7 +831,7 @@ const fr: Locale = {
     q11: {
       title: "Q11 — Que compare l'étude ?",
       help: "Facultative. Elle fixe la base de l'unité fonctionnelle ; sans réponse, l'unité orientée fonction de la D4.1 §5.3.1 s'applique.",
-      details: "La D4.1 demande que l'unité fonctionnelle reflète la fonction principale du système (§20.3.2, §22.3.2, §24.3.1) : une unité basée sur l'intrant (p. ex. traitement d'une tonne de déchet) lorsque l'étude compare des filières de gestion d'un déchet ou la performance d'une installation ou d'un service ; une unité basée sur l'extrant (p. ex. 1 kg de produit, 1 MJ d'énergie) lorsqu'elle compare des produits à leurs alternatives de marché ou étaye une allégation de substitution ; un système d'unités fonctionnelles lorsque les deux fonctions sont co-principales (D4.1 §5.3.2). La D4.2 §3.1 demande pour la LCC une unité double (déchet traité + produit obtenu) lorsque la substitution de produit guide l'étude : les deux livrables divergent, l'outil suit la D4.1 pour la LCA et signale l'écart.",
+      details: "La D4.1 demande que l'unité fonctionnelle reflète la fonction principale du système (§20.3.2, §22.3.2, §24.3.1) : une unité basée sur l'intrant (p. ex. traitement d'une tonne de déchet) lorsque l'étude compare des filières de gestion d'un déchet ou la performance d'une installation ou d'un service ; une unité basée sur l'extrant (p. ex. 1 kg de produit, 1 MJ d'énergie) lorsqu'elle compare des produits à leurs alternatives de marché ou étaye une allégation de substitution ; un système d'unités fonctionnelles lorsque les deux fonctions sont co-principales (D4.1 §5.3.2). La LCC suit la même base que la LCA : une unité basée sur l'intrant, une unité basée sur l'extrant ou un système d'unités fonctionnelles (D4.2 §3.1, comme dans la D4.1 §5.3.1 et §5.3.2).",
       options: {
         unset: 'Je ne sais pas / rien n\'est comparé (l\'outil utilise une unité fondée sur le service rendu)',
         waste_treatment: "La gestion d'un résidu : filières de traitement, performance d'une installation ou d'un service (unité basée sur l'intrant)",
@@ -1145,7 +1145,8 @@ const fr: Locale = {
           fu_co_primary: "Les deux : le traitement du résidu et les produits qui en sont tirés",
           fu_function: "Le service que l'échange rend dans son ensemble",
           fuLcc_waste_treatment: "Le traitement du résidu qu'une entreprise cède, pas le produit que vous achetez",
-          fuLcc_dual: "Les deux : le résidu traité et ce que l'échange produit",
+          fuLcc_product_substitution: "Les produits que l'échange fabrique et les produits qu'ils remplacent",
+          fuLcc_co_primary: "Les deux : le résidu traité et ce que l'échange produit",
           fuLcc_function: "Les services que l'échange rend dans son ensemble",
         },
         community: {
@@ -1215,7 +1216,8 @@ const fr: Locale = {
         multiPefConsequential: "; la Circular Footprint Formula du PEF, que la D4.1 §7.3.2 dit obligatoire dans les études PEF et une alternative acceptée pour les autres études alignées sur les politiques de l'UE, est exécutée comme analyse de sensibilité : un choix de T4.6 pour la situation B, où le modèle conséquentiel prévaut (Q4 = D). Q4 = D ne distingue pas une étude PEF d'une autre étude alignée sur les politiques de l'UE, de sorte qu'une étude PEF déclare ce choix comme un écart par rapport au §7.3.2",
         multiPefAllocation: "; la CFF ne s'applique pas : la comptabilité d'une seule entreprise alloue et ne prend pas de crédits (D4.1 §7.2.3)",
         fuLcc_waste_treatment: "Fondé sur l'entrée : le traitement du résidu entrant (D4.2 §3.1)",
-        fuLcc_dual: "Double : le résidu traité et le produit généré, chacun avec ses coûts évités et ses recettes (D4.2 §3.1)",
+        fuLcc_product_substitution: "Fondé sur la sortie : les produits et ce qu'ils remplacent (D4.2 §3.1)",
+        fuLcc_co_primary: "Un système d'unités fonctionnelles : le résidu traité et le produit généré, chacun avec ses coûts évités et ses recettes (D4.2 §3.1)",
         fuLcc_function: 'Le portefeuille de fonctions que le réseau assure, chacune avec ses coûts évités et ses recettes (D4.2 §3.1)',
       },
       why: {
@@ -1308,7 +1310,8 @@ const fr: Locale = {
       fu_co_primary: "Par tonne traitée et par unité de produit, côte à côte",
       fu_function: "Par unité du service que l'échange rend",
       fuLcc_waste_treatment: "Par tonne de déchet traité",
-      fuLcc_dual: "Par tonne de déchet traité et par unité de produit, côte à côte, chacune avec les coûts qu'elle évite et les recettes qu'elle apporte",
+      fuLcc_product_substitution: "Par unité de produit valorisé, comparé au produit qu'il remplace",
+      fuLcc_co_primary: "Par tonne de déchet traité et par unité de produit, côte à côte, chacune avec les coûts qu'elle évite et les recettes qu'elle apporte",
       fuLcc_function: "Par unité du service que le réseau rend, chaque fonction avec les coûts qu'elle évite et les recettes qu'elle apporte",
       regional_A: "L'eau, l'acidification et l'excès de nutriments évalués avec des données du site lui-même",
       regional_B: "L'eau, l'acidification et l'excès de nutriments évalués avec des données de votre région ou de votre pays",

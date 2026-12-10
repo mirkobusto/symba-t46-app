@@ -297,13 +297,14 @@ export function configurationRows(
   }
 
   if (!env && eco) {
-    // without a parallel LCA the costing still needs a functional equivalent (D4.2 §3.1)
+    // without a parallel LCA the costing still needs a functional equivalent, on
+    // the same basis as the LCA would take from Q11 (D4.2 §3.1)
     const goal = kase.comparison_goal
-    const kind = goal === 'waste_treatment' ? 'waste_treatment' : goal ? 'dual' : 'function'
     rows.push({
       key: 'fu',
       label: forEndUser ? t('result.config.labels.whatMeasured') : t('result.config.labels.fuLcc'),
-      value: forEndUser ? t(`result.config.values.endUser.fuLcc_${kind}`) : value(`fuLcc_${kind}`),
+      value: forEndUser ? t(`result.config.values.endUser.fuLcc_${goal ?? 'function'}`)
+        : value(`fuLcc_${goal ?? 'function'}`),
       why: goal ? reason('fuGoal', { goal: t(`questionnaire.q11.options.${goal}`) })
         : reason('fuDefault'),
       nodeText: texts(lcc['functional_equivalent']),

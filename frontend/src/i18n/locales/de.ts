@@ -458,7 +458,7 @@ const de: Locale = {
     technicalTitle: "Technische Details (für Fachleute)",
     title: 'Über',
     p1:
-      'SYMBA T4.6 unterstützt alle, die eine Lebenszyklus-Nachhaltigkeitsbewertung einer industriellen Symbiose aufsetzen: aus einem Fragebogen zum Fall leitet es ab, welche Methodik gilt, welche Praktiken zu dokumentieren sind und welche Daten bei den Netzwerkpartnern zu erheben sind. Es berechnet die Ergebnisse nicht: Die Zahlen berechnet außerhalb des Werkzeugs, wer die Studie durchführt, und niemand berechnet sie automatisch; diese Version kann sie noch nicht in einen Fall laden.',
+      'SYMBA T4.6 unterstützt alle, die eine Lebenszyklus-Nachhaltigkeitsbewertung einer industriellen Symbiose aufsetzen: aus einem Fragebogen zum Fall leitet es ab, welche Methodik gilt, welche Praktiken zu dokumentieren sind und welche Daten bei den Netzwerkpartnern zu erheben sind. Es berechnet die Ergebnisse nicht: Die Zahlen berechnet außerhalb des Werkzeugs, wer die Studie durchführt, und niemand berechnet sie automatisch; wenn Sie sie haben, können Sie sie auf der Seite „Stakeholder-Bericht“ eines gespeicherten Falls von Hand eintragen („Ergebnisse hinzufügen“).',
     p2:
       'Der Fragebogen (Q0-Q12; Q9 bestimmt die ILCD-Situation, Q10 die gesellschaftliche LCC) steuert die Aktivierung der 186 Phase-1-Knoten plus 40 Cross-Method-Validierungsregeln (18 IR + 10 CIR + 5 FU + 7 B). Die L3-Durchsetzung zur Reporting-Zeit (IR-04 + IR-10) plus 11 Critical Decision Points machen Cross-Method-Spannungen sichtbar.',
   },
@@ -527,7 +527,7 @@ const de: Locale = {
       exchanges: 'Die Austausche',
       description: 'Beschreibung des Falls',
     },
-    scopeNote: "Dieses Werkzeug berechnet keine LCA-/LCC-/S-LCA-Zahlen. Es leitet die methodische Konfiguration Ihres Falls und die zu erhebenden Daten ab; die Zahlen berechnet außerhalb des Tools, wer die Studie durchführt, und diese Version kann sie noch nicht in den Fall laden.",
+    scopeNote: "Dieses Werkzeug berechnet keine LCA-/LCC-/S-LCA-Zahlen. Es leitet die methodische Konfiguration Ihres Falls und die zu erhebenden Daten ab; die Zahlen berechnet außerhalb des Tools, wer die Studie durchführt, und sie lassen sich auf der Seite „Stakeholder-Bericht“ eines gespeicherten Falls von Hand eintragen („Ergebnisse hinzufügen“).",
     title: 'Fragebogen',
     guidedBannerTitle: 'Geführter Modus aktiv',
     guidedBannerBody:
@@ -1713,7 +1713,7 @@ const de: Locale = {
     },
     framing: {
       industry:
-        'Technische Sicht auf die methodische Konfiguration. Die Zahlen (Emissionen, Kosten) entstehen nicht hier: Wer die Studie durchführt, berechnet sie aus dem Data Collection File; diese Version des Tools kann sie noch nicht in den Fall laden.',
+        'Technische Sicht auf die methodische Konfiguration. Die Zahlen (Emissionen, Kosten) entstehen nicht hier: Wer die Studie durchführt, berechnet sie aus dem Data Collection File; sie lassen sich auf der Seite „Stakeholder-Bericht“ eines gespeicherten Falls von Hand eintragen („Ergebnisse hinzufügen“).',
       community:
         'Wie die Wirkungen auf die Gegend und auf die Menschen in der Nähe der Anlagen untersucht werden: Transporte, lokale Luft, Wasser und Boden, was auf Felder ausgebracht wird, ob Anwohner gehört werden. Es gibt noch keine Ergebnisse.',
       authority:
@@ -1730,7 +1730,44 @@ const de: Locale = {
     },
     scoringTitle: 'Ergebnisse',
     scoringPendingBody:
-      'Dieses Tool berechnet keine Umwelt-, Kosten- oder Sozialkennzahlen. Wer die Studie durchführt, berechnet sie außerhalb des Tools; diese Version hat noch keine Seite, um sie in den Fall zu laden.',
+      'Dieses Tool berechnet keine Umwelt-, Kosten- oder Sozialkennzahlen. Wer die Studie durchführt, berechnet sie außerhalb des Tools; Sie können sie auf der Seite „Stakeholder-Bericht“ eines gespeicherten Falls von Hand eintragen („Ergebnisse hinzufügen“).',
+    resultsEntry: {
+      addButton: "Ergebnisse hinzufügen",
+      editButton: "Ergebnisse bearbeiten",
+      title: "Ergebnisse der Studie",
+      intro: "Tragen Sie die Zahlen ein, die außerhalb des Tools berechnet wurden (zum Beispiel in SimaPro oder openLCA). Jede Dimension wird für sich gezeigt: Das Tool addiert sie nie zu einem einzigen Gesamtwert.",
+      requiredHint: "Mit * markierte Felder sind Pflichtfelder.",
+      rowLabel: "Indikator {{n}}",
+      dimension: "Dimension",
+      choose: "Auswählen…",
+      dimensions: {
+        env: "Ökologisch",
+        eco: "Ökonomisch",
+        soc: "Sozial",
+      },
+      name: "Name des Indikators",
+      namePlaceholder: "z. B. Klimawandel",
+      value: "Wert",
+      unit: "Einheit",
+      unitPlaceholder: "z. B. kg CO2-Äq.",
+      explanation: "Kurze Erklärung",
+      source: "Software oder Quelle",
+      sourcePlaceholder: "z. B. SimaPro 9.6",
+      addIndicator: "Indikator hinzufügen",
+      remove: "Entfernen",
+      save: "Speichern",
+      cancel: "Abbrechen",
+      saved: "Ergebnisse gespeichert.",
+      errors: {
+        name: "Geben Sie den Namen des Indikators ein.",
+        dimension: "Wählen Sie eine Dimension.",
+        value: "Geben Sie eine Zahl ein (zum Beispiel 12,5).",
+        noRows: "Fügen Sie mindestens einen Indikator hinzu.",
+        forbidden: "Nur wer diesen Fall angelegt hat, kann dessen Ergebnisse ändern.",
+        notSaved: "Dieser Fall ist nicht mehr auf dem Server gespeichert: Speichern Sie ihn erneut und fügen Sie dann die Ergebnisse hinzu.",
+        failed: "Die Ergebnisse konnten nicht gespeichert werden. Prüfen Sie die Verbindung und versuchen Sie es erneut.",
+      },
+    },
     scoringEmpty: 'Keine für diesen Stakeholder relevanten Indikatoren.',
     indicatorPending: 'ausstehend',
     engineDetailsTitle: 'Was die Analyse für Sie dokumentiert',

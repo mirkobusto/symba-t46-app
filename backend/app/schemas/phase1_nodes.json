@@ -882,13 +882,13 @@
         "q6b"
       ],
       "trigger_logic": "conjunctive",
-      "trigger_condition": "case.operating_start == 'future' OR case.q6b IN ['TRL5-6','TRL<5'] OR case.analysis_period > 15 OR case.asset_lifetime > 15",
+      "trigger_condition": "case.q2 == 'B' OR case.operating_start == 'future' OR case.q6b IN ['TRL5-6','TRL<5'] OR case.analysis_period > 15 OR case.asset_lifetime > 15",
       "field": "lca.background_futurisation",
       "field_status": null,
-      "default_value": "Future background (SSP/RCP) when the study horizon reaches the future: future operating year, technology below TRL 7, or analysis period or asset lifetime > 15 y (D4.2 §9.3 threshold, no source cited; the analyst can change it); the same horizon as the parallel LCC, where there is one (D4.2 §11.1)",
+      "default_value": "Future background (SSP/RCP) when the study horizon reaches the future: exchanges that do not take place yet (ex-ante study, D4.1 §12.3.2), future operating year, technology below TRL 7, or analysis period or asset lifetime > 15 y (D4.2 §9.3, a declared threshold the analyst can change); background aligned with the operating period and projected over the analysis period, the same horizon as the parallel LCC, where there is one (D4.2 §11)",
       "override_path": "q2, q6b",
       "lifecycle_layer": "L2",
-      "extraction_notes": "source_section renumbered to the REVISED D4.1 (the 2026-05-08 extraction cited D4.1 §5.6); audit 2026-10-04; FINAL v2 numbering, review 2026-10-15 (was D4.1 §13.3.2)."
+      "extraction_notes": "source_section renumbered to the REVISED D4.1 (the 2026-05-08 extraction cited D4.1 §5.6); audit 2026-10-04; FINAL v2 numbering, review 2026-10-15 (was D4.1 §13.3.2). | Decision d42-93, 2026-12-03: Q2 = B added (submitted D4.2 §9.3 ex-ante clause; D4.1 §12.3.2, D4.2 §7.1)"
     },
     {
       "id": "lca_mc_22",
@@ -1625,13 +1625,13 @@
         "q6b"
       ],
       "trigger_logic": "conjunctive",
-      "trigger_condition": "case.operating_start == 'future' OR case.q6b IN ['TRL5-6','TRL<5'] OR case.analysis_period > 15 OR case.asset_lifetime > 15",
+      "trigger_condition": "case.q2 == 'B' OR case.operating_start == 'future' OR case.q6b IN ['TRL5-6','TRL<5'] OR case.analysis_period > 15 OR case.asset_lifetime > 15",
       "field": "lcc.background_dynamic",
       "field_status": null,
-      "default_value": "Dynamic SSP/RCP scenarios when the study horizon reaches the future: future operating year, technology below TRL 7, or analysis period or asset lifetime > 15 y (D4.2 §9.3 threshold, no source cited; the analyst can change it); the same horizon as the parallel LCA, where there is one (D4.2 §11.1)",
+      "default_value": "Dynamic SSP/RCP scenarios when the study horizon reaches the future: exchanges that do not take place yet (any ex-ante IS-LCC, D4.2 §9.3), future operating year, technology below TRL 7, or analysis period or asset lifetime > 15 y (D4.2 §9.3, a declared threshold the analyst can change); the same horizon as the parallel LCA, where there is one (D4.2 §11)",
       "override_path": "q2, q6b",
       "lifecycle_layer": "L2",
-      "extraction_notes": "source_section renumbered to the REVISED D4.2 (the 2026-05-08 extraction cited D4.2 §9.2); audit 2026-10-04."
+      "extraction_notes": "source_section renumbered to the REVISED D4.2 (the 2026-05-08 extraction cited D4.2 §9.2); audit 2026-10-04. | Decision d42-93, 2026-12-03: Q2 = B added (submitted D4.2 §9.3 ex-ante clause; D4.1 §12.3.2, D4.2 §7.1)"
     },
     {
       "id": "lcc_hc_24",
@@ -2203,13 +2203,13 @@
         "q2"
       ],
       "trigger_logic": "simple",
-      "trigger_condition": "NOT (future operating year OR TRL < 7 OR analysis period / asset lifetime above the threshold)",
+      "trigger_condition": "NOT (exchanges not yet running OR future operating year OR TRL < 7 OR analysis period / asset lifetime above the threshold)",
       "field": "lcc.background_dynamic",
       "field_status": null,
-      "default_value": "Static background: the study horizon stays within the present (D4.2 §9.3); otherwise dynamic SSP/RCP scenarios (lcc_hc_23)",
+      "default_value": "Static background: no ex-ante study declared (Q2 is not B) and a study horizon within the present (D4.2 §9.3); otherwise dynamic SSP/RCP scenarios (lcc_hc_23)",
       "override_path": "q2, advanced",
       "lifecycle_layer": "L2",
-      "extraction_notes": "source_section renumbered to the REVISED D4.2 (the 2026-05-08 extraction cited D4.2 §9.2); audit 2026-10-04. | R3 2026-10-18: active only when lcc_hc_23 is not (one study horizon, D4.2 L01297), so it no longer covers the dynamic text that CIR-01 used to restore by overwriting."
+      "extraction_notes": "source_section renumbered to the REVISED D4.2 (the 2026-05-08 extraction cited D4.2 §9.2); audit 2026-10-04. | R3 2026-10-18: active only when lcc_hc_23 is not (one study horizon, D4.2 L01297), so it no longer covers the dynamic text that CIR-01 used to restore by overwriting. | Decision d42-93, 2026-12-03: Q2 = B added (submitted D4.2 §9.3 ex-ante clause; D4.1 §12.3.2, D4.2 §7.1)"
     },
     {
       "id": "lcc_mc_14",

@@ -42,6 +42,36 @@ describe('answersFor', () => {
   it('is empty for a missing trigger', () => {
     expect(answersFor(null, CASE)).toEqual([])
   })
+
+  // CIR-01 also fires on Q2 = B since decision d42-93 (2026-12-03): the disjunction
+  // cites Q2 only when it is B, never "Q2 = A" as a reason
+  describe('the horizon trigger (CIR-01) and Q2', () => {
+    const trigger = 'Q2 = B (exchanges not yet running) OR operating start in a future year OR Q6b < TRL7 OR analysis period or asset lifetime > 15y'
+    const base: Case = { ...CASE, q6b: 'TRL9', operating_start: 'now' }
+
+    it('cites Q2 = B when the exchanges do not take place yet', () => {
+      expect(answersFor(trigger, base)).toEqual([{ label: 'Q2', value: 'B' }])
+    })
+
+    it('cites Q2 first and the Q8 answer that also fires', () => {
+      expect(answersFor(trigger, { ...base, asset_lifetime_years: 30 })).toEqual([
+        { label: 'Q2', value: 'B' },
+        { label: 'Q8c', value: '30 y' },
+      ])
+    })
+
+    it('never cites Q2 = A as a reason', () => {
+      expect(answersFor(trigger, { ...base, q2: 'A', asset_lifetime_years: 30 })).toEqual([
+        { label: 'Q8c', value: '30 y' },
+      ])
+    })
+
+    it('does not cite an unanswered Q2', () => {
+      expect(answersFor(trigger, { ...base, q2: undefined, asset_lifetime_years: 30 })).toEqual([
+        { label: 'Q8c', value: '30 y' },
+      ])
+    })
+  })
 })
 
 describe('actionItems', () => {

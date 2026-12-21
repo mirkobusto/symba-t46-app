@@ -95,9 +95,12 @@ def test_report_follows_the_order_a_reader_asks_in(wiktor):
     assert "Decision support with limited consequences (ILCD Situation A)" in text
     assert "What this configuration means" in text
     order = ["1. Summary", "2. The answers", "3. Your configuration", "4. Notes on the answers",
-             "5. Decision points", "6. What the study has to document", "Acknowledgements",
+             "5. Decision points", "6. What the study has to document", "Acknowledgements & disclaimer",
              "Appendix: technical detail for the analyst"]
-    positions = [text.index(h) for h in order]
+    # headings as whole lines: "Obligations to document: 25. Decision points" holds the
+    # substring "5. Decision points" once the count reaches 25 (decision d42-93)
+    lines = text.splitlines()
+    positions = [lines.index(h) for h in order]
     assert positions == sorted(positions)
     for gone in ("3. Summary", "2. The configuration derived by the tool", "What to do next"):
         assert gone not in text

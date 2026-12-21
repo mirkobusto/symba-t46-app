@@ -119,7 +119,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CIR-01': {
         name: 'Dynamic Climate Scenarios LCA-LCC',
-        body: 'The study reaches into the future (operation in a future year, technology below TRL 7, or an analysis period or asset lifetime beyond 15 years): LCA background datasets and LCC prices and energy costs follow the same SSP/RCP scenario over the same horizon, with SSP2 tested against an ambitious-mitigation pathway (CIR-01; D4.1 §9.3.4; D4.2 §9.3, §11.1).',
+        body: 'The study reaches into the future (exchanges that do not take place yet, operation in a future year, technology below TRL 7, or an analysis period or asset lifetime beyond 15 years): LCA background datasets and LCC prices and energy costs follow the same SSP/RCP scenario over the same horizon, with SSP2 tested against an ambitious-mitigation pathway (CIR-01; D4.1 §9.3.5, §12.3.2; D4.2 §9.3, §11).',
       },
       'CIR-02': {
         name: 'Pedigree Matrix LCA+LCC',
@@ -371,7 +371,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CIR-01': {
         name: 'Scenari climatici dinamici LCA-LCC',
-        body: 'Lo studio guarda al futuro (esercizio in un anno futuro, tecnologia sotto TRL 7, o periodo di analisi o vita dei beni oltre 15 anni): i dataset di background dell\'LCA e i prezzi e i costi energetici dell\'LCC seguono lo stesso scenario SSP/RCP sullo stesso orizzonte, con SSP2 messo a confronto con un percorso di mitigazione ambizioso (CIR-01; D4.1 §9.3.4; D4.2 §9.3, §11.1).',
+        body: 'Lo studio guarda al futuro (scambi che non avvengono ancora, esercizio in un anno futuro, tecnologia sotto TRL 7, o periodo di analisi o vita dei beni oltre 15 anni): i dataset di background dell\'LCA e i prezzi e i costi energetici dell\'LCC seguono lo stesso scenario SSP/RCP sullo stesso orizzonte, con SSP2 messo a confronto con un percorso di mitigazione ambizioso (CIR-01; D4.1 §9.3.5, §12.3.2; D4.2 §9.3, §11).',
       },
       'CIR-02': {
         name: 'Matrice pedigree LCA+LCC',
@@ -623,7 +623,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CIR-01': {
         name: 'Scénarios climatiques dynamiques LCA-LCC',
-        body: 'L\'étude se projette dans le futur (exploitation une année future, technologie sous TRL 7, ou période d\'analyse ou durée de vie des biens au-delà de 15 ans) : les jeux de données d\'arrière-plan de la LCA et les prix et coûts énergétiques du LCC suivent le même scénario SSP/RCP sur le même horizon, avec SSP2 confronté à une trajectoire d\'atténuation ambitieuse (CIR-01 ; D4.1 §9.3.4 ; D4.2 §9.3, §11.1).',
+        body: 'L\'étude se projette dans le futur (échanges qui n\'ont pas encore lieu, exploitation une année future, technologie sous TRL 7, ou période d\'analyse ou durée de vie des biens au-delà de 15 ans) : les jeux de données d\'arrière-plan de la LCA et les prix et coûts énergétiques du LCC suivent le même scénario SSP/RCP sur le même horizon, avec SSP2 confronté à une trajectoire d\'atténuation ambitieuse (CIR-01 ; D4.1 §9.3.5, §12.3.2 ; D4.2 §9.3, §11).',
       },
       'CIR-02': {
         name: 'Matrice pedigree LCA+LCC',
@@ -875,7 +875,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CIR-01': {
         name: 'Dynamische Klimaszenarien LCA-LCC',
-        body: 'Die Studie reicht in die Zukunft (Betrieb in einem künftigen Jahr, Technologie unter TRL 7 oder Analysezeitraum bzw. Lebensdauer der Anlagen über 15 Jahre): Hintergrunddatensätze der LCA sowie Preise und Energiekosten der LCC folgen demselben SSP/RCP-Szenario über denselben Horizont, wobei SSP2 gegen einen ambitionierten Minderungspfad getestet wird (CIR-01; D4.1 §9.3.4; D4.2 §9.3, §11.1).',
+        body: 'Die Studie reicht in die Zukunft (Austausche, die noch nicht stattfinden, Betrieb in einem künftigen Jahr, Technologie unter TRL 7 oder Analysezeitraum bzw. Lebensdauer der Anlagen über 15 Jahre): Hintergrunddatensätze der LCA sowie Preise und Energiekosten der LCC folgen demselben SSP/RCP-Szenario über denselben Horizont, wobei SSP2 gegen einen ambitionierten Minderungspfad getestet wird (CIR-01; D4.1 §9.3.5, §12.3.2; D4.2 §9.3, §11).',
       },
       'CIR-02': {
         name: 'Pedigree-Matrix LCA+LCC',
@@ -1127,7 +1127,7 @@ export const SCHEMA_TERMS: Record<string, SchemaTerms> = {
       },
       'CIR-01': {
         name: 'Escenarios climáticos dinámicos LCA-LCC',
-        body: 'El estudio mira al futuro (operación en un año futuro, tecnología por debajo de TRL 7, o periodo de análisis o vida de los activos de más de 15 años): los datos de fondo del LCA y los precios y costes energéticos del LCC siguen el mismo escenario SSP/RCP en el mismo horizonte, con SSP2 contrastado con una trayectoria de mitigación ambiciosa (CIR-01; D4.1 §9.3.4; D4.2 §9.3, §11.1).',
+        body: 'El estudio mira al futuro (intercambios que todavía no ocurren, operación en un año futuro, tecnología por debajo de TRL 7, o periodo de análisis o vida de los activos de más de 15 años): los datos de fondo del LCA y los precios y costes energéticos del LCC siguen el mismo escenario SSP/RCP en el mismo horizonte, con SSP2 contrastado con una trayectoria de mitigación ambiciosa (CIR-01; D4.1 §9.3.5, §12.3.2; D4.2 §9.3, §11).',
       },
       'CIR-02': {
         name: 'Matriz pedigree LCA+LCC',

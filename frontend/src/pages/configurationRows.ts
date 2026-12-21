@@ -141,6 +141,10 @@ export function configurationRows(
     const threshold = custom != null && custom > 0 ? custom : DEFAULT_THRESHOLD_YEARS
     const lifetime = num(kase.asset_lifetime_years) ?? num(kase.advanced?.['asset_lifetime'])
     const reasons: string[] = []
+    // exchanges that do not take place yet: an ex-ante study takes a future
+    // background in LCA and LCC whatever Q8 and Q6b say (decision d42-93,
+    // 2026-12-03; D4.1 §12.3.2, D4.2 §9.3). Never read for an unanswered Q2.
+    if (kase.q2 === 'B') reasons.push(reason('horizonExAnte'))
     if (kase.operating_start === 'future') {
       reasons.push(kase.operating_start_year
         ? reason('horizonYear', { year: kase.operating_start_year })

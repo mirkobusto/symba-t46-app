@@ -177,6 +177,8 @@ def _horizon_fires(case: Case, label: str) -> bool:
         threshold = float(raw) if raw is not None and float(raw) > 0 else 15.0
     except (TypeError, ValueError):
         threshold = 15.0
+    if label == "Q2":
+        return case.q2 is not None and case.q2.value == "B"
     if label == "Q6b":
         return case.q6b is not None and case.q6b.value in ("TRL5-6", "TRL<5")
     if label == "Q8a":

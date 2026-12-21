@@ -604,7 +604,7 @@ const fr: Locale = {
     q2: {
       title: 'Q2 — Les échanges mesurés par l\'étude ont-ils déjà lieu ?',
       details:
-        'Répondez sur les échanges symbiotiques, pas sur les installations : une installation peut exister alors que l\'échange étudié n\'est encore qu\'un projet. A. Oui : les échanges ont lieu aujourd\'hui et leurs flux peuvent être mesurés (ex. Kalundborg ; le district des tanneries de Daddi 2017). La référence est ce que chaque entreprise ferait aujourd\'hui si les liens étaient rompus (HNSRS, D4.1 §11.1). Si le réseau fonctionne depuis de nombreuses années, cette référence est un contrefactuel moderne, pas la configuration des entreprises d\'il y a des décennies (D4.1 §11.2.2) : la question de suivi le demande. B. Pas encore : les échanges sont prévus, conçus, hypothétiques ou tout juste démarrés, même entre des installations qui fonctionnent déjà. La référence est la situation actuelle sans eux, y compris les échanges qui fonctionnent déjà (CNSRS, D4.1 §11.1). Comparer des alternatives (une extension, une nouvelle technologie) est ouvert à toute étude : ajoutez-les comme scénarios ci-dessous (D4.1 §4.3.3). Le moment où le système fonctionne est demandé en Q8.',
+        'Répondez sur les échanges symbiotiques, pas sur les installations : une installation peut exister alors que l\'échange étudié n\'est encore qu\'un projet. A. Oui : les échanges ont lieu aujourd\'hui et leurs flux peuvent être mesurés (ex. Kalundborg ; le district des tanneries de Daddi 2017). La référence est ce que chaque entreprise ferait aujourd\'hui si les liens étaient rompus (HNSRS, D4.1 §11.1). Si le réseau fonctionne depuis de nombreuses années, cette référence est un contrefactuel moderne, pas la configuration des entreprises d\'il y a des décennies (D4.1 §11.2.2) : la question de suivi le demande. B. Pas encore : les échanges sont prévus, conçus, hypothétiques ou tout juste démarrés, même entre des installations qui fonctionnent déjà. La référence est la situation actuelle sans eux, y compris les échanges qui fonctionnent déjà (CNSRS, D4.1 §11.1). La LCA et le LCC utilisent alors un arrière-plan futur (D4.1 §12.3.2, D4.2 §9.3). Comparer des alternatives (une extension, une nouvelle technologie) est ouvert à toute étude : ajoutez-les comme scénarios ci-dessous (D4.1 §4.3.3). Le moment où le système fonctionne est demandé en Q8.',
       options: {
         A: { label: 'A. Oui, ils ont déjà lieu', description: 'Les échanges ont lieu aujourd\'hui : leurs flux peuvent être mesurés.' },
         B: { label: 'B. Pas encore', description: 'Prévus, conçus ou tout juste démarrés, même entre des installations qui existent déjà. Aussi quand certains échanges fonctionnent et d\'autres sont prévus.' },
@@ -765,7 +765,7 @@ const fr: Locale = {
       invalidShort: "années : un nombre supérieur à 0, au plus 500",
       help: 'Facultative. Un seul horizon pour la LCA et le LCC.',
       horizonWarning: 'Au-delà de {{threshold}} ans : l\'étude devra prévoir l\'évolution de l\'énergie et des marchés (arrière-plan futur pour la LCA et le LCC).',
-      details: 'Les livrables exigent un seul horizon temporel pour la LCA, le LCC et la S-LCA (D4.2 §11, D4.1 §14). Des scénarios d\'arrière-plan futurs (SSP/RCP) sont ajoutés aux deux lorsque le système fonctionne une année future (D4.1 §9.3.5, §12.3.2), lorsque la technologie clé est en dessous de TRL 7 (Q6b) ou lorsque la période d\'analyse ou la durée de vie des actifs principaux dépasse 15 ans (D4.2 §9.3, qui donne ce chiffre sans source ; il peut être modifié dans les réglages avancés). Sans réponse, l\'année d\'exploitation est celle de l\'étude. La période d\'analyse est la durée couverte par l\'étude ; en règle générale, elle coïncide avec la durée de vie technique des actifs principaux (D4.2 §9). La durée de vie des actifs principaux est aussi la période d\'amortissement de leurs biens d\'équipement, la même en LCA et en LCC (D4.1 §6.3.3, §14.2.2) ; les actifs d\'une autre durée de vie vont dans le fichier de collecte de données.',
+      details: 'Les livrables exigent un seul horizon temporel pour la LCA, le LCC et la S-LCA (D4.2 §11, D4.1 §14). Des scénarios d\'arrière-plan futurs (SSP/RCP) sont ajoutés aux deux lorsque les échanges n\'ont pas encore lieu (Q2 = B : toute étude ex ante, D4.1 §12.3.2, D4.2 §9.3), lorsque le système fonctionne une année future (D4.1 §9.3.5, §12.3.2), lorsque la technologie clé est en dessous de TRL 7 (Q6b) ou lorsque la période d\'analyse ou la durée de vie des actifs principaux dépasse 15 ans (D4.2 §9.3, un seuil déclaré, quinze ans par défaut ; il peut être modifié dans les réglages avancés). Sans réponse, l\'année d\'exploitation est celle de l\'étude. Dans une étude ex ante qui démarre l\'année de l\'étude, l\'arrière-plan est aligné sur la période d\'exploitation et projeté sur la période d\'analyse (D4.1 §9.3.5). La période d\'analyse est la durée couverte par l\'étude ; en règle générale, elle coïncide avec la durée de vie technique des actifs principaux (D4.2 §9). La durée de vie des actifs principaux est aussi la période d\'amortissement de leurs biens d\'équipement, la même en LCA et en LCC (D4.1 §6.3.3, §14.2.2) ; les actifs d\'une autre durée de vie vont dans le fichier de collecte de données.',
       start: {
         label: 'En quelle année le système fonctionne-t-il, ou est-il censé fonctionner ?',
         options: {
@@ -785,7 +785,7 @@ const fr: Locale = {
       placeholder: 'ex. 20',
       unit: 'ans',
       plain:
-        'Sur quelles années l\'étude regarde-t-elle le système ? Si elle décrit comment les choses fonctionnent aujourd\'hui, une photographie du présent suffit. Si elle porte sur une installation qui fonctionnera une année ultérieure, ou suit le système sur des décennies, le résultat dépend de l\'évolution de l\'électricité, des carburants et des marchés, et l\'outil vous demande de vous prononcer sur cet avenir : le même avenir pour la lecture environnementale et pour la lecture économique. Si les installations durent plus de 15 ans, l\'étude doit tenir compte de l\'évolution de l\'énergie et des marchés pendant ces années.',
+        'Sur quelles années l\'étude regarde-t-elle le système ? Si elle décrit comment les choses fonctionnent aujourd\'hui, une photographie du présent suffit. Si elle porte sur une installation qui fonctionnera une année ultérieure, ou suit le système sur des décennies, le résultat dépend de l\'évolution de l\'électricité, des carburants et des marchés, et l\'outil vous demande de vous prononcer sur cet avenir : le même avenir pour la lecture environnementale et pour la lecture économique. Si les échanges n\'ont pas encore lieu, l\'outil vous demande aussi cette prise de position sur l\'avenir, même si les installations démarraient cette année. Si les installations durent plus de 15 ans, l\'étude doit tenir compte de l\'évolution de l\'énergie et des marchés pendant ces années.',
     },
     q9: {
       title: "Q9 — Quelle décision l'étude soutient-elle, et jusqu'où vont ses conséquences ? *",
@@ -979,7 +979,7 @@ const fr: Locale = {
       slca_framework_override: "Mettre à 'absolute' pour tester L1 BLOCK 2 (avec Q3.soc=true)",
       asset_lifetime: 'Années (ancien ; utilisé si la durée de vie de Q8 est vide) ; un horizon au-delà du seuil (15 par défaut) ajoute l\'arrière-plan futur à la LCA et au LCC (lca_mc_21, lcc_hc_23, CIR-01)',
       future_background_threshold_years:
-        'Années. L\'horizon d\'étude au-delà duquel la LCA et le LCC exigent un arrière-plan futur (lca_mc_21, lcc_hc_23, CIR-01). Par défaut 15, le chiffre que le D4.2 §9.3 donne sans source ; si vous le changez, justifiez-le dans la charte méthodologique',
+        'Années. L\'horizon d\'étude au-delà duquel la LCA et le LCC exigent un arrière-plan futur (lca_mc_21, lcc_hc_23, CIR-01). Par défaut 15, la valeur par défaut du seuil déclaré du D4.2 §9.3 ; si vous le changez, justifiez-le dans la charte méthodologique',
     },
     invalid: {
       years: "Années : un nombre supérieur à 0, au plus 500.",
@@ -1229,6 +1229,7 @@ const fr: Locale = {
         claim: 'les résultats soutiendront une affirmation comparative divulguée au public, de supériorité ou d\'équivalence (Q4 = C)',
         horizonFutureGeneric: 'l\'horizon de l\'étude atteint le futur',
         horizonFutureYear: 'le système fonctionne une année future',
+        horizonExAnte: 'les échanges n\'ont pas encore lieu : une étude ex ante prend un arrière-plan futur en LCA et LCC (D4.1 §12.3.2, D4.2 §9.3)',
         label: 'Pourquoi :',
         lccC2: 'rapport strict d\'une seule entreprise : coûts au niveau de l\'entreprise seulement',
         referenceC2: "reporting strict d'une seule entreprise : allocation, aucun crédit pour ce que la symbiose remplace (D4.1 §7.2.3)",
@@ -1323,6 +1324,7 @@ const fr: Locale = {
       claimNone: "Aucune affirmation publique qu'un produit est meilleur qu'un autre, ou aussi bon",
       claimPolicy: "Aucune affirmation de ce type ; l'étude suit les règles européennes de l'empreinte environnementale, et une revue par un panel d'experts indépendants est donc recommandée (un choix de cet outil, pas une règle européenne)",
       why: {
+        horizonExAnte: "les échanges n'ont pas encore lieu, l'étude regarde donc vers l'avenir : électricité, carburants et matériaux tels qu'on les attend dans les années à venir, même si les installations démarrent cette année",
         horizonUnanswered: "aucune année de fonctionnement, durée de l'étude, durée de vie des installations ou maturité de la technologie indiquée : le présent est donc retenu ; si les installations fonctionneront plus de {{threshold}} ans, répondez à la question sur l'horizon de l'étude",
         horizonPresentYear: "exploitation dans l'année en cours",
         horizonPresentTrl: "une technologie déjà au-delà du prototype",

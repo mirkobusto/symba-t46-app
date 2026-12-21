@@ -17,7 +17,8 @@ describe('no promise of scores', () => {
 })
 
 // UX round 6 (P1-19, P7-15): "their results can be loaded here", with no page
-// that loads them. Until one exists the texts say that this version cannot.
+// that loads them. Since the manual entry (Stakeholder report, "Add results") the
+// texts say that the figures are calculated outside the tool and typed in by hand.
 describe('no promise of loading results', () => {
   it.each([['en', en], ['it', it_], ['fr', fr], ['de', de], ['es', es]])('%s', (_lang, locale) => {
     const text = JSON.stringify(locale)

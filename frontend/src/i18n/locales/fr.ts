@@ -464,7 +464,7 @@ const fr: Locale = {
     technicalTitle: "Détails techniques (pour spécialistes)",
     title: 'À propos',
     p1:
-      'SYMBA T4.6 aide celui qui met en place une évaluation de durabilité du cycle de vie d\'une symbiose industrielle : à partir d\'un questionnaire sur le cas, il déduit quelle méthodologie s\'applique, quelles pratiques documenter et quelles données collecter auprès des partenaires du réseau. Il ne calcule pas les résultats : les chiffres sont calculés hors de l\'outil par la personne qui réalise l\'étude, et personne ne les calcule automatiquement ; cette version ne permet pas encore de les charger dans un cas.',
+      'SYMBA T4.6 aide celui qui met en place une évaluation de durabilité du cycle de vie d\'une symbiose industrielle : à partir d\'un questionnaire sur le cas, il déduit quelle méthodologie s\'applique, quelles pratiques documenter et quelles données collecter auprès des partenaires du réseau. Il ne calcule pas les résultats : les chiffres sont calculés hors de l\'outil par la personne qui réalise l\'étude, et personne ne les calcule automatiquement ; si vous les avez, vous pouvez les saisir à la main dans la page « Rapport parties prenantes » d\'un cas enregistré (« Ajouter les résultats »).',
     p2:
       "Le questionnaire (Q0-Q12 ; Q9 fixe la situation ILCD, Q10 le S-LCC) déclenche l'activation des 186 nœuds Phase 1 plus 40 règles cross-method (18 IR + 10 CIR + 5 FU + 7 B). L'enforcement L3 au moment du reporting (IR-04 + IR-10) plus 11 Critical Decision Points font émerger les tensions cross-method.",
   },
@@ -533,7 +533,7 @@ const fr: Locale = {
       exchanges: 'Les échanges',
       description: 'Description du cas',
     },
-    scopeNote: "Cet outil ne calcule pas les chiffres LCA/LCC/S-LCA. Il dérive la configuration méthodologique requise par votre cas et les données à collecter ; les chiffres sont calculés hors de l'outil par la personne qui réalise l'étude, et cette version ne permet pas encore de les charger dans le cas.",
+    scopeNote: "Cet outil ne calcule pas les chiffres LCA/LCC/S-LCA. Il dérive la configuration méthodologique requise par votre cas et les données à collecter ; les chiffres sont calculés hors de l'outil par la personne qui réalise l'étude, et peuvent être saisis à la main dans la page « Rapport parties prenantes » d'un cas enregistré (« Ajouter les résultats »).",
     title: 'Questionnaire',
     guidedBannerTitle: 'Mode guidé actif',
     guidedBannerBody:
@@ -1719,7 +1719,7 @@ const fr: Locale = {
     },
     framing: {
       industry:
-        'Vue technique de la configuration méthodologique. Les chiffres (émissions, coûts) ne sont pas produits ici : la personne qui réalise l\'étude les calcule à partir du Data Collection File ; cette version de l\'outil ne permet pas encore de les charger dans le cas.',
+        'Vue technique de la configuration méthodologique. Les chiffres (émissions, coûts) ne sont pas produits ici : la personne qui réalise l\'étude les calcule à partir du Data Collection File ; ils peuvent être saisis à la main dans la page « Rapport parties prenantes » d\'un cas enregistré (« Ajouter les résultats »).',
       community:
         'Comment seront étudiés les effets sur la zone et sur les personnes proches des installations : transports, air, eau et sol locaux, ce qui est épandu sur les champs, si les habitants sont entendus. Il n\'y a pas encore de résultats.',
       authority:
@@ -1736,7 +1736,44 @@ const fr: Locale = {
     },
     scoringTitle: 'Résultats',
     scoringPendingBody:
-      'Cet outil ne calcule pas les chiffres environnementaux, économiques ou sociaux. La personne qui réalise l\'étude les calcule hors de l\'outil ; cette version n\'a pas encore de page pour les charger dans le cas.',
+      'Cet outil ne calcule pas les chiffres environnementaux, économiques ou sociaux. La personne qui réalise l\'étude les calcule hors de l\'outil ; vous pouvez les saisir à la main dans la page « Rapport parties prenantes » d\'un cas enregistré (« Ajouter les résultats »).',
+    resultsEntry: {
+      addButton: "Ajouter les résultats",
+      editButton: "Modifier les résultats",
+      title: "Résultats de l'étude",
+      intro: "Saisissez les chiffres calculés hors de l'outil (par exemple dans SimaPro ou openLCA). Chaque dimension est présentée séparément : l'outil ne les additionne jamais en un score unique.",
+      requiredHint: "Les champs marqués * sont obligatoires.",
+      rowLabel: "Indicateur {{n}}",
+      dimension: "Dimension",
+      choose: "Choisir…",
+      dimensions: {
+        env: "Environnementale",
+        eco: "Économique",
+        soc: "Sociale",
+      },
+      name: "Nom de l'indicateur",
+      namePlaceholder: "ex. Changement climatique",
+      value: "Valeur",
+      unit: "Unité",
+      unitPlaceholder: "ex. kg CO2-eq",
+      explanation: "Courte explication",
+      source: "Logiciel ou source",
+      sourcePlaceholder: "ex. SimaPro 9.6",
+      addIndicator: "Ajouter un indicateur",
+      remove: "Retirer",
+      save: "Enregistrer",
+      cancel: "Annuler",
+      saved: "Résultats enregistrés.",
+      errors: {
+        name: "Saisissez le nom de l'indicateur.",
+        dimension: "Choisissez une dimension.",
+        value: "Saisissez un nombre (par exemple 12,5).",
+        noRows: "Ajoutez au moins un indicateur.",
+        forbidden: "Seule la personne qui a créé ce cas peut modifier ses résultats.",
+        notSaved: "Ce cas n'est plus enregistré sur le serveur : enregistrez-le de nouveau, puis ajoutez les résultats.",
+        failed: "Les résultats n'ont pas pu être enregistrés. Vérifiez la connexion et réessayez.",
+      },
+    },
     scoringEmpty: 'Aucun indicateur pertinent pour cette partie prenante.',
     indicatorPending: 'en attente',
     engineDetailsTitle: 'Ce que l\'analyste documentera pour vous',

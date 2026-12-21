@@ -479,7 +479,7 @@ const it: Locale = {
     technicalTitle: "Dettagli tecnici (per specialisti)",
     title: 'Informazioni',
     p1:
-      'SYMBA T4.6 aiuta chi imposta una valutazione di sostenibilità del ciclo di vita di una simbiosi industriale: da un questionario sul caso deriva quale metodologia si applica, quali pratiche vanno documentate e quali dati raccogliere dai partner della rete. Non calcola i risultati: i numeri li calcola fuori dallo strumento chi esegue lo studio, e nessuno li calcola in automatico; questa versione non permette ancora di caricarli in un caso.',
+      'SYMBA T4.6 aiuta chi imposta una valutazione di sostenibilità del ciclo di vita di una simbiosi industriale: da un questionario sul caso deriva quale metodologia si applica, quali pratiche vanno documentate e quali dati raccogliere dai partner della rete. Non calcola i risultati: i numeri li calcola fuori dallo strumento chi esegue lo studio, e nessuno li calcola in automatico; se li hai, puoi inserirli a mano nella pagina «Report stakeholder» di un caso salvato («Aggiungi risultati»).',
     p2:
       'Il questionario (Q0-Q12; Q9 fissa la situazione ILCD, Q10 l\'LCC sociale) attiva i 186 nodi Phase 1 più 40 regole cross-method (18 IR + 10 CIR + 5 FU + 7 B). L\'enforcement L3 in fase di reporting (IR-04 + IR-10) più 11 Critical Decision Points emergono per evidenziare tensioni cross-method.',
   },
@@ -548,7 +548,7 @@ const it: Locale = {
       exchanges: 'Gli scambi',
       description: 'Descrizione del caso',
     },
-    scopeNote: "Questo strumento non calcola i numeri di LCA/LCC/S-LCA. Deriva la configurazione metodologica che il tuo caso richiede e i dati che devi raccogliere; i numeri li calcola fuori dallo strumento chi esegue lo studio, e questa versione non permette ancora di caricarli nel caso.",
+    scopeNote: "Questo strumento non calcola i numeri di LCA/LCC/S-LCA. Deriva la configurazione metodologica che il tuo caso richiede e i dati che devi raccogliere; i numeri li calcola fuori dallo strumento chi esegue lo studio, e si possono inserire a mano nella pagina «Report stakeholder» di un caso salvato («Aggiungi risultati»).",
     title: 'Questionario',
     guidedBannerTitle: 'Modalità guidata attiva',
     guidedBannerBody:
@@ -1734,7 +1734,7 @@ const it: Locale = {
     },
     framing: {
       industry:
-        'Vista tecnica completa della configurazione metodologica. I numeri (emissioni, costi) non si producono qui: li calcola chi esegue lo studio a partire dal Data Collection File; questa versione dello strumento non permette ancora di caricarli nel caso.',
+        'Vista tecnica completa della configurazione metodologica. I numeri (emissioni, costi) non si producono qui: li calcola chi esegue lo studio a partire dal Data Collection File; si possono inserire a mano nella pagina «Report stakeholder» di un caso salvato («Aggiungi risultati»).',
       community:
         'Come verranno studiati gli effetti sulla zona e sulle persone vicine agli impianti: trasporti, aria, acqua e suolo locali, ciò che si sparge sui campi, se i residenti vengono ascoltati. Non ci sono ancora risultati.',
       authority:
@@ -1751,7 +1751,44 @@ const it: Locale = {
     },
     scoringTitle: 'Risultati',
     scoringPendingBody:
-      'Questo strumento non calcola i numeri ambientali, economici o sociali. Li calcola fuori dallo strumento chi esegue lo studio; questa versione non ha ancora una pagina per caricarli nel caso.',
+      'Questo strumento non calcola i numeri ambientali, economici o sociali. Li calcola fuori dallo strumento chi esegue lo studio; puoi inserirli a mano nella pagina «Report stakeholder» di un caso salvato («Aggiungi risultati»).',
+    resultsEntry: {
+      addButton: "Aggiungi risultati",
+      editButton: "Modifica risultati",
+      title: "Risultati dello studio",
+      intro: "Inserisci i numeri calcolati fuori dallo strumento (per esempio in SimaPro o openLCA). Ogni dimensione si vede da sola: lo strumento non le somma mai in un unico punteggio.",
+      requiredHint: "I campi con * sono obbligatori.",
+      rowLabel: "Indicatore {{n}}",
+      dimension: "Dimensione",
+      choose: "Scegli…",
+      dimensions: {
+        env: "Ambientale",
+        eco: "Economica",
+        soc: "Sociale",
+      },
+      name: "Nome dell'indicatore",
+      namePlaceholder: "es. Cambiamento climatico",
+      value: "Valore",
+      unit: "Unità",
+      unitPlaceholder: "es. kg CO2-eq",
+      explanation: "Breve spiegazione",
+      source: "Software o fonte",
+      sourcePlaceholder: "es. SimaPro 9.6",
+      addIndicator: "Aggiungi indicatore",
+      remove: "Rimuovi",
+      save: "Salva",
+      cancel: "Annulla",
+      saved: "Risultati salvati.",
+      errors: {
+        name: "Scrivi il nome dell'indicatore.",
+        dimension: "Scegli una dimensione.",
+        value: "Scrivi un numero (per esempio 12,5).",
+        noRows: "Aggiungi almeno un indicatore.",
+        forbidden: "Solo chi ha creato questo caso può modificarne i risultati.",
+        notSaved: "Questo caso non è più salvato sul server: salvalo di nuovo, poi aggiungi i risultati.",
+        failed: "Non è stato possibile salvare i risultati. Controlla la connessione e riprova.",
+      },
+    },
     scoringEmpty: 'Nessun indicatore rilevante per questo stakeholder.',
     indicatorPending: 'in attesa',
     engineDetailsTitle: 'Che cosa documenterà l\'analista per te',

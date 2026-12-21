@@ -502,7 +502,7 @@ const en = {
     technicalTitle: "Technical details (for specialists)",
     title: 'About',
     p1:
-      'SYMBA T4.6 helps whoever sets up a life-cycle sustainability assessment of an industrial symbiosis: it derives, from a questionnaire about the case, which methodology applies, which practices have to be documented, and which data to collect from the partners of the network. It does not compute the results: whoever carries out the study calculates the figures outside the tool, and nobody calculates them automatically; this version cannot load them into a case yet.',
+      'SYMBA T4.6 helps whoever sets up a life-cycle sustainability assessment of an industrial symbiosis: it derives, from a questionnaire about the case, which methodology applies, which practices have to be documented, and which data to collect from the partners of the network. It does not compute the results: whoever carries out the study calculates the figures outside the tool, and nobody calculates them automatically; if you have them, you can enter them by hand on the Stakeholder report page of a saved case ("Add results").',
     p2:
       'The questionnaire (Q0-Q12; Q9 sets the ILCD situation, Q10 the societal LCC) drives the activation of 186 Phase 1 nodes plus 40 cross-method validation rules (18 IR + 10 CIR + 5 FU + 7 B). Reporting-time L3 enforcement (IR-04 + IR-10) plus 11 Critical Decision Points surface cross-method tensions to the user.',
   },
@@ -571,7 +571,7 @@ const en = {
       exchanges: 'The exchanges',
       description: 'Description of the case',
     },
-    scopeNote: "This tool does not compute LCA/LCC/S-LCA numbers. It derives the methodological configuration your case requires and the data you have to collect; the figures are calculated outside the tool by whoever carries out the study, and this version cannot load them into the case yet.",
+    scopeNote: "This tool does not compute LCA/LCC/S-LCA numbers. It derives the methodological configuration your case requires and the data you have to collect; the figures are calculated outside the tool by whoever carries out the study, and can be entered by hand on the Stakeholder report page of a saved case (\"Add results\").",
     title: 'Questionnaire',
     intro:
       'Questions about your industrial-symbiosis case, in three parts: the study, the exchanges, and a description of the case. Required: the dimensions (Q3), the decision and its scale (Q9), the subject (Q1) and, with the economic dimension, the public objective (Q10); the rest is optional and sharpens the configuration.',
@@ -1758,7 +1758,7 @@ const en = {
     },
     framing: {
       industry:
-        'Full technical view of the methodological configuration. The figures (emissions, costs) are not produced here: whoever carries out the study calculates them from the Data Collection File; this version of the tool cannot load them into the case yet.',
+        'Full technical view of the methodological configuration. The figures (emissions, costs) are not produced here: whoever carries out the study calculates them from the Data Collection File; they can be entered by hand on the Stakeholder report page of a saved case ("Add results").',
       community:
         'How the effects on the area and on the people near the plants will be studied: transport, local air, water and soil, what is spread on fields, whether residents are heard. There are no results yet.',
       authority:
@@ -1775,7 +1775,44 @@ const en = {
     },
     scoringTitle: 'Results',
     scoringPendingBody:
-      'This tool does not calculate the environmental, cost or social figures. Whoever carries out the study calculates them outside the tool; this version has no page to load them into the case yet.',
+      'This tool does not calculate the environmental, cost or social figures. Whoever carries out the study calculates them outside the tool; you can enter them by hand on the Stakeholder report page of a saved case ("Add results").',
+    resultsEntry: {
+      addButton: "Add results",
+      editButton: "Edit results",
+      title: "Results of the study",
+      intro: "Enter the figures calculated outside the tool (for example in SimaPro or openLCA). Each dimension is shown on its own: the tool never adds them into a single score.",
+      requiredHint: "Fields marked * are required.",
+      rowLabel: "Indicator {{n}}",
+      dimension: "Dimension",
+      choose: "Choose…",
+      dimensions: {
+        env: "Environmental",
+        eco: "Economic",
+        soc: "Social",
+      },
+      name: "Indicator name",
+      namePlaceholder: "e.g. Climate change",
+      value: "Value",
+      unit: "Unit",
+      unitPlaceholder: "e.g. kg CO2-eq",
+      explanation: "Short explanation",
+      source: "Software or source",
+      sourcePlaceholder: "e.g. SimaPro 9.6",
+      addIndicator: "Add indicator",
+      remove: "Remove",
+      save: "Save",
+      cancel: "Cancel",
+      saved: "Results saved.",
+      errors: {
+        name: "Enter the name of the indicator.",
+        dimension: "Choose a dimension.",
+        value: "Enter a number (for example 12.5).",
+        noRows: "Add at least one indicator.",
+        forbidden: "Only the owner of this case can change its results.",
+        notSaved: "This case is no longer saved on the server: save it again, then add the results.",
+        failed: "The results could not be saved. Check the connection and try again.",
+      },
+    },
     scoringEmpty: 'No indicators relevant for this stakeholder.',
     indicatorPending: 'pending',
     engineDetailsTitle: 'What the analyst will document for you',

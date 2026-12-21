@@ -10,15 +10,23 @@
 // caseStore.result.id (set after running the pipeline). For unsaved
 // drafts there is no server-side case_id, so scoring is automatically
 // "not yet available".
+//
+// For a saved case the owner can type the results in by hand (the figures
+// are calculated outside the tool): "Add results" / "Edit results" opens
+// ResultsEntryForm above the views. The server stays the authority on who
+// may write (403 is handled in the form).
 
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 
+import ResultsEntryForm from '../components/ResultsEntryForm'
 import StakeholderView, {
   type StakeholderType,
 } from '../components/StakeholderView'
+import { useHealth } from '../hooks/useHealth'
 import { ApiError, fetchScoring } from '../services/api'
+import { useAuthStore } from '../store/authStore'
 import { useCaseStore } from '../store/caseStore'
 import { verdictFor } from './resultNarrative'
 import type { ScoringPayload } from '../types/scoring'
@@ -43,12 +51,22 @@ export default function StakeholderReportPage() {
   const [active, setActive] = useState<StakeholderType>('industry')
   const [scoring, setScoring] = useState<ScoringPayload | null>(null)
   const [loadingScoring, setLoadingScoring] = useState(true)
+  // the saved results could not be fetched (not a plain "none yet"): what is saved is unknown
+  const [scoringFailed, setScoringFailed] = useState(false)
+  const [entryOpen, setEntryOpen] = useState(false)
 
   // The scoring payload is keyed by the *server* case id (CaseRecord),
   // which is what CIRCE ingests against. sourceCase.id is the engine's
   // own UUID for the in-memory case: fetching by it means the report
   // would still say "not yet available" after a successful ingest.
   const caseId = useCaseStore((s) => s.serverCaseId)
+  const signedIn = useAuthStore((s) => s.token !== null)
+  const { anonymousSave } = useHealth()
+  // Results can be typed in only for a saved case, by someone who can save to the
+  // server. Not before the saved results have been fetched, and not if fetching them
+  // failed: the button would say "Add" and a save would replace what is already there.
+  const canEnterResults =
+    caseId !== null && !loadingScoring && !scoringFailed && (signedIn || anonymousSave === true)
 
   useEffect(() => {
     // Avoid synchronous setState at effect start (eslint
@@ -59,6 +77,7 @@ export default function StakeholderReportPage() {
       Promise.resolve().then(() => {
         if (!cancelled) {
           setScoring(null)
+          setScoringFailed(false)
           setLoadingScoring(false)
         }
       })
@@ -70,6 +89,7 @@ export default function StakeholderReportPage() {
       .then((s) => {
         if (!cancelled) {
           setScoring(s)
+          setScoringFailed(false)
           setLoadingScoring(false)
         }
       })
@@ -77,8 +97,10 @@ export default function StakeholderReportPage() {
         if (cancelled) return
         if (e instanceof ApiError && e.status === 404) {
           setScoring(null)
+          setScoringFailed(false)
         } else {
           setScoring(null)
+          setScoringFailed(true)
           console.warn('fetchScoring failed', e)
         }
         setLoadingScoring(false)
@@ -95,7 +117,28 @@ export default function StakeholderReportPage() {
           <h1 className="dd-page-title">{t('stakeholder.title')}</h1>
           <p className="dd-page-sub">{t('stakeholder.subtitle')}</p>
         </div>
+        {canEnterResults && !entryOpen ? (
+          <button type="button" className="dd-btn dd-btn-primary" onClick={() => setEntryOpen(true)}>
+            {scoring && scoring.indicators.length > 0
+              ? t('stakeholder.resultsEntry.editButton')
+              : t('stakeholder.resultsEntry.addButton')}
+          </button>
+        ) : null}
       </div>
+
+      {/* once open, the form stays until saved or cancelled, even if the health poll blinks */}
+      {entryOpen && caseId ? (
+        <ResultsEntryForm
+          key={caseId}
+          caseId={caseId}
+          initial={scoring}
+          onSaved={(saved) => {
+            setScoring(saved)
+            setEntryOpen(false)
+          }}
+          onCancel={() => setEntryOpen(false)}
+        />
+      ) : null}
 
       <div className="dd-tabs" role="tablist">
         {STAKEHOLDERS.map((s) => (
